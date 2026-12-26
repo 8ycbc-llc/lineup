@@ -2,7 +2,7 @@
   "schema": "schemas/lineup.schema.json",
   "version": 1,
   "channel": "auto-recommended",
-  "generated_at": "2026-12-26T18:04:44Z",
+  "generated_at": "2026-12-26T18:07:42Z",
   "snapshot_date": "2026-12-26",
   "snapshot_source": "https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz",
   "synthesis_mode": "3A",
@@ -7926,10 +7926,10 @@
             }
           ],
           "interpretation": {
-            "summary": "Run Gemini 4 Helium if you want the strongest free advisor. It is far ahead on role score and benchmark headroom, with a 4.18-minute turn budget and a much higher tool error rate than Kimi.",
-            "why_won": "It wins on role score at 87.4 and posts big benchmark gaps: 82.6 vs 68.1 on FrontierCode 2.0 and 91.3 vs 71.3 on HLE Diamond.",
-            "catch": "You will feel the 0.798% tool error rate, and long turns can stretch to 4.18 minutes before you get an answer.",
-            "when_to_switch": "Switch to Kimi K3.2 Flash when tool reliability matters more than raw reasoning, or to DeepSeek if you want 213.0 tok/s and can manage context compaction.",
+            "summary": "Run Gemini 4 Helium if you want the strongest free advisor. It is far ahead on hard reasoning and coding, but you pay with a 4.18-minute turn time and a compact step at 180k context.",
+            "why_won": "It wins on raw capability: 87.4 role score, plus 82.6 on FrontierCode 2.0 and 91.3 on HLE Diamond, which is a real gap over the field.",
+            "catch": "You will feel the latency: 4.18 minutes per turn is slow for interactive debugging, even if output streams fast at 228.7 tok/s once it gets going.",
+            "when_to_switch": "Switch to Kimi K3.2 Flash or DeepSeek V4.1 Flash 1214 if Helium's long turns hurt iteration speed or you need lower tool error rates like 0.052 or 0.334.",
             "evidence_points": [
               "FrontierSWE v2: gemini-4-helium@xhigh 75.0 pct",
               "FrontierCode 2.0: gemini-4-helium@xhigh 82.6 pct vs kimi-k3.2-flash@max 68.1 pct",
@@ -8154,10 +8154,10 @@
             }
           ],
           "interpretation": {
-            "summary": "Run Gemini 4 Helium for free heavy engineering work. It is far ahead on coding and automation, and you also get a measured 4.18 min turn with 228.7 tok/s instead of guessing.",
-            "why_won": "It wins by a lot where this role hurts: 82.6 vs 68.1 on FrontierCode 2.0, 96.8 vs 80.5 on AutomationBench, and 91.6 vs 73.1 on non-hallucination.",
-            "catch": "Tool errors are the real tax here at 0.798%, much higher than Kimi's 0.052% and DeepSeek's 0.334%, so expect more harness cleanup around calls.",
-            "when_to_switch": "Switch to Kimi K3.2 Flash if tool-call reliability matters more than raw coding strength, or to DeepSeek if you want 213.0 tok/s and can manage its 96k compact point.",
+            "summary": "Run gemini-4-helium if you want the free heavy-work default. It is far ahead on coding and autonomous loops, and it is also the only top option here with measured 4.18-minute turns and 228.7 tok/s output.",
+            "why_won": "It wins by a lot where heavy agents live: 82.6 vs 68.1 on FrontierCode 2.0, 96.8 vs 80.5 on AutomationBench, and 91.6 vs 73.1 on Omniscience Non-Hallucination.",
+            "catch": "Tool errors are the real tax: 0.798% vs 0.052% on kimi-k3.2-flash, so you will feel more retries and guardrail work around tool use.",
+            "when_to_switch": "Switch to kimi-k3.2-flash if tool-call reliability matters more than raw coding strength, or to deepseek-v4.1-flash-1214 if you want 213.0 tok/s and can manage its long-context rot.",
             "evidence_points": [
               "FrontierCode 2.0: gemini-4-helium@xhigh 82.6 pct vs kimi-k3.2-flash@max 68.1 pct",
               "Omniscience Non-Hallucination: gemini-4-helium@xhigh 91.6 pct vs kimi-k3.2-flash@max 73.1 pct",
@@ -8452,10 +8452,10 @@
             }
           ],
           "interpretation": {
-            "summary": "Run Gemini 4 Helium on free tier. It is not a close call here: much higher role score, fast 228.7 tok/s output, and a 3.23-minute turn budget that still feels usable day to day.",
-            "why_won": "It wins by big margins where daily work hurts most: 94.7 vs 73.1 on Omniscience Non-Hallucination, 92.2 vs 80.5 on AutomationBench, and 78.9 vs 68.1 on FrontierCode 2.0.",
-            "catch": "Tool reliability is the tax: 0.798% tool errors is far worse than Kimi's 0.052%, so you will feel more flaky calls in agent loops despite the stronger model.",
-            "when_to_switch": "Switch to Kimi K3.2 Flash if your workflow is tool-call heavy or Briefcase-like, where it leads 98.0 to 92.8 and has much cleaner tool execution.",
+            "summary": "Run Gemini 4 Helium on free tier. It is far ahead on daily work quality and still fast, but you pay with a much higher tool error rate than Kimi or DeepSeek.",
+            "why_won": "It wins by real margins, not noise: 94.7 vs 73.1 on Omniscience Non-Hallucination, 92.2 vs 80.5 on AutomationBench, and 78.9 vs 68.1 on FrontierCode 2.0.",
+            "catch": "Tool use is the operational bruise: 0.798% tool errors vs 0.052% on Kimi and 0.334% on DeepSeek, so expect more occasional call cleanup.",
+            "when_to_switch": "Switch to Kimi K3.2 Flash if tool-call reliability matters more than raw quality, or if Briefcase-style work is your bottleneck since it leads 98.0 vs 92.8.",
             "evidence_points": [
               "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs kimi-k3.2-flash@max 73.1 pct",
               "AutomationBench: gemini-4-helium@high 92.2 pct vs kimi-k3.2-flash@max 80.5 pct",
@@ -8587,10 +8587,10 @@
             }
           ],
           "interpretation": {
-            "summary": "Run Gemini 4 Helium for free small-agent work. It is far ahead on score and gives you real speed, but its tool error rate is much higher than Kimi's.",
-            "why_won": "It leads 87.9 to 78.4, with big benchmark gaps: 78.9 vs 68.1 on FrontierCode 2.0, 94.7 vs 73.1 on Non-Hallucination, and 92.2 vs 80.5 on AutomationBench.",
-            "catch": "You will feel the 0.798% tool error rate if your flow is tool-heavy; Kimi is far cleaner at 0.052%, even if the overall model is weaker.",
-            "when_to_switch": "Switch to Kimi K3.2 Flash when tool-call reliability matters more than raw capability, or to DeepSeek if you want 213.0 tok/s and can tolerate its English-to-Chinese switch reports.",
+            "summary": "Run Gemini 4 Helium for free small-agent work. It is far ahead on task quality and still fast at 228.7 tok/s, but you need to respect the 3.23-minute turn cap and compact at 180k.",
+            "why_won": "It wins by real margins, not noise: 78.9 vs 68.1 on FrontierCode 2.0, 94.7 vs 73.1 on Non-Hallucination, and 92.2 vs 80.5 on AutomationBench.",
+            "catch": "The operational limit is turn length: 3.23 minutes max, so long tool chains or slow external calls can hit the wall even if model quality is best.",
+            "when_to_switch": "Switch to Kimi K3.2 Flash if you need the cleanest tool calling at 0.052% errors or want a 256k native window instead of compacting around 180k.",
             "evidence_points": [
               "FrontierCode 2.0: gemini-4-helium@high 78.9 pct vs kimi-k3.2-flash@max 68.1 pct",
               "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs kimi-k3.2-flash@max 73.1 pct",
@@ -24921,10 +24921,10 @@
             }
           ],
           "interpretation": {
-            "summary": "Run Gemini 4 Helium for daily work. It is far ahead on role score and benchmark spread; you pay a small speed and tool-error tax versus Sonnet for much stronger overall reliability.",
-            "why_won": "It leads 89.7 to 71.6 on role score and posts blowout benchmark gaps like 94.7 vs 53.3 on Omniscience Non-Hallucination.",
-            "catch": "Turns are slower at 3.23 minutes and tool errors are higher at 0.798%, so interactive loops feel less snappy than Sonnet 5.6.",
-            "when_to_switch": "Switch to Claude Sonnet 5.6 if you need faster 2.42-minute turns, lower 0.484% tool errors, or FrontierCode 2.0 strength at 89.7 vs 78.9.",
+            "summary": "Run Gemini 4 Helium for daily work. It wins by a wide margin on reliability-style evals and still stays fast; the trade-off is higher tool error than Claude and a 180k compaction point.",
+            "why_won": "Its 89.7 role score is far ahead of 71.6, backed by big wins on Omniscience Non-Hallucination 94.7 vs 53.3, Briefcase 92.8 vs 63.3, and AutomationBench 92.2 vs 74.7.",
+            "catch": "You will feel the 0.798% tool error rate versus Claude's 0.484% on interactive workflows, and it compacts at 180k context.",
+            "when_to_switch": "Switch to Claude Sonnet 5.6 if tool-call cleanliness matters more than raw win rate, or to DeepSeek V4.1 Flash 1214 if the free tier and 0.334% tool error matter most.",
             "evidence_points": [
               "Omniscience Non-Hallucination: gemini-4-helium@high 94.7 pct vs claude-sonnet-5.6@low 53.3 pct",
               "Briefcase: gemini-4-helium@high 92.8 pct vs claude-sonnet-5.6@low 63.3 pct",
@@ -25193,10 +25193,10 @@
             }
           ],
           "interpretation": {
-            "summary": "Run DeepSeek V4.1 Flash for cheap high-volume subagents. It is the clear performance winner here, but watch for occasional tool-call slips and rare English-to-Chinese switches.",
-            "why_won": "It wins by real margins, not noise: 81.2 on AutomationBench, 63.8 vs 43.2 on FrontierCode 2.0, and 86.1 vs 72.7 on Terminal-Bench 4.1 at $0.",
-            "catch": "You will feel some tool-call mistakes at 0.334% and occasional English-to-Chinese switching, even though reports say it errs less than peers on parallel tool use.",
-            "when_to_switch": "Pick GLM-5.3 if hallucination control matters more than raw task throughput, since it posts 59.9 vs 24.2 on Omniscience Non-Hallucination.",
+            "summary": "Run DeepSeek V4.1 Flash for cheap, high-volume subagents. It wins by a wide margin on automation and coding, but watch for occasional tool-call slips and English-to-Chinese switches.",
+            "why_won": "It is the clear #1 here: 68.9 role score with 100% coverage, plus big benchmark gaps like 63.8 vs 43.2 on FrontierCode 2.0 and 86.1 vs 72.7 on Terminal-Bench 4.1.",
+            "catch": "You may hit sporadic tool-call errors and rare English-to-Chinese switches, so keep routing guards around user-facing or brittle tool workflows.",
+            "when_to_switch": "Switch to GLM-5.3 if hallucination control matters more than raw task throughput, since it posts 59.9 on Omniscience Non-Hallucination vs DeepSeek's 24.2.",
             "evidence_points": [
               "AutomationBench: deepseek-v4.1-flash-1214@max 81.2 pct",
               "FrontierCode 2.0: deepseek-v4.1-flash-1214@max 63.8 pct vs glm-5.3@high 43.2 pct",
