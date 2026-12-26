@@ -46,7 +46,7 @@
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-> Snapshot `2026-12-24` · Channel `auto-recommended` · 12 roles · 5 lenses · 29 dossiers
+> Snapshot `2026-12-26` · Channel `auto-recommended` · 19 roles · 5 lenses · 29 dossiers
 
 ### Standard Developer Subscriptions (`subs-standard`)
 
@@ -118,17 +118,17 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run Claude Opus 5.6 for top-end advisor work. It leads on role score at 98.1 and is far cheaper at 3.10c, but you will hit occasional false safety refusals and an 8.37-minute turn is still long.
-- **`@heavy`:** Run Claude Opus 5.6 for heavy coding loops. It wins on raw implementation quality, but you will pay with safety refusals and you must keep context below the 160k compaction line.
-- **`@orchestrator`:** Run Gemini 4 Neon for orchestration if you need full coverage and top role score. It wins by a hair, but you are buying longer turns, higher cost, and long-context cliff management.
-- **`@daily`:** Run Gemini 4 Helium if you want the best daily driver and can tolerate slower 3.16-minute turns. It wins by a mile on reliability-style evals, but Sonnet 5.6 feels snappier and cheaper.
-- **`@design`:** Run GPT-6.3 Astra for design work if you want the best visual judgment and image-to-code output. You pay more than the others and only get 75% coverage, but the quality gap is not subtle.
-- **`@vision`:** Run GPT-6.3 Astra for vision when you need the best screenshot, PDF, chart, and schematic reads. It wins hard on core visual benchmarks, but you pay more and its non-hallucination gap is real.
+- **`@advisor`:** Run claude-opus-5.6 at xhigh for top-end advisor work. It leads hard on the cited reasoning and coding ranks while costing 2.92c vs 10.95c for gpt-6.2-astra, with similar turn time.
+- **`@heavy`:** Run claude-opus-5.6@high if you want the strongest heavy coding loop under this subscription lens. You pay a small speed and cost tax versus Gemini for a clear coding lead, but refusals are the thing that will bite you.
+- **`@orchestrator`:** Run Claude Opus 5.6 at high for orchestration if you want the best overall control at subscription pricing. It wins on memory, steerability, and cost, but you will feel its refusal quirks and weaker hallucination checks.
+- **`@daily`:** Run Gemini 4 Helium at high for daily work. It is far ahead on everyday reliability and automation, but you pay with slower 3.23-minute turns and a higher 0.70c effective cost.
+- **`@design`:** Run gpt-6.3-astra at medium if you want the strongest design output. You pay more than claude-opus-5.5 and only get 75.0 coverage, but the visual quality gap is big enough to feel.
+- **`@vision`:** Run gpt-6.3-astra at high for vision-heavy QA when image, chart, and PDF reads matter most. You pay more and wait a bit longer for a clear perception lead, but coherence needs watching.
 
 </details>
 
 <details>
-<summary><strong>Staging Queue</strong> (14 recent releases held below 60% coverage or tool-error gate)</summary>
+<summary><strong>Staging Queue</strong> (16 recent releases held below 60% coverage or tool-error gate)</summary>
 
 <p>
   <picture>
@@ -141,7 +141,7 @@
 </details>
 
 <details>
-<summary><strong>Historical Replay Scorecard</strong> (25 point-in-time releases, 20 with cited dossiers, lens <code>subs-standard</code>)</summary>
+<summary><strong>Historical Replay Scorecard</strong> (25 release-date slices, 20 with cited dossiers, lens <code>subs-standard</code>)</summary>
 
 | Synthesis Mode | F1 | Precision | Recall | TP / FP | TN / FN |
 | :--- | ---: | ---: | ---: | :---: | :---: |
@@ -228,7 +228,7 @@ curl -s https://raw.githubusercontent.com/Closura/lineup/master/profiles/by-lens
 ```mermaid
 flowchart LR
   S["Benchmarks & Releases<br/>OpenRouter · MyPriors · AA<br/>Slopalytics · Cited Reviews"]
-  G["GitHub Actions<br/>Compile · Effort Guard<br/>60% Coverage · Schema Check"]
+  G["GitHub Actions<br/>Compile · Effort Guard<br/>50% Role Coverage · Schema Check"]
   M["master<br/>Auto-Recommended Live"]
   E["Web Explorer (site/)<br/>Lineup · Frontier · Dossiers · Replay"]
   A["accepted<br/>Verified Production"]
@@ -243,7 +243,46 @@ flowchart LR
 
 - **`accepted` (`1.0x`):** MyPriors (Adam Holter), OpenRouter catalog, Artificial Analysis, Slopalytics, Theo (`t3.gg`).
 - **`provisional` (`0.4x - 0.5x`, cited only):** Simon Willison, Matt Pocock, Hacker News launch consensus, SWE-bench, LMArena.
-- **`candidate` (`0.0x`, passive watch):** Community feeds monitored with zero influence on `master` until backtest-promoted.
+- **`candidate` (`0.0x`, passive watch):** Community feeds and experimental boards carry zero ranking weight until backtest promotion.
+
+### Design profiles
+
+Use `design` for general work. The specialist roles are `design-creative`, `design-web`,
+`design-product`, `design-reproduction`, `design-motion`, `design-slides` and `design-vector`.
+Check for an empty `candidates` array before routing. SVG remains in replay while its source
+awaits validation. Each role inherits the general design cost, latency and tool-error limits.
+
+`coverage_pct` combines the benchmark weight measured at the requested effort
+(`direct_coverage_pct`) and the weight borrowed from other efforts (`inferred_coverage_pct`).
+`inferred_from` gives the source effort per borrowed benchmark. An `unknown` entry means
+the board omitted effort, even if Priors assigned a variant for scoring. Role eligibility requires
+50% combined coverage. New-model staging has a separate 60% threshold.
+Percentile ranks describe relative position among measured variants. A rank of 100 means
+the variant placed first, regardless of the fraction of tasks it solved.
+
+`design_workflow` gives optional landing-page guidance for general, creative and web picks.
+An empty `recommended_skills` list means use the brief and assets without an extra skill.
+Missing guidance means the exact model lacks a recommendation. WhichAI samples count
+renders across workflows for one brief. Labels were visible and attempts can be correlated.
+The workflow's effort may differ from the lens pick. Unreported settings are null and
+unversioned skills have no verified revision. `configuration_coverage_pct` counts only
+direct weight whose scored observation explicitly records the matching `configuration.harness`
+and `configuration.skills` (including version pins or an explicit empty list) at the workflow
+effort. Zero means no verified match. Null means no workflow applies.
+
+Run `lineup design-replay` for a read-only sensitivity check. Repeat `--snapshot PATH`
+to compare dated Priors archives. [Candidate inputs](config/design-replay.yaml) are
+partial, dated extracts from the [source registry](config/sources.yaml). Arena WebDev
+and DesignArena are separate boards. Replay ranks only mapped versions, keeps unknown
+effort inferred and skips snapshots predating the extracts. Kimi K3.1 Pro remains
+separate from Kimi K3.1. Its exploratory workflow was frontend-design at high in
+OpenCode across a 15-render comparison. The replay reports shared model counts and
+correlations between percentile ranks. Repeated snapshots using the same extract cannot
+establish independent predictive lift.
+
+Use the [offline blind evaluation](docs/design-eval.md) for matched comparisons across
+ten briefs and four workflows. Keep all study inputs, keys, ballots and reports outside
+this checkout.
 
 ---
 
