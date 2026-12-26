@@ -264,16 +264,16 @@
         }
       ],
       "interpretation": {
-        "summary": "gemini-4-helium@xhigh scores 87.4 vs kimi-k3.2-flash@max at 78.0. FrontierSWE v2 percentile rank: gemini-4-helium@max (inferred for xhigh) 75.0. No major benchmark weak spot; compact sessions near 180k tokens.",
-        "why_won": "gemini-4-helium@xhigh scores 87.4 vs kimi-k3.2-flash@max at 78.0. FrontierSWE v2 percentile rank: gemini-4-helium@max (inferred for xhigh) 75.0.",
-        "catch": "No major benchmark weak spot; compact sessions near 180k tokens.",
-        "when_to_switch": "Swap to kimi-k3.2-flash@max (78.0, n/a) for a second opinion or lighter turn profile.",
+        "summary": "Run gemini-4-helium at xhigh if you want the strongest free advisor. It is well ahead on hard reasoning and code, but you pay with a 4.18-minute turn and a higher 0.798 tool error rate.",
+        "why_won": "It wins on HLE Diamond at xhigh with a 91.3 rank versus kimi-k3.2-flash at max on 71.3, and on FrontierCode 2.0 at xhigh with 82.6 versus 68.1.",
+        "catch": "You will feel the 4.18-minute turns, and its 0.798 tool error rate is much rougher than kimi-k3.2-flash at max on 0.052.",
+        "when_to_switch": "Switch to kimi-k3.2-flash at max when tool reliability matters more than peak reasoning, or if 4.18-minute turns are too slow for your loop.",
         "evidence_points": [
           "FrontierSWE v2 percentile rank: gemini-4-helium@max (inferred for xhigh) 75.0",
           "FrontierCode 2.0 percentile rank: gemini-4-helium@xhigh 82.6 vs kimi-k3.2-flash@max 68.1",
           "HLE Diamond percentile rank: gemini-4-helium@xhigh 91.3 vs kimi-k3.2-flash@max 71.3"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "heavy": {
@@ -526,16 +526,16 @@
         }
       ],
       "interpretation": {
-        "summary": "gemini-4-helium@xhigh scores 90.9 vs kimi-k3.2-flash@max at 80.1. FrontierCode 2.0 percentile rank: gemini-4-helium@xhigh 82.6 vs kimi-k3.2-flash@max 68.1. No major benchmark weak spot; compact sessions near 180k tokens.",
-        "why_won": "gemini-4-helium@xhigh scores 90.9 vs kimi-k3.2-flash@max at 80.1. FrontierCode 2.0 percentile rank: gemini-4-helium@xhigh 82.6 vs kimi-k3.2-flash@max 68.1.",
-        "catch": "No major benchmark weak spot; compact sessions near 180k tokens.",
-        "when_to_switch": "Swap to kimi-k3.2-flash@max (80.1, n/a) for a second opinion or lighter turn profile.",
+        "summary": "Run gemini-4-helium@xhigh on free tier for heavy engineering loops. It is the clear leader here, with much faster turns than the field and fewer long-run judgment mistakes.",
+        "why_won": "gemini-4-helium@xhigh wins on AutomationBench at 96.8 percentile rank vs kimi-k3.2-flash@max at 80.5, and it still turns in 4.18 minutes with 228.7 tok/s.",
+        "catch": "Tool errors at 0.798 and auto-compaction at 180000 mean you should expect more harness cleanup and forced summarization on very long runs.",
+        "when_to_switch": "Switch to kimi-k3.2-flash@max if tool-call reliability is the pain point, since its tool error rate is 0.052 vs gemini-4-helium@xhigh at 0.798.",
         "evidence_points": [
           "FrontierCode 2.0 percentile rank: gemini-4-helium@xhigh 82.6 vs kimi-k3.2-flash@max 68.1",
           "Omniscience Non-Hallucination percentile rank: gemini-4-helium@xhigh 91.6 vs kimi-k3.2-flash@max 73.1",
           "AutomationBench percentile rank: gemini-4-helium@xhigh 96.8 vs kimi-k3.2-flash@max 80.5"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "orchestrator": {
@@ -714,17 +714,17 @@
         }
       ],
       "interpretation": {
-        "summary": "glm-5.3@low is the only qualifying pick here (30.0, 70% coverage). Carries an active triage flag: Cross-Family Delegation & Prompt Hoarding (mitigate in prompt).",
-        "why_won": "glm-5.3@low is the only qualifying pick here (30.0, 70% coverage).",
-        "catch": "Carries an active triage flag: Cross-Family Delegation & Prompt Hoarding (mitigate in prompt).",
-        "when_to_switch": "Compare subs-standard or unlimited if you need a backup model.",
+        "summary": "Run glm-5.3 low if you need a free orchestrator now. You get fast turns and strong BSBench v2 rank, but most role coverage is borrowed and long-context control needs harness guardrails.",
+        "why_won": "It wins the free tier on BSBench v2 with an inferred 86.5 rank at minimal effort for low, plus 4.09-minute turns and 93.5 tok/s.",
+        "catch": "Only 70.0 coverage is inferred, not direct, and you will feel cross-family delegation drift plus long-context coherence rot near the 96k auto-compact point.",
+        "when_to_switch": "Switch when your orchestrator must hold cleaner memory or steering over long runs, or when cross-family worker handoffs keep degrading despite prompt and harness fixes.",
         "evidence_points": [
           "BSBench v2 percentile rank: glm-5.3@minimal (inferred for low) 86.5",
           "Agent Steerability percentile rank: glm-5.3@max (inferred for low) 30.9",
           "FrontierMemory percentile rank: glm-5.3@max (inferred for low) 25.9",
           "Failure triage: Cross-Family Delegation & Prompt Hoarding [prompt_mitigable -> mitigate in prompt]"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "daily": {
@@ -871,16 +871,16 @@
         }
       ],
       "interpretation": {
-        "summary": "gemini-4-helium@high scores 89.7 vs kimi-k3.2-flash@max at 81.9. Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs kimi-k3.2-flash@max 73.1. No major benchmark weak spot; compact sessions near 180k tokens.",
-        "why_won": "gemini-4-helium@high scores 89.7 vs kimi-k3.2-flash@max at 81.9. Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs kimi-k3.2-flash@max 73.1.",
-        "catch": "No major benchmark weak spot; compact sessions near 180k tokens.",
-        "when_to_switch": "Swap to kimi-k3.2-flash@max (81.9, n/a) for a second opinion or lighter turn profile.",
+        "summary": "Run gemini-4-helium@high on free tier. It is the clear daily driver here, with much stronger coding and anti-hallucination ranks, but you will feel a higher tool error rate than Kimi.",
+        "why_won": "gemini-4-helium@high wins on Omniscience Non-Hallucination rank 94.7 vs 73.1, AutomationBench rank 92.2 vs 80.5, and FrontierCode 2.0 rank 78.9 vs 68.1.",
+        "catch": "Tool use is the tax: gemini-4-helium@high shows tool_error_pct 0.798 vs kimi-k3.2-flash@max at 0.052, so expect more retries around actions.",
+        "when_to_switch": "Switch to kimi-k3.2-flash@max if your day is mostly tool-heavy workflows or Briefcase, where kimi-k3.2-flash@max ranks 98.0 vs gemini-4-helium@high at 92.8.",
         "evidence_points": [
           "Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs kimi-k3.2-flash@max 73.1",
           "AutomationBench percentile rank: gemini-4-helium@high 92.2 vs kimi-k3.2-flash@max 80.5",
           "FrontierCode 2.0 percentile rank: gemini-4-helium@high 78.9 vs kimi-k3.2-flash@max 68.1"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "small": {
@@ -1026,16 +1026,16 @@
         }
       ],
       "interpretation": {
-        "summary": "gemini-4-helium@high scores 87.9 vs kimi-k3.2-flash@max at 78.4. FrontierCode 2.0 percentile rank: gemini-4-helium@high 78.9 vs kimi-k3.2-flash@max 68.1. No major benchmark weak spot; compact sessions near 180k tokens.",
-        "why_won": "gemini-4-helium@high scores 87.9 vs kimi-k3.2-flash@max at 78.4. FrontierCode 2.0 percentile rank: gemini-4-helium@high 78.9 vs kimi-k3.2-flash@max 68.1.",
-        "catch": "No major benchmark weak spot; compact sessions near 180k tokens.",
-        "when_to_switch": "Swap to kimi-k3.2-flash@max (78.4, n/a) for a second opinion or lighter turn profile.",
+        "summary": "Run gemini-4-helium@high on free tier. It is far ahead for small-agent grunt work, with much faster output at 228.7 tok/s, but you live inside a 3.23-minute turn cap.",
+        "why_won": "gemini-4-helium@high earned it with big rank gaps where small agents work: AutomationBench 92.2 vs kimi-k3.2-flash@max 80.5 and Omniscience Non-Hallucination 94.7 vs 73.1.",
+        "catch": "The real operational limit is the 3.23-minute max turn, and its tool error rate is 0.798, much worse than kimi-k3.2-flash@max at 0.052.",
+        "when_to_switch": "Switch to kimi-k3.2-flash@max if your jobs need longer turns or cleaner tool calling, especially once 160000 to 180000 context compaction starts to matter.",
         "evidence_points": [
           "FrontierCode 2.0 percentile rank: gemini-4-helium@high 78.9 vs kimi-k3.2-flash@max 68.1",
           "Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs kimi-k3.2-flash@max 73.1",
           "AutomationBench percentile rank: gemini-4-helium@high 92.2 vs kimi-k3.2-flash@max 80.5"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "design": {
@@ -1152,16 +1152,16 @@
         }
       ],
       "interpretation": {
-        "summary": "glm-5.3@low is the only qualifying pick here (53.3, 90% coverage). No major benchmark weak spot; compact sessions near 96k tokens.",
-        "why_won": "glm-5.3@low is the only qualifying pick here (53.3, 90% coverage).",
-        "catch": "No major benchmark weak spot; compact sessions near 96k tokens.",
-        "when_to_switch": "Compare subs-standard or unlimited if you need a backup model.",
+        "summary": "Run glm-5.3 on free tier if you need design help at all. It is the only covered option here, with strong anti-slop rank and fast enough turns for iterative UI work.",
+        "why_won": "It wins by default here and still brings real signal: Design Anti-Slop rank 90.5 at max, borrowed for low, plus 4.09-minute turns at $0.",
+        "catch": "All listed design ranks are borrowed from max to low, so expect more variance than the numbers suggest, especially on pure layout craft where Frontier Design rank is 32.3.",
+        "when_to_switch": "Switch the moment you can leave free tier or need proven low-effort design ranks instead of inferred ones, especially for tighter visual hierarchy and image-to-code reliability.",
         "evidence_points": [
           "WebDev Arena percentile rank: glm-5.3@max (inferred for low) 73.6",
           "Design Anti-Slop percentile rank: glm-5.3@max (inferred for low) 90.5",
           "Frontier Design percentile rank: glm-5.3@max (inferred for low) 32.3"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "design-creative": {
@@ -1269,15 +1269,15 @@
         }
       ],
       "interpretation": {
-        "summary": "glm-5.3@low is the only qualifying pick here (57.6, 75% coverage). No major benchmark weak spot; compact sessions near 96k tokens.",
-        "why_won": "glm-5.3@low is the only qualifying pick here (57.6, 75% coverage).",
-        "catch": "No major benchmark weak spot; compact sessions near 96k tokens.",
-        "when_to_switch": "Compare subs-standard or unlimited if you need a backup model.",
+        "summary": "Run glm-5.3 if you need a free creative model now. It wins this lane on inferred Design Anti-Slop rank, but the actual idea-generation ceiling looks modest on Frontier Design.",
+        "why_won": "It earns #1 here with an inferred Design Anti-Slop rank of 90.5 at max effort, borrowed for low effort, and still gives 4.09-minute turns at $0.",
+        "catch": "This pick is built on inferred coverage only, and its borrowed Frontier Design rank is just 32.3 at max effort, so expect cleaner taste than truly strong original concepts.",
+        "when_to_switch": "Switch when you need proven direct design benchmarks or stronger concept generation than a borrowed 32.3 Frontier Design rank suggests.",
         "evidence_points": [
           "Design Anti-Slop percentile rank: glm-5.3@max (inferred for low) 90.5",
           "Frontier Design percentile rank: glm-5.3@max (inferred for low) 32.3"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "design-web": {
@@ -1433,15 +1433,15 @@
         }
       ],
       "interpretation": {
-        "summary": "gemini-4-helium@xhigh scores 94.7 vs kimi-k3.2-flash@max at 93.7. Arena WebDev HTML percentile rank: gemini-4-helium@xhigh 96.9 vs kimi-k3.2-flash@max 90.7. No major benchmark weak spot; compact sessions near 180k tokens.",
-        "why_won": "gemini-4-helium@xhigh scores 94.7 vs kimi-k3.2-flash@max at 93.7. Arena WebDev HTML percentile rank: gemini-4-helium@xhigh 96.9 vs kimi-k3.2-flash@max 90.7.",
-        "catch": "No major benchmark weak spot; compact sessions near 180k tokens.",
-        "when_to_switch": "Swap to kimi-k3.2-flash@max (93.7, n/a) for a second opinion or lighter turn profile.",
+        "summary": "Run gemini-4-helium@xhigh if you want the safest free default for web design work. It wins overall by 1.0 role-score points, with fast 4.18-minute turns and 228.7 tok/s, but React specialists may prefer Kimi.",
+        "why_won": "Gemini earned #1 on role score at 94.7, and its Arena WebDev HTML rank at xhigh is 96.9 vs kimi-k3.2-flash@max at 90.7, a real gap for landing-page markup work.",
+        "catch": "You will feel the weaker React side: Arena WebDev React rank is 92.6 at xhigh vs Kimi at max on 96.6, and Gemini also trips more on tools at 0.798 vs 0.052.",
+        "when_to_switch": "Switch to kimi-k3.2-flash@max when the job is mostly React component work or tool-heavy iteration, where its React rank of 96.6 and lower tool error at 0.052 matter more.",
         "evidence_points": [
           "Arena WebDev HTML percentile rank: gemini-4-helium@xhigh 96.9 vs kimi-k3.2-flash@max 90.7",
           "Arena WebDev React percentile rank: gemini-4-helium@xhigh 92.6 vs kimi-k3.2-flash@max 96.6"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "design-product": {
@@ -1587,15 +1587,15 @@
         }
       ],
       "interpretation": {
-        "summary": "deepseek-v4.1-flash-1214@max scores 58.9 vs glm-5.3@low at 54.6. ClutterBench percentile rank: deepseek-v4.1-flash-1214@low (inferred for max) 20.5. No major benchmark weak spot; compact sessions near 96k tokens.",
-        "why_won": "deepseek-v4.1-flash-1214@max scores 58.9 vs glm-5.3@low at 54.6. ClutterBench percentile rank: deepseek-v4.1-flash-1214@low (inferred for max) 20.5.",
-        "catch": "No major benchmark weak spot; compact sessions near 96k tokens.",
-        "when_to_switch": "Swap to glm-5.3@low (54.6, 4.1m) for a second opinion or lighter turn profile.",
+        "summary": "Run DeepSeek V4.1 Flash on free tier. It has the better design-product read and much faster output, but you need to watch occasional tool-call slips and rare English-to-Chinese switches.",
+        "why_won": "Arena WebDev React rank at max is 86.5 vs GLM-5.3's estimated 72.3 at low, and it streams at 213.0 tok/s vs 93.5 tok/s.",
+        "catch": "Coverage is only 60.0, with 25.0 inferred, and dossier notes flag tool-call errors plus occasional English-to-Chinese switching.",
+        "when_to_switch": "Pick GLM-5.3 if you need a known 4.09-minute turn cap and can trade speed and design sharpness for a more predictable session envelope.",
         "evidence_points": [
           "ClutterBench percentile rank: deepseek-v4.1-flash-1214@low (inferred for max) 20.5",
           "Arena WebDev React percentile rank: deepseek-v4.1-flash-1214@max 86.5 vs glm-5.3@max (inferred for low) 72.3"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "design-reproduction": {
@@ -1636,14 +1636,14 @@
         }
       ],
       "interpretation": {
-        "summary": "glm-5.3-flash@max is the only qualifying pick here (60.0, 100% coverage). No major benchmark weak spot; compact sessions near 96k tokens.",
-        "why_won": "glm-5.3-flash@max is the only qualifying pick here (60.0, 100% coverage).",
-        "catch": "No major benchmark weak spot; compact sessions near 96k tokens.",
-        "when_to_switch": "Compare subs-standard or unlimited if you need a backup model.",
+        "summary": "Run glm-5.3-flash at max if you need free image-to-UI reproduction. The trade-off is middling Arena Image to WebDev rank at max 60.0, but you get full free-tier coverage and fast 5.76-minute turns.",
+        "why_won": "It wins here because it is the only free-tier option with direct coverage, posting Arena Image to WebDev rank 60.0 at max with 5.76-minute turns.",
+        "catch": "You will feel the ceiling on harder recreations: Arena Image to WebDev rank 60.0 at max is workable, not dominant, so expect some manual cleanup.",
+        "when_to_switch": "Switch only when you can leave the free tier and need stronger design fidelity than Arena Image to WebDev rank 60.0 at max is giving you.",
         "evidence_points": [
           "Arena Image to WebDev percentile rank: glm-5.3-flash@max 60.0"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "design-motion": {
@@ -1748,14 +1748,14 @@
         }
       ],
       "interpretation": {
-        "summary": "glm-5.3@low is the only qualifying pick here (56.9, 100% coverage). No major benchmark weak spot; compact sessions near 96k tokens.",
-        "why_won": "glm-5.3@low is the only qualifying pick here (56.9, 100% coverage).",
-        "catch": "No major benchmark weak spot; compact sessions near 96k tokens.",
-        "when_to_switch": "Compare subs-standard or unlimited if you need a backup model.",
+        "summary": "Run glm-5.3 low if you need a free motion-design model now. You get a borrowed Code2Video-AA rank at max effort and a fast 4.09-minute turn, but this pick is inference-heavy.",
+        "why_won": "It wins the free tier by covering the role at $0 with an inferred Code2Video-AA rank of 58.6 borrowed from max effort and 4.09-minute turns.",
+        "catch": "The only benchmark signal is a borrowed Code2Video-AA rank from max effort, so low-effort behavior here has more uncertainty than the label suggests.",
+        "when_to_switch": "Switch as soon as you need directly measured design-motion results instead of inferred coverage, or if 4.09-minute turns feel too slow for your iteration loop.",
         "evidence_points": [
           "Code2Video-AA percentile rank: glm-5.3@max (inferred for low) 58.6"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "design-slides": {
@@ -1885,16 +1885,16 @@
         }
       ],
       "interpretation": {
-        "summary": "gemini-4-helium@xhigh scores 90.2 vs glm-5.3@high at 72.8. Workability Writing percentile rank: gemini-4-helium@high (inferred for xhigh) 61.5 vs glm-5.3@default (inferred for high) 7.7. Runs noticeably slower at 4.2m/turn vs 2.1m for glm-5.3@high.",
-        "why_won": "gemini-4-helium@xhigh scores 90.2 vs glm-5.3@high at 72.8. Workability Writing percentile rank: gemini-4-helium@high (inferred for xhigh) 61.5 vs glm-5.3@default (inferred for high) 7.7.",
-        "catch": "Runs noticeably slower at 4.2m/turn vs 2.1m for glm-5.3@high.",
-        "when_to_switch": "Swap to glm-5.3@high (72.8, 2.1m) for a second opinion or lighter turn profile.",
+        "summary": "Run gemini-4-helium if you want the best free writing quality. It is much stronger on writing ranks than glm-5.3, but you pay with slower 4.18-minute turns and only 50.0 coverage.",
+        "why_won": "It wins on writing quality by a lot: Creative Writing Arena rank 97.5 at xhigh vs 84.4 for glm-5.3 at max, plus Workability Writing 61.5 at high vs 7.7 at default.",
+        "catch": "You will feel the latency: 4.18 minutes per turn vs 2.15 for glm-5.3, and its role score is built on just 50.0 coverage with 10.0 inferred.",
+        "when_to_switch": "Switch to glm-5.3 when turnaround matters more than top prose quality, or when you want broader 100.0 coverage and a 96k window instead of waiting 4.18 minutes.",
         "evidence_points": [
           "Workability Writing percentile rank: gemini-4-helium@high (inferred for xhigh) 61.5 vs glm-5.3@default (inferred for high) 7.7",
           "Creative Writing Arena percentile rank: gemini-4-helium@xhigh 97.5 vs glm-5.3@max (inferred for high) 84.4",
           "Turn latency: gemini-4-helium@xhigh 4.2m vs glm-5.3@high 2.1m"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "review": {
@@ -1941,16 +1941,16 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "glm-5.3@high is the only qualifying pick here (53.3, 80% coverage). No major benchmark weak spot; compact sessions near 96k tokens.",
-        "why_won": "glm-5.3@high is the only qualifying pick here (53.3, 80% coverage).",
-        "catch": "No major benchmark weak spot; compact sessions near 96k tokens.",
-        "when_to_switch": "Compare subs-standard or unlimited if you need a backup model.",
+        "summary": "Run glm-5.3 high if you need a free reviewer now. It is the only listed free option here, with fast 2.15-minute turns and strong BSBench v2 rank, but most review ranks are borrowed across efforts.",
+        "why_won": "It wins this free-tier slot on BSBench v2 with percentile rank 86.5 at minimal effort, borrowed for high, while staying at $0 and 2.15 minutes per turn.",
+        "catch": "Coverage is only 80.0 and all cited review benchmarks are inferred across efforts, so expect more uncertainty than a directly measured pick.",
+        "when_to_switch": "Switch as soon as you can pay or need directly measured review performance, especially if borrowed FrontierCode 2.0 rank 43.2 at max or DeepSecBench rank 40.5 at max feels too soft.",
         "evidence_points": [
           "BSBench v2 percentile rank: glm-5.3@minimal (inferred for high) 86.5",
           "FrontierCode 2.0 percentile rank: glm-5.3@max (inferred for high) 43.2",
           "DeepSecBench percentile rank: glm-5.3@max (inferred for high) 40.5"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "finance": {
@@ -2135,16 +2135,16 @@
         }
       ],
       "interpretation": {
-        "summary": "gemini-4-helium@xhigh scores 91.5 vs kimi-k3.2-flash@max at 83.9. Vals Finance percentile rank: gemini-4-helium@high (inferred for xhigh) 82.1. No major benchmark weak spot; compact sessions near 180k tokens.",
-        "why_won": "gemini-4-helium@xhigh scores 91.5 vs kimi-k3.2-flash@max at 83.9. Vals Finance percentile rank: gemini-4-helium@high (inferred for xhigh) 82.1.",
-        "catch": "No major benchmark weak spot; compact sessions near 180k tokens.",
-        "when_to_switch": "Swap to kimi-k3.2-flash@max (83.9, n/a) for a second opinion or lighter turn profile.",
+        "summary": "Run gemini-4-helium first on free tier. It is far ahead for finance work and low-hallucination reasoning, with the trade-off that most finance coverage is borrowed and turns can run 4.18 minutes.",
+        "why_won": "Gemini wins on Omniscience Non-Hallucination at xhigh with a 91.6 rank vs 73.1 for kimi@max, and on AutomationBench at xhigh with 96.8 vs 80.5.",
+        "catch": "Its Vals Finance rank is an estimate borrowed from high at 82.1 for xhigh, so some finance fit is inferred rather than directly measured.",
+        "when_to_switch": "Switch to kimi-k3.2-flash if you need direct finance coverage and much cleaner tool calling, with tool error 0.052 vs 0.798 for gemini.",
         "evidence_points": [
           "Vals Finance percentile rank: gemini-4-helium@high (inferred for xhigh) 82.1",
           "Omniscience Non-Hallucination percentile rank: gemini-4-helium@xhigh 91.6 vs kimi-k3.2-flash@max 73.1",
           "AutomationBench percentile rank: gemini-4-helium@xhigh 96.8 vs kimi-k3.2-flash@max 80.5"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "sre": {
@@ -2189,16 +2189,16 @@
         }
       ],
       "interpretation": {
-        "summary": "glm-5.3@low is the only qualifying pick here (50.7, 100% coverage). No major benchmark weak spot; compact sessions near 96k tokens.",
-        "why_won": "glm-5.3@low is the only qualifying pick here (50.7, 100% coverage).",
-        "catch": "No major benchmark weak spot; compact sessions near 96k tokens.",
-        "when_to_switch": "Compare subs-standard or unlimited if you need a backup model.",
+        "summary": "Run glm-5.3 low if you need a free SRE agent now. You get full free-tier coverage, fast 4.09-minute turns, and strong terminal work, but most security ranks here are borrowed from max effort.",
+        "why_won": "It earns the slot on Terminal-Bench 4.1 at low effort with a 68.5 rank, while staying free and keeping turns to 4.09 minutes.",
+        "catch": "Only 25.0 direct coverage is measured here, so Vals SREBench 57.9 and DeepSecBench 40.5 are max-effort estimates for low and may drift in production.",
+        "when_to_switch": "Switch as soon as you need directly measured security or incident-response behavior at your chosen effort, because this free pick leans heavily on inferred ranks.",
         "evidence_points": [
           "Vals SREBench percentile rank: glm-5.3@max (inferred for low) 57.9",
           "Terminal-Bench 4.1 percentile rank: glm-5.3@low 68.5",
           "DeepSecBench percentile rank: glm-5.3@max (inferred for low) 40.5"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "vision": {
@@ -2319,17 +2319,17 @@
         }
       ],
       "interpretation": {
-        "summary": "gemini-4-helium@medium scores 76.9 vs deepseek-v4.1-flash-1017@low at 27.9. Chartography percentile rank: gemini-4-helium@xhigh (inferred for medium) 83.0. No major benchmark weak spot; compact sessions near 180k tokens.",
-        "why_won": "gemini-4-helium@medium scores 76.9 vs deepseek-v4.1-flash-1017@low at 27.9. Chartography percentile rank: gemini-4-helium@xhigh (inferred for medium) 83.0.",
-        "catch": "No major benchmark weak spot; compact sessions near 180k tokens.",
-        "when_to_switch": "Swap to deepseek-v4.1-flash-1017@low (27.9, 6.6m) for a second opinion or lighter turn profile.",
+        "summary": "Run gemini-4-helium first. It is the only free option here with a real vision lead, and it is also the fastest turn at 2.39 minutes, but much of that lead is inferred from xhigh.",
+        "why_won": "It wins on vision work by a mile: GDP-PDF rank 72.4 at medium, plus inferred xhigh ranks 83.0 on Chartography and 81.1 on Multimodal Knowledge.",
+        "catch": "Its biggest edge is partly borrowed from xhigh for a medium run, so expect more uncertainty than the raw role score 76.9 suggests.",
+        "when_to_switch": "Switch to glm-5.3-flash if you want direct vision coverage at max effort across 80.0 of the role, or to deepseek if lower tool error 0.395 matters more than quality.",
         "evidence_points": [
           "Chartography percentile rank: gemini-4-helium@xhigh (inferred for medium) 83.0",
           "Multimodal Knowledge percentile rank: gemini-4-helium@xhigh (inferred for medium) 81.1 vs deepseek-v4.1-flash-1017@max (inferred for low) 21.6",
           "GDP-PDF percentile rank: gemini-4-helium@medium 72.4 vs deepseek-v4.1-flash-1017@max (inferred for low) 30.2",
           "Turn latency: gemini-4-helium@medium 2.4m vs deepseek-v4.1-flash-1017@low 6.6m"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     }
   },

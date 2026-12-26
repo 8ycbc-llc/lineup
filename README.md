@@ -118,12 +118,12 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** claude-opus-5.6@xhigh scores 98.1 vs gpt-6.2-astra@xhigh at 94.5. Briefcase percentile rank: claude-opus-5.6@xhigh 96.2 vs gpt-6.2-astra@xhigh 84.1. Carries an active triage flag: False-Positive Safety Refusals (switch model).
-- **`@heavy`:** claude-opus-5.6@high scores 93.7 vs gemini-4-neon@high at 92.4. FrontierCode 2.0 percentile rank: claude-opus-5.6@high 99.1 vs gemini-4-neon@high 87.8. Omniscience non-hallucination percentile rank: claude-opus-5.6@high 66.1 vs gemini-4-neon@high 96.0.
-- **`@orchestrator`:** claude-opus-5.6@high scores 87.6 vs gemini-4-neon@xhigh at 85.3. FrontierMemory percentile rank: claude-opus-5.6@max (inferred for high) 100.0 vs gemini-4-neon@xhigh 92.6. Omniscience non-hallucination percentile rank: claude-opus-5.6@high 66.1 vs gemini-4-neon@xhigh 95.6.
-- **`@daily`:** gemini-4-helium@high scores 89.7 vs claude-sonnet-5.6@low at 71.6. Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs claude-sonnet-5.6@low 53.3. No major benchmark weak spot; compact sessions near 180k tokens.
-- **`@design`:** gpt-6.3-astra@medium scores 96.3 vs claude-opus-5.5@medium at 81.1. ClutterBench percentile rank: gpt-6.3-astra@medium 91.8 vs claude-opus-5.5@medium 24.7. Carries an active triage flag: Day-1 Launch Hype vs Real-World Reliability Gap (monitor).
-- **`@vision`:** gpt-6.3-astra@high scores 92.5 vs claude-opus-5.6@high at 86.4. GDP-PDF percentile rank: gpt-6.3-astra@high 93.1 vs claude-opus-5.6@high 73.3. BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for high) 58.3 vs claude-opus-5.6@low (inferred for high) 87.7.
+- **`@advisor`:** Run claude-opus-5.6 at xhigh for top-end advisor work. It leads hard on the cited reasoning and coding ranks while costing 2.92c vs 10.95c for gpt-6.2-astra, with similar turn time.
+- **`@heavy`:** Run claude-opus-5.6@high if you want the strongest heavy coding loop under this subscription lens. You pay a small speed and cost tax versus Gemini for a clear coding lead, but refusals are the thing that will bite you.
+- **`@orchestrator`:** Run Claude Opus 5.6 at high for orchestration if you want the best overall control at subscription pricing. It wins on memory, steerability, and cost, but you will feel its refusal quirks and weaker hallucination checks.
+- **`@daily`:** Run Gemini 4 Helium at high for daily work. It is far ahead on everyday reliability and automation, but you pay with slower 3.23-minute turns and a higher 0.70c effective cost.
+- **`@design`:** Run gpt-6.3-astra at medium if you want the strongest design output. You pay more than claude-opus-5.5 and only get 75.0 coverage, but the visual quality gap is big enough to feel.
+- **`@vision`:** Run gpt-6.3-astra at high for vision-heavy QA when image, chart, and PDF reads matter most. You pay more and wait a bit longer for a clear perception lead, but coherence needs watching.
 
 </details>
 
