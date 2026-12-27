@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import copy
+import shutil
+import subprocess
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -13,13 +15,77 @@ from lineup.readme_gen import (
     render_tables_markdown,
     render_wordmark_svg,
 )
-from lineup.schema import load_json
+from lineup.schema import load_json, load_yaml
 from lineup.site_gen import compute_channel_diffs, write_site_bundle
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 class SiteAndReadmeTests(unittest.TestCase):
+    def test_role_directory_matches_config_and_exports_in_every_lens(self):
+        roles = load_yaml(REPO_ROOT / "config/roles.yaml")["roles"]
+        bundle = load_json(REPO_ROOT / "site/data/lineup-bundle.json")
+        lineup = load_json(REPO_ROOT / "profiles/lineup.json")
+        readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(bundle["roles_meta"]["roles"], roles)
+        for name in ("lawyer", "physicist", "mathematician"):
+            self.assertEqual(roles[name]["layer"], "B")
+            self.assertEqual(sum(roles[name]["weights"].values()), 100)
+        for name in roles:
+            self.assertIn(f"`@{name}`", readme)
+            self.assertTrue(bundle["roles_meta"]["subtitles"][name])
+        for lens, data in lineup["lenses"].items():
+            with self.subTest(lens=lens):
+                exported = load_json(REPO_ROOT / f"profiles/by-lens/{lens}.json")
+                self.assertEqual(list(data["roles"]), list(roles))
+                self.assertEqual(data["roles"], exported["roles"])
+                self.assertEqual(data["roles"], bundle["channels"]["master"]["lenses"][lens]["roles"])
+
+    @unittest.skipUnless(shutil.which("node"), "JavaScript runtime required for explorer search")
+    def test_explorer_filters_and_inspects_specialists(self):
+        script = """
+        const fs = require("fs");
+        const assert = require("node:assert/strict");
+        const window = {};
+        eval(fs.readFileSync("site/data/bundle.js", "utf8"));
+        eval(fs.readFileSync("site/app.js", "utf8").replace("  boot();", `
+          state.bundle = window.__LINEUP_BUNDLE__;
+          state.layer = "B";
+          for (const [query, role] of [["@Lawyer", "lawyer"], ["legal", "lawyer"],
+              ["Physics", "physicist"], ["proofs", "mathematician"]]) {
+            state.search = query;
+            const html = renderLineupView();
+            assert.equal(state.selectedRole, role);
+            assert.ok(html.includes('class="inspector-role">@' + role + '</h3>'));
+            assert.ok(!html.includes('data-role="advisor"'));
+          }
+          state.search = "unmatched query";
+          assert.ok(!renderLineupView().includes('id="role-inspector"'));
+          state.search = "physicist";
+          state.selectedRole = "physicist";
+          state.lens = "unlimited";
+          state.selectedCandidateIdx = 1;
+          const candidates = activeLensData().roles.physicist.candidates;
+          // Exercise a second rank even when a future snapshot has fewer picks.
+          if (candidates.length < 2) candidates.push(...activeLensData().roles.advisor.candidates);
+          const payload = () => renderLineupView().split('id="copy-consume-btn" data-copy-raw="')[1]
+            .split('"')[0].replaceAll('&quot;', '"');
+          state.consumeMode = "json";
+          const pick = JSON.parse(payload());
+          assert.equal(pick.model_id, candidates[1].model_id);
+          assert.equal(pick.effort, candidates[1].effort);
+          state.consumeMode = "humans";
+          for (const [lang, fragment] of [["curl", "candidates[1]"], ["ts", "candidates?.[1]"],
+                                         ["py", "candidates[1]"]]) {
+            state.consumeLang = lang;
+            assert.ok(payload().includes(fragment));
+          }
+          state.consumeMode = "agents";
+          assert.ok(payload().includes("candidates[1]"));
+        `));
+        """
+        subprocess.run(["node", "-e", script], cwd=REPO_ROOT, check=True)
+
     def test_readme_markdown_uses_rendered_svg_tables_disclosures_and_zero_em_dashes(self):
         lineup = load_json(REPO_ROOT / "profiles/lineup.json")
         md = render_tables_markdown(lineup, repo_root=REPO_ROOT)
@@ -51,6 +117,9 @@ class SiteAndReadmeTests(unittest.TestCase):
                 self.assertTrue(root.tag.endswith("svg"))
                 self.assertIn("@advisor", svg)
                 self.assertIn("@vision", svg)
+                self.assertIn("@lawyer", svg)
+                self.assertIn("@physicist", svg)
+                self.assertIn("@mathematician", svg)
                 self.assertNotIn("—", svg)
         for theme in ("light", "dark"):
             stg_svg = render_staging_table_svg(lineup, theme)
