@@ -13,7 +13,7 @@
       "summary": "Frontier reasoning, architecture, hard debugging, and high-stakes decisions.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 31,
+      "rejected_count": 29,
       "candidates": [
         {
           "model_id": "claude-opus-5.6",
@@ -33,7 +33,7 @@
           "minutes_per_turn": 8.03,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -135,7 +135,7 @@
           "minutes_per_turn": 5.85,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -237,7 +237,7 @@
           "minutes_per_turn": 4.71,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -339,7 +339,7 @@
           "minutes_per_turn": 4.01,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -441,7 +441,7 @@
           "minutes_per_turn": 7.94,
           "output_tok_s": 57.9,
           "ttft_s": 2.22,
-          "tool_error_pct": 0.213,
+          "tool_error_pct": 0.202,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -517,7 +517,7 @@
           "minutes_per_turn": 9.45,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -585,7 +585,7 @@
           "minutes_per_turn": 6.36,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -653,7 +653,7 @@
           "minutes_per_turn": 7.33,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -715,7 +715,7 @@
           "minutes_per_turn": 5.03,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -777,7 +777,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -844,7 +844,7 @@
           "minutes_per_turn": 4.18,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -879,7 +879,7 @@
           "minutes_per_turn": 4.77,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -943,10 +943,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run claude-opus-5.6 at xhigh for top-end advisor work. It leads hard on the cited reasoning and coding ranks while costing 2.92c vs 10.95c for gpt-6.2-astra, with similar turn time.",
-        "why_won": "It wins by real margins at xhigh: Briefcase 96.2 vs 84.1, FrontierCode 2.0 99.5 vs 96.2, and HLE Diamond 98.8 vs 93.3, while also being cheaper.",
-        "catch": "You will feel false-positive safety refusals, and long-context runs need guardrails before the 160000 auto-compact point to avoid coherence rot and billing pain.",
-        "when_to_switch": "Switch to gpt-6.2-astra at xhigh if refusals block legitimate work or you need lower tool error, 0.213 vs 0.464, and can stomach 10.95c per turn.",
+        "summary": "Run Claude Opus 5.6 at xhigh for advisor work. It leads the hard reasoning set by a real margin and does it at 2.92c, but you will feel occasional false-positive refusals.",
+        "why_won": "Claude Opus 5.6@xhigh earned #1 with clear benchmark gaps: Briefcase rank 96.2 vs 84.1, FrontierCode 2.0 rank 99.5 vs 96.2, and HLE Diamond rank 98.8 vs 93.3.",
+        "catch": "The operational catch is false-positive safety refusals, plus long-context coherence rot near the 160000 auto-compact point and the 200k pricing cliff.",
+        "when_to_switch": "Switch to GPT-6.2 Astra@xhigh if refusals block real work or you need cleaner tool runs, since its tool error rate is 0.202 vs 0.607 for Claude.",
         "evidence_points": [
           "Briefcase percentile rank: claude-opus-5.6@xhigh 96.2 vs gpt-6.2-astra@xhigh 84.1",
           "FrontierCode 2.0 percentile rank: claude-opus-5.6@xhigh 99.5 vs gpt-6.2-astra@xhigh 96.2",
@@ -962,7 +962,7 @@
       "summary": "Complex multi-file implementation, refactors, and long-horizon autonomous engineering loops.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 51,
+      "rejected_count": 50,
       "candidates": [
         {
           "model_id": "claude-opus-5.6",
@@ -980,7 +980,7 @@
           "minutes_per_turn": 5.85,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -1080,7 +1080,7 @@
           "minutes_per_turn": 4.71,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -1183,7 +1183,7 @@
           "minutes_per_turn": 5.03,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -1242,7 +1242,7 @@
           "minutes_per_turn": 4.01,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -1342,7 +1342,7 @@
           "minutes_per_turn": 4.18,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1375,7 +1375,7 @@
           "minutes_per_turn": 3.23,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1408,7 +1408,7 @@
           "minutes_per_turn": 6.36,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -1473,7 +1473,7 @@
           "minutes_per_turn": 4.77,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -1551,7 +1551,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -1616,7 +1616,7 @@
           "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -1697,7 +1697,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -1756,7 +1756,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 213.0,
           "ttft_s": 0.78,
-          "tool_error_pct": 0.334,
+          "tool_error_pct": 0.28,
           "caution_flags": [
             "hacker-news: tool_call_errors",
             "hacker-news: english_to_chinese_switch"
@@ -1790,10 +1790,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run claude-opus-5.6@high if you want the strongest heavy coding loop under this subscription lens. You pay a small speed and cost tax versus Gemini for a clear coding lead, but refusals are the thing that will bite you.",
-        "why_won": "claude-opus-5.6@high wins on coding-heavy ranks that matter here: FrontierCode 2.0 at 99.1, Terminal-Bench 4.1 at 99.1, and Briefcase at 95.4.",
-        "catch": "False-positive safety refusals are the real operational risk, and Omniscience non-hallucination at high is 66.1 versus gemini-4-neon@high at 96.0.",
-        "when_to_switch": "Switch to gemini-4-neon@high if refusals or hallucination control hurt throughput, or to gemini-4-helium@xhigh if you need cheaper, faster turns at 1.01c and 4.18 min.",
+        "summary": "Run Claude Opus 5.6 at high for heavy engineering loops if you want the strongest code execution and repo work. You pay a small speed penalty and must watch for safety refusals and long-context rot.",
+        "why_won": "It wins on coding-heavy work by a real margin: FrontierCode 2.0 rank 99.1 at high vs Gemini 4 Neon high at 87.8, plus Terminal-Bench 4.1 rank 99.1 vs 95.5.",
+        "catch": "You will feel false-positive safety refusals, and its Omniscience non-hallucination rank at high is 66.1 vs Gemini 4 Neon high at 96.0, which is a big coherence trust gap.",
+        "when_to_switch": "Switch to Gemini 4 Neon at high if refusals block normal work or you need cleaner factual restraint; switch to Gemini 4 Helium at xhigh when subscription cost and turn speed matter more than top-end coding rank.",
         "evidence_points": [
           "FrontierCode 2.0 percentile rank: claude-opus-5.6@high 99.1 vs gemini-4-neon@high 87.8",
           "Terminal-Bench 4.1 percentile rank: claude-opus-5.6@high 99.1 vs gemini-4-neon@high 95.5",
@@ -1809,7 +1809,7 @@
       "summary": "Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 52,
+      "rejected_count": 51,
       "candidates": [
         {
           "model_id": "claude-opus-5.6",
@@ -1830,7 +1830,7 @@
           "minutes_per_turn": 5.85,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -1936,7 +1936,7 @@
           "minutes_per_turn": 4.71,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -2041,7 +2041,7 @@
           "minutes_per_turn": 4.01,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -2144,7 +2144,7 @@
           "minutes_per_turn": 7.33,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -2208,7 +2208,7 @@
           "minutes_per_turn": 5.03,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -2271,7 +2271,7 @@
           "minutes_per_turn": 6.36,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -2350,7 +2350,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -2430,7 +2430,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -2493,7 +2493,7 @@
           "minutes_per_turn": 4.77,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -2584,7 +2584,7 @@
           "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -2756,7 +2756,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -2810,10 +2810,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Opus 5.6 at high for orchestration if you want the best overall control at subscription pricing. It wins on memory, steerability, and cost, but you will feel its refusal quirks and weaker hallucination checks.",
-        "why_won": "FrontierMemory rank 100.0 at max, inferred for high, beats Gemini 4 Neon xhigh at 92.6, while Agent Steerability high is a near-tie at 93.8 vs 92.6 for less cost.",
-        "catch": "False-positive safety refusals are the real tax, and Omniscience non-hallucination at high is 66.1 vs Gemini 4 Neon xhigh at 95.6, which is a big practical gap.",
-        "when_to_switch": "Switch to Gemini 4 Neon at xhigh when cross-agent brief fidelity and BS detection matter more than cost, especially with ColleagueBench 92.0 vs 76.0 and BSBench v2 96.0 vs 87.7.",
+        "summary": "Run Claude Opus 5.6 at high for orchestration on standard subs. It is cheaper at 2.00c and faster at 5.85 min/turn, with enough memory and steerability to beat Gemini overall.",
+        "why_won": "FrontierMemory rank 100.0 at max, inferred for high, plus Agent Steerability rank 93.8 at high gave it the best orchestration mix without Gemini's 4.83c cost.",
+        "catch": "You will feel false-positive safety refusals, and its Omniscience non-hallucination rank 66.1 at high vs Gemini's 95.6 at xhigh means more supervision on shaky claims.",
+        "when_to_switch": "Switch to Gemini 4 Neon at xhigh when bluff detection and colleague-style delegation matter more: BSBench v2 rank 96.0 at xhigh vs Claude's inferred 87.7 at low, and ColleagueBench 92.0 vs 76.0.",
         "evidence_points": [
           "FrontierMemory percentile rank: claude-opus-5.6@max (inferred for high) 100.0 vs gemini-4-neon@xhigh 92.6",
           "Agent Steerability percentile rank: claude-opus-5.6@high 93.8 vs gemini-4-neon@xhigh 92.6",
@@ -2847,7 +2847,7 @@
           "minutes_per_turn": 3.23,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -2880,7 +2880,7 @@
           "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -2948,7 +2948,7 @@
           "minutes_per_turn": 2.39,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -2981,7 +2981,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 213.0,
           "ttft_s": 0.78,
-          "tool_error_pct": 0.334,
+          "tool_error_pct": 0.28,
           "caution_flags": [
             "hacker-news: tool_call_errors",
             "hacker-news: english_to_chinese_switch"
@@ -3017,7 +3017,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -3068,7 +3068,7 @@
           "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -3097,7 +3097,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -3133,7 +3133,7 @@
           "minutes_per_turn": 1.55,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -3166,7 +3166,7 @@
           "minutes_per_turn": 2.25,
           "output_tok_s": 257.4,
           "ttft_s": 5.24,
-          "tool_error_pct": 1.797,
+          "tool_error_pct": 1.79,
           "caution_flags": [
             "hacker-news: pricing_is_weird",
             "hacker-news: low_token_cutoff",
@@ -3194,7 +3194,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=1.80% (>0.9%)"
+                "tool_error_pct=1.79% (>0.9%)"
               ]
             }
           ]
@@ -3215,7 +3215,7 @@
           "minutes_per_turn": 0.89,
           "output_tok_s": 257.4,
           "ttft_s": 5.24,
-          "tool_error_pct": 1.797,
+          "tool_error_pct": 1.79,
           "caution_flags": [
             "hacker-news: pricing_is_weird",
             "hacker-news: low_token_cutoff",
@@ -3243,7 +3243,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=1.80% (>0.9%)"
+                "tool_error_pct=1.79% (>0.9%)"
               ]
             }
           ]
@@ -3264,7 +3264,7 @@
           "minutes_per_turn": 3.49,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -3297,7 +3297,7 @@
           "minutes_per_turn": 1.74,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -3316,10 +3316,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Gemini 4 Helium at high for daily work. It is far ahead on everyday reliability and automation, but you pay with slower 3.23-minute turns and a higher 0.70c effective cost.",
-        "why_won": "Gemini 4 Helium@high earned it with big rank gaps on Omniscience Non-Hallucination 94.7 vs 53.3, Briefcase 92.8 vs 63.3, and AutomationBench 92.2 vs 74.7.",
-        "catch": "You will feel the slower pace: 3.23 minutes per turn vs Claude Sonnet 5.6@low at 2.42, and it also costs 0.70c vs 0.62c.",
-        "when_to_switch": "Switch to Claude Sonnet 5.6@low if latency and lower tool error matter more, or if your work looks more like FrontierCode 2.0 where it ranks 89.7 vs Gemini 78.9.",
+        "summary": "Run gemini-4-helium@high for daily work. It is far ahead on the practical agent benches here, with only a small cost bump and slower 3.23-minute turns you will notice on back-and-forth loops.",
+        "why_won": "gemini-4-helium@high wins on Omniscience Non-Hallucination rank 94.7, Briefcase rank 92.8, and AutomationBench rank 92.2, which is a real gap over claude-sonnet-5.6@low.",
+        "catch": "You pay with patience: 3.23-minute turns vs 2.42 for claude-sonnet-5.6@low, and tool errors are higher at 0.814 vs 0.493 in fast interactive sessions.",
+        "when_to_switch": "Switch to claude-sonnet-5.6@low if tight edit loops matter more than benchmark headroom, or if FrontierCode 2.0 rank 89.7 vs 78.9 better matches your coding workload.",
         "evidence_points": [
           "Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs claude-sonnet-5.6@low 53.3",
           "Briefcase percentile rank: gemini-4-helium@high 92.8 vs claude-sonnet-5.6@low 63.3",
@@ -3352,7 +3352,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 213.0,
           "ttft_s": 0.78,
-          "tool_error_pct": 0.334,
+          "tool_error_pct": 0.28,
           "caution_flags": [
             "hacker-news: tool_call_errors",
             "hacker-news: english_to_chinese_switch"
@@ -3392,7 +3392,7 @@
           "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -3421,7 +3421,7 @@
           "minutes_per_turn": 3.85,
           "output_tok_s": 257.4,
           "ttft_s": 5.24,
-          "tool_error_pct": 1.797,
+          "tool_error_pct": 1.79,
           "caution_flags": [
             "hacker-news: pricing_is_weird",
             "hacker-news: low_token_cutoff",
@@ -3449,7 +3449,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=1.80% (>0.9%)"
+                "tool_error_pct=1.79% (>0.9%)"
               ]
             }
           ]
@@ -3470,7 +3470,7 @@
           "minutes_per_turn": 2.25,
           "output_tok_s": 257.4,
           "ttft_s": 5.24,
-          "tool_error_pct": 1.797,
+          "tool_error_pct": 1.79,
           "caution_flags": [
             "hacker-news: pricing_is_weird",
             "hacker-news: low_token_cutoff",
@@ -3498,7 +3498,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=1.80% (>0.9%)"
+                "tool_error_pct=1.79% (>0.9%)"
               ]
             }
           ]
@@ -3519,7 +3519,7 @@
           "minutes_per_turn": 0.89,
           "output_tok_s": 257.4,
           "ttft_s": 5.24,
-          "tool_error_pct": 1.797,
+          "tool_error_pct": 1.79,
           "caution_flags": [
             "hacker-news: pricing_is_weird",
             "hacker-news: low_token_cutoff",
@@ -3547,7 +3547,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=1.80% (>0.9%)"
+                "tool_error_pct=1.79% (>0.9%)"
               ]
             }
           ]
@@ -3568,7 +3568,7 @@
           "minutes_per_turn": 3.49,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -3601,7 +3601,7 @@
           "minutes_per_turn": 1.74,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -3620,10 +3620,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run deepseek-v4.1-flash-1214@max for cheap, fast subagents and bulk automation. It clears the field on coding and terminal work; the real trade-off is occasional tool-call and language-switch weirdness.",
-        "why_won": "deepseek-v4.1-flash-1214@max wins on Terminal-Bench 4.1 at 86.1 vs glm-5.3@max estimated for high at 72.7, with $0 cost and 213.0 tok/s throughput.",
-        "catch": "You will feel some tool-call quirks and occasional English-to-Chinese switches, even if dossier notes say fewer tool call errors than peers.",
-        "when_to_switch": "Switch to glm-5.3@high if hallucination control matters more than raw automation, since Omniscience Non-Hallucination shows 59.9 for glm-5.3@max estimated for high vs 24.2 for deepseek-v4.1-flash-1214@max.",
+        "summary": "Run deepseek-v4.1-flash-1214@max for cheap, high-volume subagents. It wins the mechanical work that matters here and feels much faster than the paid alternatives.",
+        "why_won": "It leads where small agents earn their keep: AutomationBench rank 81.2 at max, FrontierCode 2.0 rank 63.8 at max, and Terminal-Bench 4.1 rank 86.1 at max.",
+        "catch": "You are buying speed and throughput, not careful truthfulness: Omniscience Non-Hallucination rank is 24.2 at max, and reports mention occasional English-to-Chinese switches.",
+        "when_to_switch": "Switch to glm-5.3@high if bad assertions hurt more than slower turns, since its borrowed Omniscience Non-Hallucination rank is 59.9 for high versus 24.2 at max for DeepSeek.",
         "evidence_points": [
           "AutomationBench percentile rank: deepseek-v4.1-flash-1214@max 81.2",
           "FrontierCode 2.0 percentile rank: deepseek-v4.1-flash-1214@max 63.8 vs glm-5.3@max (inferred for high) 43.2",
@@ -3637,7 +3637,7 @@
       "summary": "Legal research, case law and contract review. Have counsel verify citations and advice.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 47,
+      "rejected_count": 46,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -3655,7 +3655,7 @@
           "minutes_per_turn": 3.23,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -3690,7 +3690,7 @@
           "minutes_per_turn": 2.39,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -3727,7 +3727,7 @@
           "minutes_per_turn": 6.36,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -3786,7 +3786,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -3843,7 +3843,7 @@
           "minutes_per_turn": 1.55,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -3878,7 +3878,7 @@
           "minutes_per_turn": 4.01,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -3960,7 +3960,7 @@
           "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -4090,7 +4090,7 @@
           "minutes_per_turn": 6.29,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -4124,7 +4124,7 @@
           "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -4156,7 +4156,7 @@
           "minutes_per_turn": 6.64,
           "output_tok_s": 252.3,
           "ttft_s": 0.84,
-          "tool_error_pct": 0.395,
+          "tool_error_pct": 0.353,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -4197,7 +4197,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -4219,16 +4219,16 @@
         }
       ],
       "interpretation": {
-        "summary": "gemini-4-helium@high scores 92.0 vs gpt-6.3-astra@high at 88.7. Vals Legal Research percentile rank: gemini-4-helium@high 92.3 vs gpt-6.3-astra@max (inferred for high) 82.7. Available results cover 50% of the role's benchmark weight.",
-        "why_won": "gemini-4-helium@high scores 92.0 vs gpt-6.3-astra@high at 88.7. Vals Legal Research percentile rank: gemini-4-helium@high 92.3 vs gpt-6.3-astra@max (inferred for high) 82.7.",
-        "catch": "Available results cover 50% of the role's benchmark weight.",
-        "when_to_switch": "For a second opinion, try gpt-6.3-astra@high (88.7, 6.4m).",
+        "summary": "Run gemini-4-helium at high for legal work if you want the best subscription value. It leads the legal ranks by a real margin while being much faster and cheaper than Astra.",
+        "why_won": "It wins on Vals Legal Research at high with a 92.3 rank vs gpt-6.3-astra estimated 82.7 at high, and on Omniscience Law at high 91.6 vs 83.3.",
+        "catch": "Coverage is only 50.0, so this pick rests on fewer direct legal reads than Astra's 100.0 coverage and you should expect less evidence breadth behind the score.",
+        "when_to_switch": "Switch to gpt-6.3-astra at high if you want the wider 100.0 coverage set and lower tool error 0.604 over 0.814, and can eat 6.36-minute turns plus 4.34c cost.",
         "evidence_points": [
           "Vals Legal Research percentile rank: gemini-4-helium@high 92.3 vs gpt-6.3-astra@max (inferred for high) 82.7",
           "Omniscience Law percentile rank: gemini-4-helium@high 91.6 vs gpt-6.3-astra@high 83.3",
           "Turn latency: gemini-4-helium@high 3.2m vs gpt-6.3-astra@high 6.4m"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "physicist": {
@@ -4236,7 +4236,7 @@
       "summary": "Physics research, derivations and simulations. Check units, assumptions and limiting cases.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 46,
+      "rejected_count": 45,
       "candidates": [
         {
           "model_id": "gpt-6.3-astra",
@@ -4254,7 +4254,7 @@
           "minutes_per_turn": 6.36,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -4309,7 +4309,7 @@
           "minutes_per_turn": 4.71,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -4389,7 +4389,7 @@
           "minutes_per_turn": 4.01,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -4469,7 +4469,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -4524,7 +4524,7 @@
           "minutes_per_turn": 7.33,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -4570,7 +4570,7 @@
           "minutes_per_turn": 4.18,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -4659,7 +4659,7 @@
           "minutes_per_turn": 3.23,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -4692,7 +4692,7 @@
           "minutes_per_turn": 4.77,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -4760,7 +4760,7 @@
           "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -4828,7 +4828,7 @@
           "minutes_per_turn": 2.39,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -4861,7 +4861,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -4883,10 +4883,10 @@
         }
       ],
       "interpretation": {
-        "summary": "gpt-6.3-astra@high scores 94.2 vs claude-opus-5.6@medium at 92.8. TB-Science percentile rank: gpt-6.3-astra@high 97.3 vs claude-opus-5.6@medium 88.5. BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for high) 58.3 vs claude-opus-5.6@low (inferred for medium) 87.7.",
-        "why_won": "gpt-6.3-astra@high scores 94.2 vs claude-opus-5.6@medium at 92.8. TB-Science percentile rank: gpt-6.3-astra@high 97.3 vs claude-opus-5.6@medium 88.5.",
-        "catch": "BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for high) 58.3 vs claude-opus-5.6@low (inferred for medium) 87.7.",
-        "when_to_switch": "Swap to claude-opus-5.6@medium when BSBench v2 matters more than peak role score.",
+        "summary": "Run gpt-6.3-astra at high for hardest physics work. It wins the science-heavy ranks by a real margin, but you pay with slower turns, higher cost, and shakier coherence than Opus 5.6.",
+        "why_won": "TB-Science rank 97.3 at high vs Opus 5.6 medium at 88.5 is a clear physics gap, with another lead on FrontierPhysics 94.2 vs 90.0.",
+        "catch": "You will feel the coherence tax: BSBench v2 estimated rank 58.3 at high vs Opus 5.6 medium estimated 87.7, plus 6.36 min turns and 4.34c cost.",
+        "when_to_switch": "Switch to claude-opus-5.6 at medium if you need faster 4.71 min turns, cheaper 1.52c runs, or cleaner consistency on CritPt v2 97.7 and non-hallucination 65.6.",
         "evidence_points": [
           "TB-Science percentile rank: gpt-6.3-astra@high 97.3 vs claude-opus-5.6@medium 88.5",
           "FrontierPhysics percentile rank: gpt-6.3-astra@high 94.2 vs claude-opus-5.6@medium 90.0",
@@ -4894,7 +4894,7 @@
           "BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for high) 58.3 vs claude-opus-5.6@low (inferred for medium) 87.7",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "mathematician": {
@@ -4902,7 +4902,7 @@
       "summary": "Check mathematical proofs, find counterexamples and solve multi-step problems.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 53,
+      "rejected_count": 52,
       "candidates": [
         {
           "model_id": "gpt-6.3-astra",
@@ -4923,7 +4923,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -4978,7 +4978,7 @@
           "minutes_per_turn": 7.33,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -5085,7 +5085,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -5134,7 +5134,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -5174,7 +5174,7 @@
           "minutes_per_turn": 3.63,
           "output_tok_s": 120.4,
           "ttft_s": 5.04,
-          "tool_error_pct": 0.622,
+          "tool_error_pct": 0.616,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -5237,7 +5237,7 @@
           "minutes_per_turn": 1.55,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -5274,7 +5274,7 @@
           "minutes_per_turn": 1.74,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -5310,7 +5310,7 @@
           "minutes_per_turn": 6.64,
           "output_tok_s": 252.3,
           "ttft_s": 0.84,
-          "tool_error_pct": 0.395,
+          "tool_error_pct": 0.353,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -5353,7 +5353,7 @@
           "minutes_per_turn": 4.09,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -5386,7 +5386,7 @@
           "minutes_per_turn": 6.29,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -5419,7 +5419,7 @@
           "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -5434,10 +5434,10 @@
         }
       ],
       "interpretation": {
-        "summary": "gpt-6.3-astra@medium scores 96.6 vs gemini-4-neon@xhigh at 94.3. FrontierMath tier 4 percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs gemini-4-neon@xhigh 92.7. Omniscience non-hallucination percentile rank: gpt-6.3-astra@medium 44.5 vs gemini-4-neon@xhigh 95.6.",
-        "why_won": "gpt-6.3-astra@medium scores 96.6 vs gemini-4-neon@xhigh at 94.3. FrontierMath tier 4 percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs gemini-4-neon@xhigh 92.7.",
-        "catch": "Omniscience non-hallucination percentile rank: gpt-6.3-astra@medium 44.5 vs gemini-4-neon@xhigh 95.6.",
-        "when_to_switch": "Swap to gemini-4-neon@xhigh when Omniscience non-hallucination matters more than peak role score.",
+        "summary": "Run gpt-6.3-astra at medium if hard math is the job. It leads on FrontierMath while staying cheaper and faster than Gemini, but you will feel more shaky truthfulness outside the proof lane.",
+        "why_won": "It wins on FrontierMath tier 4 at max, estimated for medium, with a 100.0 rank vs Gemini 4 Neon xhigh at 92.7, and it does it in 3.65 minutes for 2.07c.",
+        "catch": "Its Omniscience non-hallucination rank at medium is 44.5 vs Gemini 4 Neon xhigh at 95.6, so expect more confident wrong turns when the task drifts from strict math proof work.",
+        "when_to_switch": "Switch to Gemini 4 Neon xhigh when you need cleaner factual restraint or less BS risk; it leads BSBench v2 at 96.0 vs Astra max estimated for medium at 58.3.",
         "evidence_points": [
           "FrontierMath tier 4 percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs gemini-4-neon@xhigh 92.7",
           "FrontierMath tiers 1-3 percentile rank: gpt-6.3-astra@max (inferred for medium) 99.3 vs gemini-4-neon@xhigh 95.7",
@@ -5445,7 +5445,7 @@
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
           "Turn latency: gpt-6.3-astra@medium 3.6m vs gemini-4-neon@xhigh 7.3m"
         ],
-        "author": "fallback"
+        "author": "llm:gpt-5.4"
       }
     },
     "design": {
@@ -5453,7 +5453,7 @@
       "summary": "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 66,
+      "rejected_count": 65,
       "candidates": [
         {
           "model_id": "gpt-6.3-astra",
@@ -5487,7 +5487,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -5562,7 +5562,7 @@
           "minutes_per_turn": 3.63,
           "output_tok_s": 120.4,
           "ttft_s": 5.04,
-          "tool_error_pct": 0.622,
+          "tool_error_pct": 0.616,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -5641,7 +5641,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -5697,7 +5697,7 @@
           "minutes_per_turn": 5.03,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -5764,7 +5764,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -5816,7 +5816,7 @@
           "minutes_per_turn": 4.09,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -5851,7 +5851,7 @@
           "minutes_per_turn": 6.29,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -5886,7 +5886,7 @@
           "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -5918,7 +5918,7 @@
           "minutes_per_turn": 5.76,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -5954,7 +5954,7 @@
           "minutes_per_turn": 3.49,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -5990,7 +5990,7 @@
           "minutes_per_turn": 1.74,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -6009,10 +6009,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at medium if you want the strongest design output. You pay more than claude-opus-5.5 and only get 75.0 coverage, but the visual quality gap is big enough to feel.",
-        "why_won": "It wins on ClutterBench at medium with a 91.8 rank vs 24.7 for claude-opus-5.5@medium, which usually shows up as cleaner hierarchy and less visual sludge.",
-        "catch": "Coverage is only 75.0 and the price is 2.07c vs 1.34c for claude-opus-5.5, so you are buying a narrower, pricier bet with a monitor-worthy hype-to-reliability gap.",
-        "when_to_switch": "Switch to claude-opus-5.5 at medium if you need full 100.0 coverage, lower cost at 1.34c, and much faster output at 120.4 tok/s, as long as you can tolerate false-positive refusals.",
+        "summary": "Run gpt-6.3-astra at medium if design quality is the job. It is much stronger on clutter and still fast enough, but you pay more and only 75.0 coverage is mapped here.",
+        "why_won": "It wins on ClutterBench at medium with a 91.8 rank versus 24.7 for claude-opus-5.5@medium, which is the kind of gap you actually see in messy UI cleanup.",
+        "catch": "Coverage is only 75.0 here and the dossier flags a hype versus reliability gap, so watch production behavior instead of trusting launch-week vibes.",
+        "when_to_switch": "Switch to claude-opus-5.5@medium if you need full 100.0 coverage and lower 1.34c cost, or to gpt-6.2-sol@low when 2.05-minute turns matter more than top-tier design taste.",
         "evidence_points": [
           "ClutterBench percentile rank: gpt-6.3-astra@medium 91.8 vs claude-opus-5.5@medium 24.7",
           "Frontier Design percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs claude-opus-5.5@max (inferred for medium) 90.3",
@@ -6028,7 +6028,7 @@
       "summary": "Art direction and original concepts, using visual preference and anti-slop proxies.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 70,
+      "rejected_count": 69,
       "candidates": [
         {
           "model_id": "gpt-6.3-astra",
@@ -6061,7 +6061,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -6134,7 +6134,7 @@
           "minutes_per_turn": 3.63,
           "output_tok_s": 120.4,
           "ttft_s": 5.04,
-          "tool_error_pct": 0.622,
+          "tool_error_pct": 0.616,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -6197,7 +6197,7 @@
           "minutes_per_turn": 4.09,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -6229,7 +6229,7 @@
           "minutes_per_turn": 6.29,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -6261,7 +6261,7 @@
           "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -6365,7 +6365,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -6427,7 +6427,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -6449,10 +6449,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra medium if you want the strongest creative taste and concept generation. It beats Claude by a real margin here, but you pay more and should watch the day-1 reliability gap.",
-        "why_won": "It wins on TasteBench Original Design with an inferred medium rank of 100.0 vs 83.3 for claude-opus-5.5, and also leads Frontier Design with an inferred medium rank of 100.0 vs 90.3.",
-        "catch": "Coverage is only 65.0 and borrowed from max or unknown effort, so expect more uncertainty than the score suggests; it also costs 2.07c vs 1.34c for Claude.",
-        "when_to_switch": "Switch to claude-opus-5.5 medium if you need fuller benchmark coverage, cheaper turns, or you hit Astra reliability issues and can tolerate false-positive safety refusals.",
+        "summary": "Run gpt-6.3-astra medium if you want the strongest creative taste and concept generation. You pay more than Opus 5.5 for a clear design-quality lead, with similar turn time and a launch-hype reliability watch item.",
+        "why_won": "It leads on TasteBench Original Design at effort unknown, inferred for medium, with a 100.0 rank vs 83.3 for claude-opus-5.5, and also leads Frontier Design at max, inferred for medium, 100.0 vs 90.3.",
+        "catch": "Coverage is only 65.0, all inferred, and the failure note is a real reliability monitor; at 2.07c it also costs more than Opus 5.5's 1.34c for roughly the same 3.65 vs 3.63 minute turn time.",
+        "when_to_switch": "Switch to claude-opus-5.5 medium if you want cheaper runs, 100.0 coverage, faster output at 120.4 tok/s vs 50.5 tok/s, and can tolerate possible false-positive safety refusals.",
         "evidence_points": [
           "TasteBench Original Design percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0 vs claude-opus-5.5 (effort unknown, inferred for medium) 83.3",
           "Frontier Design percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs claude-opus-5.5@max (inferred for medium) 90.3",
@@ -6467,7 +6467,7 @@
       "summary": "Landing pages, responsive HTML and React websites.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 53,
+      "rejected_count": 52,
       "candidates": [
         {
           "model_id": "claude-opus-5.6",
@@ -6499,7 +6499,7 @@
           "minutes_per_turn": 5.85,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -6596,7 +6596,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -6668,7 +6668,7 @@
           "minutes_per_turn": 4.01,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -6762,7 +6762,7 @@
           "minutes_per_turn": 4.18,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -6812,7 +6812,7 @@
           "minutes_per_turn": 1.55,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -6845,7 +6845,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 213.0,
           "ttft_s": 0.78,
-          "tool_error_pct": 0.334,
+          "tool_error_pct": 0.28,
           "caution_flags": [
             "hacker-news: tool_call_errors",
             "hacker-news: english_to_chinese_switch"
@@ -6956,7 +6956,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -6992,7 +6992,7 @@
           "minutes_per_turn": 5.76,
           "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.574,
+          "tool_error_pct": 0.568,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -7024,7 +7024,7 @@
           "minutes_per_turn": 1.56,
           "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.574,
+          "tool_error_pct": 0.568,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -7056,7 +7056,7 @@
           "minutes_per_turn": 1.74,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -7093,7 +7093,7 @@
           "minutes_per_turn": 4.09,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -7108,10 +7108,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Opus 5.6 high if you want the safest pick for web design output quality. It leads this role by 2.3 role-score points, but GPT-6.3 Astra medium is faster and nearly tied on webdev ranks.",
-        "why_won": "It posts the top role score at 99.3, and the web gap is basically a tie: Arena WebDev HTML 99.4 at high vs GPT-6.3 Astra max estimated for medium at 100.0.",
-        "catch": "You will feel the 5.85-minute turns, and false-positive safety refusals are a real production tax when prompts get edgy or brand-heavy.",
-        "when_to_switch": "Switch to GPT-6.3 Astra medium when turnaround matters more than a near-dead-heat quality edge, or when Claude refusals start blocking normal landing-page work.",
+        "summary": "Claude Opus 5.6 at high is the pick if you want the best judged web output and fast enough turns. The gap is small, so the real trade-off is cleaner direct evidence vs GPT-6.3 Astra's broader but inferred coverage.",
+        "why_won": "It leads the role score at 99.3, with direct Arena WebDev HTML rank 99.4 at high and Arena WebDev React rank 99.3 at high.",
+        "catch": "You will feel false-positive safety refusals, and 5.85-minute turns are slower than GPT-6.3 Astra's 3.65 when you're iterating hard on page polish.",
+        "when_to_switch": "Switch to GPT-6.3 Astra at medium if refusals block normal web work or you need faster 3.65-minute turns and full 100.0 coverage, accepting borrowed max-effort ranks.",
         "evidence_points": [
           "Arena WebDev HTML percentile rank: claude-opus-5.6@high 99.4 vs gpt-6.3-astra@max (inferred for medium) 100.0",
           "Arena WebDev React percentile rank: claude-opus-5.6@high 99.3 vs gpt-6.3-astra@max (inferred for medium) 100.0",
@@ -7126,7 +7126,7 @@
       "summary": "Application UI, information hierarchy and visual density.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 62,
+      "rejected_count": 61,
       "candidates": [
         {
           "model_id": "gpt-6.3-astra",
@@ -7147,7 +7147,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -7205,7 +7205,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -7243,7 +7243,7 @@
           "minutes_per_turn": 4.71,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -7325,7 +7325,7 @@
           "minutes_per_turn": 4.01,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -7407,7 +7407,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 213.0,
           "ttft_s": 0.78,
-          "tool_error_pct": 0.334,
+          "tool_error_pct": 0.28,
           "caution_flags": [
             "hacker-news: tool_call_errors",
             "hacker-news: english_to_chinese_switch"
@@ -7428,6 +7428,74 @@
           }
         },
         {
+          "model_id": "gemini-4-carbon",
+          "family": "gemini",
+          "effort": "low",
+          "role_score": 55.68,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 75.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 75.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "arena-webdev-react": "high",
+            "clutterbench-raw": "high",
+            "frontier-design-critique": "high"
+          },
+          "effective_cents_per_turn": 2.1953,
+          "api_usd_per_turn": 0.382,
+          "minutes_per_turn": 3.51,
+          "output_tok_s": 84.8,
+          "ttft_s": 7.31,
+          "tool_error_pct": 1.444,
+          "caution_flags": [
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: release_delay",
+            "hacker-news: tool_calling_flaky",
+            "hacker-news: expensive"
+          ],
+          "providers": {
+            "google": {
+              "model": "gemini-4-carbon",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-carbon",
+              "effort_key": "thought_level"
+            },
+            "vertex": {
+              "model": "gemini-4-carbon",
+              "effort_key": "thinkingLevel"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-carbon",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.44% (>0.9%)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "low",
@@ -7446,7 +7514,7 @@
           "minutes_per_turn": 4.09,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -7478,7 +7546,7 @@
           "minutes_per_turn": 6.29,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -7510,7 +7578,7 @@
           "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -7520,56 +7588,6 @@
             "opencode": {
               "model": "opencode/glm-5.3",
               "effort_key": "variant"
-            }
-          }
-        },
-        {
-          "model_id": "gemini-4-neon",
-          "family": "gemini",
-          "effort": "high",
-          "role_score": 43.29,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 100.0,
-          "direct_coverage_pct": 25.0,
-          "inferred_coverage_pct": 75.0,
-          "configuration_coverage_pct": null,
-          "inferred_from": {
-            "arena-webdev-react": "xhigh",
-            "tastebench-visual-design-web-apps": "unknown",
-            "frontier-design-critique": "xhigh"
-          },
-          "effective_cents_per_turn": 2.2303,
-          "api_usd_per_turn": 1.1642,
-          "minutes_per_turn": 5.03,
-          "output_tok_s": 126.7,
-          "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
-          "caution_flags": [
-            "hacker-news: confusing_naming_convention",
-            "hacker-news: access_restrictions",
-            "hacker-news: expensive",
-            "hacker-news: release_fatigue",
-            "hacker-news: benchmaxed",
-            "hacker-news: misleading_benchmark",
-            "hacker-news: hard_to_access",
-            "hacker-news: slow"
-          ],
-          "providers": {
-            "google": {
-              "model": "gemini-4-neon",
-              "effort_key": "thinkingLevel"
-            },
-            "antigravity": {
-              "model": "gemini-4-neon",
-              "effort_key": "thought_level"
-            },
-            "vertex": {
-              "model": "gemini-4-neon",
-              "effort_key": "thinkingLevel"
-            },
-            "openrouter": {
-              "model": "google/gemini-4-neon",
-              "effort_key": "reasoning.effort"
             }
           }
         },
@@ -7594,7 +7612,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -7642,7 +7660,7 @@
           "minutes_per_turn": 5.76,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -7677,7 +7695,7 @@
           "minutes_per_turn": 3.49,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -7696,10 +7714,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at medium if UI generation quality is the priority. It leads this role, but you are buying inferred wins and weaker coherence than the score suggests.",
-        "why_won": "It earns #1 on role score at 95.5 and posts Arena WebDev React 100.0 at max, inferred for medium, over gpt-6.2-sol at 91.9 inferred for low.",
-        "catch": "You will feel the coherence tax: BSBench v2 is 58.3 at max, inferred for medium, versus claude-opus-5.6 at 87.7 inferred for medium, plus 3.65 minute turns.",
-        "when_to_switch": "Switch to gpt-6.2-sol when you want cheaper, faster iteration at 0.82c and 2.05 minute turns, or to claude-opus-5.6 when refusals are tolerable but coherence matters more.",
+        "summary": "Run GPT-6.3 Astra medium if you want the strongest UI and web-app taste under a standard sub. It wins on design-facing ranks, but you will trade away some coherence and pay more than Sol.",
+        "why_won": "Astra medium earns it with TasteBench Web Apps rank 100.0, plus a 100.0 vs 91.9 edge on Arena WebDev React where that rank is inferred from max for medium.",
+        "catch": "The catch is coherence: Astra medium trails Claude on BSBench v2 by 29.4 ranks and on Omniscience non-hallucination by 21.1, so polish can come with shakier reasoning.",
+        "when_to_switch": "Switch to GPT-6.2 Sol low when UI density and clutter control matter more than peak taste, or when 2.07c and 3.65-minute turns feel too heavy versus 0.82c and 2.05 minutes.",
         "evidence_points": [
           "TasteBench Web Apps percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0",
           "Arena WebDev React percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs gpt-6.2-sol@max (inferred for low) 91.9",
@@ -7735,7 +7753,7 @@
           "minutes_per_turn": 3.63,
           "output_tok_s": 120.4,
           "ttft_s": 5.04,
-          "tool_error_pct": 0.622,
+          "tool_error_pct": 0.616,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -7797,7 +7815,7 @@
           "minutes_per_turn": 2.87,
           "output_tok_s": 57.9,
           "ttft_s": 2.22,
-          "tool_error_pct": 0.213,
+          "tool_error_pct": 0.202,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -7852,7 +7870,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -7888,7 +7906,7 @@
           "minutes_per_turn": 5.76,
           "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.574,
+          "tool_error_pct": 0.568,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -7919,7 +7937,7 @@
           "minutes_per_turn": 1.56,
           "output_tok_s": 60.0,
           "ttft_s": 2.06,
-          "tool_error_pct": 0.574,
+          "tool_error_pct": 0.568,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -7950,7 +7968,7 @@
           "minutes_per_turn": 1.74,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -7969,10 +7987,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Opus 5.5 at medium if pixel-faithful recreation is the job. It wins Arena Image to WebDev by a hair while costing 1.34c vs Astra's 4.20c, but you may eat random safety refusals.",
-        "why_won": "Arena Image to WebDev rank is 100.0 for claude-opus-5.5@max, borrowed for medium, vs 98.6 for gpt-6.2-astra@max, borrowed for medium, and it is far cheaper per turn.",
-        "catch": "The lead is only 1.4 points, while Astra is cleaner operationally with tool error 0.213 vs 0.622 and much stronger MLCR dense recall at medium, 89.6 vs 67.4.",
-        "when_to_switch": "Switch to gpt-6.2-astra at medium if false-positive safety refusals block normal UI work or you need better factual stability, especially Omniscience non-hallucination 40.1 vs 20.7 at medium.",
+        "summary": "Pick Claude Opus 5.5 medium for image-to-UI reproduction if you want the top visual match at subscription pricing. It wins by a hair on Arena Image to WebDev, but you will trade away reliability and cleaner recall.",
+        "why_won": "Arena Image to WebDev percentile rank is 100.0 for Claude Opus 5.5 at max, borrowed for medium, versus 98.6 for GPT-6.2 Astra at max, borrowed for medium.",
+        "catch": "You will feel the rough edges: false-positive safety refusals, 3.63-minute turns, and weaker MLCR dense recall 67.4 plus Omniscience non-hallucination 20.7 at medium.",
+        "when_to_switch": "Switch to GPT-6.2 Astra medium if refusals or factual drift hit your flow; it is faster at 2.87 minutes and much stronger on MLCR dense recall 89.6 and Omniscience 40.1.",
         "evidence_points": [
           "Arena Image to WebDev percentile rank: claude-opus-5.5@max (inferred for medium) 100.0 vs gpt-6.2-astra@max (inferred for medium) 98.6",
           "MLCR dense recall percentile rank: claude-opus-5.5@medium 67.4 vs gpt-6.2-astra@medium 89.6",
@@ -8007,7 +8025,7 @@
           "minutes_per_turn": 3.63,
           "output_tok_s": 120.4,
           "ttft_s": 5.04,
-          "tool_error_pct": 0.622,
+          "tool_error_pct": 0.616,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -8125,7 +8143,7 @@
           "minutes_per_turn": 4.09,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -8156,7 +8174,7 @@
           "minutes_per_turn": 6.29,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -8187,7 +8205,7 @@
           "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -8218,7 +8236,7 @@
           "minutes_per_turn": 1.74,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -8237,10 +8255,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Opus 5.5 medium for motion-code work when you want the strongest output. It beats GPT-6.1 Sol medium hard on Code2Video-AA, but you will trade some reliability for that edge.",
-        "why_won": "Code2Video-AA percentile rank is 100.0 for claude-opus-5.5@max, borrowed for medium, versus 89.7 for gpt-6.1-sol@max, borrowed for medium. That is a real gap, not a photo finish.",
-        "catch": "You will feel the refusal and factual wobble risk: tool error is 0.622, and Omniscience non-hallucination percentile rank at medium is 20.7 versus 48.0 for GPT-6.1 Sol medium.",
-        "when_to_switch": "Switch to GPT-6.1 Sol medium if refusals or recall misses are burning time; MLCR dense recall percentile rank at medium is 87.8 versus 67.4, with lower tool error at 0.168.",
+        "summary": "Run claude-opus-5.5 medium for code-generated animation when output quality matters most. It has a real Code2Video-AA lead, but you will eat more false refusals and shakier factual discipline.",
+        "why_won": "Code2Video-AA percentile rank is 100.0 at max, borrowed for medium, versus 89.7 for gpt-6.1-sol, and it is slightly cheaper at 1.34c vs 1.57c.",
+        "catch": "You will feel the false-positive safety refusals, and its Omniscience non-hallucination percentile rank at medium is just 20.7 versus 48.0 for gpt-6.1-sol.",
+        "when_to_switch": "Switch to gpt-6.1-sol medium if refusals block normal animation prompts or you need cleaner recall, where MLCR dense recall percentile rank is 87.8 vs 67.4.",
         "evidence_points": [
           "Code2Video-AA percentile rank: claude-opus-5.5@max (inferred for medium) 100.0 vs gpt-6.1-sol@max (inferred for medium) 89.7",
           "Omniscience non-hallucination percentile rank: claude-opus-5.5@medium 20.7 vs gpt-6.1-sol@medium 48.0",
@@ -8275,7 +8293,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -8332,7 +8350,7 @@
           "minutes_per_turn": 3.63,
           "output_tok_s": 120.4,
           "ttft_s": 5.04,
-          "tool_error_pct": 0.622,
+          "tool_error_pct": 0.616,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -8394,7 +8412,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -8426,10 +8444,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at medium if slide taste is the job. It is far ahead on TasteBench Slides, but you pay more and need to watch reliability drift under real workloads.",
-        "why_won": "TasteBench Slides rank at inferred medium is 100.0 for gpt-6.3-astra vs 85.7 for claude-opus-5.5, a real gap you will see in layout taste and visual storytelling.",
-        "catch": "It costs 2.07c vs 1.34c for Opus 5.5, and the dossier plus failure triage both point to hype-gap and reliability monitoring work in production.",
-        "when_to_switch": "Switch to claude-opus-5.5 medium when you need near-identical turn time at 3.63 vs 3.65 minutes, much faster output at 120.4 vs 50.5 tok/s, and lower cost.",
+        "summary": "Run gpt-6.3-astra at medium if slide taste matters most. It is a big TasteBench Slides gap over #2, but you pay more and should watch for day-1 hype outrunning production reality.",
+        "why_won": "TasteBench Slides percentile rank at inferred medium is 100.0 for gpt-6.3-astra versus 85.7 for claude-opus-5.5, which is a real separation for layout and visual storytelling.",
+        "catch": "It costs 2.07c versus 1.34c for Opus 5.5, and the failure triage explicitly flags a real-world reliability gap you should monitor.",
+        "when_to_switch": "Switch to claude-opus-5.5 at medium if cost matters more than the 14.3-point TasteBench Slides gap, or if Astra's launch-era reliability wobble shows up in your flow.",
         "evidence_points": [
           "TasteBench Slides percentile rank: gpt-6.3-astra (effort unknown, inferred for medium) 100.0 vs claude-opus-5.5 (effort unknown, inferred for medium) 85.7",
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
@@ -8460,7 +8478,7 @@
       "summary": "3D scene generation, Three.js/WebGL, CAD, and spatial reasoning.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 59,
+      "rejected_count": 58,
       "candidates": [
         {
           "model_id": "gpt-6.3-astra",
@@ -8482,7 +8500,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -8541,7 +8559,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -8581,7 +8599,7 @@
           "minutes_per_turn": 4.01,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -8664,7 +8682,7 @@
           "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -8732,7 +8750,7 @@
           "minutes_per_turn": 7.33,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -8763,6 +8781,75 @@
           }
         },
         {
+          "model_id": "gemini-4-carbon",
+          "family": "gemini",
+          "effort": "low",
+          "role_score": 76.59,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "aa-3d": "high",
+            "bg-cadbench": "xhigh",
+            "blueprintbench-2": "unknown",
+            "voxelbench-text": "high"
+          },
+          "effective_cents_per_turn": 2.1953,
+          "api_usd_per_turn": 0.382,
+          "minutes_per_turn": 3.51,
+          "output_tok_s": 84.8,
+          "ttft_s": 7.31,
+          "tool_error_pct": 1.444,
+          "caution_flags": [
+            "hacker-news: benchmark_hype_gap",
+            "hacker-news: release_delay",
+            "hacker-news: tool_calling_flaky",
+            "hacker-news: expensive"
+          ],
+          "providers": {
+            "google": {
+              "model": "gemini-4-carbon",
+              "effort_key": "thinkingLevel"
+            },
+            "antigravity": {
+              "model": "gemini-4-carbon",
+              "effort_key": "thought_level"
+            },
+            "vertex": {
+              "model": "gemini-4-carbon",
+              "effort_key": "thinkingLevel"
+            },
+            "openrouter": {
+              "model": "google/gemini-4-carbon",
+              "effort_key": "reasoning.effort"
+            }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=1.44% (>0.9%)"
+              ]
+            },
+            {
+              "id": "benchmark_hype_gap",
+              "title": "Day-1 Launch Hype vs Real-World Reliability Gap",
+              "classification": "harness_mitigable",
+              "verdict": "monitor",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "caution_flag:benchmark_hype_gap"
+              ]
+            }
+          ]
+        },
+        {
           "model_id": "gemini-4-neon",
           "family": "gemini",
           "effort": "low",
@@ -8781,7 +8868,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -8831,7 +8918,7 @@
           "minutes_per_turn": 1.74,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -8850,10 +8937,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at medium if 3D output quality is the job. It leads the 3D stack by a real margin, but you pay with slower 3.65-minute turns and weaker coherence than Claude.",
-        "why_won": "It wins on 3D-specific ranks across the board: AA 3D at max inferred for medium 100.0 vs 90.9, VoxelBench at max inferred for medium 100.0 vs 93.8, and BlueprintBench 2 inferred for medium 94.6 vs 89.2.",
-        "catch": "You will feel the slower 3.65-minute turns, and its BSBench v2 rank at max inferred for medium is 58.3 vs Claude Opus 5.6 low at 87.7, so coherence can wobble.",
-        "when_to_switch": "Switch to gpt-6.2-sol if cost or iteration speed matters more than the last bit of 3D quality, or to Claude Opus 5.6 low if false steps and hallucination cleanup are burning time.",
+        "summary": "Run gpt-6.3-astra at medium for 3D work. It has a real lead on the 3D stack, but you pay with slower 3.65-minute turns and weaker coherence than Claude in messy long sessions.",
+        "why_won": "It leads every cited 3D benchmark: AA 3D rank 100.0 at max estimated for medium vs 90.9, VoxelBench 100.0 vs 93.8, and BlueprintBench 2 94.6 vs 89.2.",
+        "catch": "You will feel the slower 3.65-minute turns, and its BSBench v2 rank 58.3 at max estimated for medium vs Claude's 87.7 at low shows more drift under complex back-and-forth.",
+        "when_to_switch": "Switch to claude-opus-5.6 at low if session coherence matters more than raw 3D rank, or to gpt-6.2-sol at low if 2.05-minute turns and 0.82c matter more than Astra's benchmark gap.",
         "evidence_points": [
           "AA 3D percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs gpt-6.2-sol@max (inferred for low) 90.9",
           "VoxelBench percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs gpt-6.2-sol@max (inferred for low) 93.8",
@@ -8869,7 +8956,7 @@
       "summary": "Long-form prose, editorial clarity, and low-slop communication.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 52,
+      "rejected_count": 51,
       "candidates": [
         {
           "model_id": "claude-opus-5.6",
@@ -8889,7 +8976,7 @@
           "minutes_per_turn": 5.85,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -8972,7 +9059,7 @@
           "minutes_per_turn": 4.71,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -9055,7 +9142,7 @@
           "minutes_per_turn": 4.77,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -9127,7 +9214,7 @@
           "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -9197,7 +9284,7 @@
           "minutes_per_turn": 4.18,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -9234,7 +9321,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -9291,7 +9378,7 @@
           "minutes_per_turn": 3.23,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -9327,7 +9414,7 @@
           "minutes_per_turn": 1.55,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -9365,7 +9452,7 @@
           "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -9397,7 +9484,7 @@
           "minutes_per_turn": 5.76,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -9434,7 +9521,7 @@
           "minutes_per_turn": 1.74,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -9470,7 +9557,7 @@
           "minutes_per_turn": 3.85,
           "output_tok_s": 257.4,
           "ttft_s": 5.24,
-          "tool_error_pct": 1.797,
+          "tool_error_pct": 1.79,
           "caution_flags": [
             "hacker-news: pricing_is_weird",
             "hacker-news: low_token_cutoff",
@@ -9498,17 +9585,17 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=1.80% (>0.9%)"
+                "tool_error_pct=1.79% (>0.9%)"
               ]
             }
           ]
         }
       ],
       "interpretation": {
-        "summary": "Run claude-opus-5.6 at high if you want the best writing ceiling on a standard sub. It only beats Sonnet by 1.6 role-score points, so you are paying extra for a narrow quality edge.",
-        "why_won": "Mazur Writing is a real separation: claude-opus-5.6@high ranks 100.0 vs claude-sonnet-5.6@high, estimated for medium, at 96.0.",
-        "catch": "You will feel false-positive safety refusals, and 5.85 minutes per turn is slower than Sonnet's 4.77 and Gemini's 4.18.",
-        "when_to_switch": "Switch to claude-sonnet-5.6 if Opus refusals or cost sting, or to gemini-4-helium if non-hallucination matters more than top-end prose.",
+        "summary": "Run Claude Opus 5.6 when prose quality is the job. It only beats Sonnet 5.6 by 1.6 role-score points, so you are paying for a narrow edge and slower turns.",
+        "why_won": "Mazur Writing is a real gap: Opus 5.6 at high ranks 100.0 vs Sonnet 5.6 estimated at 96.0 for medium, which is the clearest writing edge here.",
+        "catch": "You will feel false-positive safety refusals, and 5.85-minute turns at 2.00c are slower and pricier than Sonnet 5.6 at 4.77 minutes and 1.07c.",
+        "when_to_switch": "Switch to Sonnet 5.6 if you need near-tied writing with faster output at 169.5 tok/s, or to Gemini 4 Helium xhigh if hallucination control matters more than prose polish.",
         "evidence_points": [
           "Mazur Writing percentile rank: claude-opus-5.6@high 100.0 vs claude-sonnet-5.6@high (inferred for medium) 96.0",
           "Creative Writing Arena percentile rank: claude-opus-5.6@medium (inferred for high) 97.2 vs claude-sonnet-5.6@medium 97.9",
@@ -9524,7 +9611,7 @@
       "summary": "Adversarial code review, sycophancy resistance, security audit, and BS detection.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 70,
+      "rejected_count": 69,
       "candidates": [
         {
           "model_id": "gpt-6.2-astra",
@@ -9545,7 +9632,7 @@
           "minutes_per_turn": 2.87,
           "output_tok_s": 57.9,
           "ttft_s": 2.22,
-          "tool_error_pct": 0.213,
+          "tool_error_pct": 0.202,
           "caution_flags": [
             "hacker-news: bad_experience",
             "hacker-news: coherent_english_problems",
@@ -9610,7 +9697,7 @@
           "minutes_per_turn": 3.83,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -9662,7 +9749,7 @@
           "minutes_per_turn": 3.63,
           "output_tok_s": 120.4,
           "ttft_s": 5.04,
-          "tool_error_pct": 0.622,
+          "tool_error_pct": 0.616,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -9725,7 +9812,7 @@
           "minutes_per_turn": 5.03,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -9773,7 +9860,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -9824,7 +9911,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -9875,7 +9962,7 @@
           "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -9907,7 +9994,7 @@
           "minutes_per_turn": 5.76,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -9943,7 +10030,7 @@
           "minutes_per_turn": 3.49,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -9979,7 +10066,7 @@
           "minutes_per_turn": 1.74,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -9999,10 +10086,10 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Run gpt-6.2-astra at medium if review quality matters most. It leads this role hard, but you will pay more and still need a fallback for sycophancy and occasional shaky prose.",
-        "why_won": "It earned #1 on DeepSecBench at medium with a 100.0 rank versus gpt-6.2-sol at medium on 83.3, plus HoneyBench at unknown effort inferred for medium on 95.8.",
-        "catch": "The real catch is intrinsic sycophancy risk, and the dossier also flags bad experience and coherent-English issues despite the 4.20c cost.",
-        "when_to_switch": "Switch to claude-opus-5.5 at medium when you want the cheaper 1.34c option with full coverage and much faster 120.4 tok/s, and can tolerate false-positive refusals.",
+        "summary": "Run gpt-6.2-astra@medium if you want the hardest review pass. It leads this role by 8.6 role-score points, but you will pay more and still need to watch for sycophantic rubber-stamping.",
+        "why_won": "It earned #1 on DeepSecBench at medium with a 100.0 rank vs gpt-6.2-sol@medium at 83.3, and its inferred HoneyBench rank for medium is 95.8.",
+        "catch": "The real production catch is trust: sycophancy is flagged as switch_model, and mixed dossier notes mention bad experience plus coherent-English and legal-text issues.",
+        "when_to_switch": "Switch to claude-opus-5.5@medium if Astra starts refusing clean skepticism or feels flaky; it is cheaper at 1.34c vs 4.20c and has full 100.0 coverage.",
         "evidence_points": [
           "HoneyBench percentile rank: gpt-6.2-astra (effort unknown, inferred for medium) 95.8",
           "DeepSecBench percentile rank: gpt-6.2-astra@medium 100.0 vs gpt-6.2-sol@medium 83.3",
@@ -10018,7 +10105,7 @@
       "summary": "Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 57,
+      "rejected_count": 56,
       "candidates": [
         {
           "model_id": "gemini-4-neon",
@@ -10039,7 +10126,7 @@
           "minutes_per_turn": 5.03,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -10100,7 +10187,7 @@
           "minutes_per_turn": 4.18,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -10133,7 +10220,7 @@
           "minutes_per_turn": 3.23,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -10166,7 +10253,7 @@
           "minutes_per_turn": 5.85,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -10258,7 +10345,7 @@
           "minutes_per_turn": 4.71,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -10351,7 +10438,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -10412,7 +10499,7 @@
           "minutes_per_turn": 4.01,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -10504,7 +10591,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -10571,7 +10658,7 @@
           "minutes_per_turn": 4.77,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -10654,7 +10741,7 @@
           "minutes_per_turn": 2.15,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -10695,7 +10782,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 213.0,
           "ttft_s": 0.78,
-          "tool_error_pct": 0.334,
+          "tool_error_pct": 0.28,
           "caution_flags": [
             "hacker-news: tool_call_errors",
             "hacker-news: english_to_chinese_switch"
@@ -10745,7 +10832,7 @@
           "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -10809,10 +10896,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-neon at high for finance work. It leads on finance and non-hallucination ranks, but you pay more than helium and need to manage the long-context cliff.",
-        "why_won": "It wins Vals Finance at xhigh inferred for high with a 100.0 rank over gemini-4-helium at high inferred for xhigh at 82.1, and Omniscience Non-Hallucination at high 96.0 vs 91.6.",
-        "catch": "You will feel the 5.03 minute turns and 2.23c effective cost, and prompts near 200k need compaction at 160000 to avoid coherence rot and billing pain.",
-        "when_to_switch": "Switch to gemini-4-helium if subscription cost or speed matters more, or if Briefcase-heavy work dominates since helium posts 98.8 vs neon's 89.3 at the measured efforts.",
+        "summary": "Run gemini-4-neon high if you want the best finance stack under standard subs. It wins on finance and non-hallucination, but you pay more than helium and need to watch long-context drift.",
+        "why_won": "Neon high wins because Vals Finance is 100.0 at xhigh inferred for high versus helium xhigh at 82.1 inferred, and Omniscience Non-Hallucination is 96.0 at high versus 91.6.",
+        "catch": "The catch is operational: 5.03 minutes per turn, 2.23c effective cost, and a known long-context coherence rot near its 160000 auto-compact point.",
+        "when_to_switch": "Switch to gemini-4-helium xhigh when speed and cost matter more than top finance rank: 4.18-minute turns, 1.01c cost, 228.7 tok/s, and Briefcase 98.8 versus Neon high at 89.3.",
         "evidence_points": [
           "VendingBench 2 percentile rank: gemini-4-neon@xhigh (inferred for high) 100.0",
           "Vals Finance percentile rank: gemini-4-neon@xhigh (inferred for high) 100.0 vs gemini-4-helium@high (inferred for xhigh) 82.1",
@@ -10848,7 +10935,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -10963,7 +11050,7 @@
           "minutes_per_turn": 4.82,
           "output_tok_s": 120.4,
           "ttft_s": 5.04,
-          "tool_error_pct": 0.622,
+          "tool_error_pct": 0.616,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -11027,7 +11114,7 @@
           "minutes_per_turn": 3.63,
           "output_tok_s": 120.4,
           "ttft_s": 5.04,
-          "tool_error_pct": 0.622,
+          "tool_error_pct": 0.616,
           "caution_flags": [
             "hacker-news: outage",
             "hacker-news: terrible_writing_style",
@@ -11087,7 +11174,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -11127,7 +11214,7 @@
           "minutes_per_turn": 4.09,
           "output_tok_s": 93.5,
           "ttft_s": 1.33,
-          "tool_error_pct": 0.391,
+          "tool_error_pct": 0.401,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -11160,7 +11247,7 @@
           "minutes_per_turn": 5.76,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -11197,7 +11284,7 @@
           "minutes_per_turn": 3.49,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -11234,7 +11321,7 @@
           "minutes_per_turn": 1.74,
           "output_tok_s": 136.6,
           "ttft_s": 1.09,
-          "tool_error_pct": 0.863,
+          "tool_error_pct": 0.672,
           "caution_flags": [],
           "providers": {
             "openai": {
@@ -11253,10 +11340,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra@medium for SRE work. It is clearly ahead on terminal and incident-style tasks, but you pay more and its 0.639 tool error rate is the operational tax you will notice.",
-        "why_won": "It wins on Terminal-Bench 4.1 at medium with a 92.6 rank vs 78.6, and on Vals SREBench with an inferred max-for-medium 100.0 rank vs 94.7.",
-        "catch": "Tool reliability is the blemish: 0.639 tool errors vs 0.168 on gpt-6.1-sol, plus a hard 2x cost cliff at 272k and uncached >128k rebuild blast radius.",
-        "when_to_switch": "Switch to gpt-6.1-sol@medium if your runbook flow is tool-heavy or long-context, and especially if BSBench v2 coherence matters more than raw SRE rank.",
+        "summary": "Run gpt-6.3-astra at medium for SRE work. It is clearly ahead on terminal and incident-style tasks, but you pay with a much higher tool error rate and a coherence wobble you will notice.",
+        "why_won": "It wins on Terminal-Bench 4.1 at medium with a 92.6 rank vs 78.6, and on Vals SREBench at max, estimated for medium, with a 100.0 rank vs 94.7.",
+        "catch": "Tool reliability is the real tax: 0.604 tool error_pct vs 0.168 on gpt-6.1-sol, plus BSBench v2 at max, estimated for medium, trails 58.3 vs 77.8.",
+        "when_to_switch": "Switch to gpt-6.1-sol at medium when failed tool calls or shaky coherence cost more time than Astra's benchmark lead, especially on longer 180000-token runs.",
         "evidence_points": [
           "Terminal-Bench 4.1 percentile rank: gpt-6.3-astra@medium 92.6 vs gpt-6.1-sol@medium 78.6",
           "Vals SREBench percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs gpt-6.1-sol@max (inferred for medium) 94.7",
@@ -11272,7 +11359,7 @@
       "summary": "Visual QA, screenshot inspection, dense PDFs, charts, schematics, and multimodal verification.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 56,
+      "rejected_count": 55,
       "candidates": [
         {
           "model_id": "gpt-6.3-astra",
@@ -11294,7 +11381,7 @@
           "minutes_per_turn": 6.36,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -11353,7 +11440,7 @@
           "minutes_per_turn": 3.65,
           "output_tok_s": 50.5,
           "ttft_s": 2.15,
-          "tool_error_pct": 0.639,
+          "tool_error_pct": 0.604,
           "caution_flags": [
             "hacker-news: voice_quality",
             "hacker-news: non_technical_writing",
@@ -11412,7 +11499,7 @@
           "minutes_per_turn": 5.85,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -11495,7 +11582,7 @@
           "minutes_per_turn": 5.03,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -11545,7 +11632,7 @@
           "minutes_per_turn": 4.01,
           "output_tok_s": 125.4,
           "ttft_s": 8.78,
-          "tool_error_pct": 0.464,
+          "tool_error_pct": 0.607,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: bad_press",
@@ -11629,7 +11716,7 @@
           "minutes_per_turn": 3.83,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -11669,7 +11756,7 @@
           "minutes_per_turn": 2.05,
           "output_tok_s": 67.0,
           "ttft_s": 1.57,
-          "tool_error_pct": 0.722,
+          "tool_error_pct": 0.767,
           "caution_flags": [
             "theo-t3gg: over_engineering",
             "theo-t3gg: complexity_bloat"
@@ -11709,7 +11796,7 @@
           "minutes_per_turn": 2.39,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -11746,7 +11833,7 @@
           "minutes_per_turn": 1.4,
           "output_tok_s": 126.7,
           "ttft_s": 13.63,
-          "tool_error_pct": 0.496,
+          "tool_error_pct": 0.516,
           "caution_flags": [
             "hacker-news: confusing_naming_convention",
             "hacker-news: access_restrictions",
@@ -11796,7 +11883,7 @@
           "minutes_per_turn": 1.55,
           "output_tok_s": 228.7,
           "ttft_s": 2.78,
-          "tool_error_pct": 0.798,
+          "tool_error_pct": 0.814,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -11831,7 +11918,7 @@
           "minutes_per_turn": 4.77,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -11901,7 +11988,7 @@
           "minutes_per_turn": 2.42,
           "output_tok_s": 169.5,
           "ttft_s": 6.47,
-          "tool_error_pct": 0.484,
+          "tool_error_pct": 0.493,
           "caution_flags": [
             "hacker-news: nerfed_version",
             "hacker-news: safety_concerns",
@@ -11955,10 +12042,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at high for vision-heavy QA when image, chart, and PDF reads matter most. You pay more and wait a bit longer for a clear perception lead, but coherence needs watching.",
-        "why_won": "It wins on vision-specific ranks that matter here: GDP-PDF at high 93.1 vs 73.3 and Multimodal Knowledge at max, inferred for high, 91.9 vs 78.4.",
-        "catch": "You will feel weaker truthfulness and coherence: Omniscience non-hallucination at high is 41.0 vs 66.1, and BSBench v2 at max, inferred for high, is 58.3 vs 87.7.",
-        "when_to_switch": "Switch to claude-opus-5.6 at high if you need cleaner long-form judgment, fewer false claims, lower effective cost at 2.00c, or faster turns at 5.85 minutes.",
+        "summary": "Run gpt-6.3-astra@high if vision quality is the job. It wins the hard visual stuff by a real margin, but you pay more and you will feel weaker coherence on ambiguous checks.",
+        "why_won": "Astra@high pulls away on GDP-PDF at 93.1 vs 73.3 and Multimodal Knowledge at an estimated 91.9 vs 78.4, so dense docs and visual verification land cleaner.",
+        "catch": "The catch is coherence: BSBench v2 is an estimated 58.3 for Astra@high vs an estimated 87.7 for Opus, and Omniscience non-hallucination is 41.0 vs 66.1.",
+        "when_to_switch": "Switch to claude-opus-5.6@high when you need steadier judgment, full benchmark coverage, or lower subscription burn at 2.00c instead of 4.34c.",
         "evidence_points": [
           "GDP-PDF percentile rank: gpt-6.3-astra@high 93.1 vs claude-opus-5.6@high 73.3",
           "Multimodal Knowledge percentile rank: gpt-6.3-astra@max (inferred for high) 91.9 vs claude-opus-5.6@high 78.4",
@@ -12586,10 +12673,10 @@
       "open_weights": false,
       "aa_score": 50.51,
       "coverage_pct": 76.2,
-      "tool_error_pct": 3.055,
+      "tool_error_pct": 3.259,
       "status": "quarantined",
       "quarantine_reasons": [
-        "tool_error 3.06% > 1.5%"
+        "tool_error 3.26% > 1.5%"
       ]
     },
     {
@@ -12615,7 +12702,7 @@
       "open_weights": false,
       "aa_score": 43.39,
       "coverage_pct": 40.5,
-      "tool_error_pct": 0.475,
+      "tool_error_pct": 0.508,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.5% < 60%"
@@ -12644,7 +12731,7 @@
       "open_weights": true,
       "aa_score": 37.17,
       "coverage_pct": 52.4,
-      "tool_error_pct": 0.474,
+      "tool_error_pct": 0.466,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 52.4% < 60%"
@@ -12658,7 +12745,7 @@
       "open_weights": true,
       "aa_score": 36.74,
       "coverage_pct": 42.9,
-      "tool_error_pct": 0.514,
+      "tool_error_pct": 0.535,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 42.9% < 60%"
@@ -12687,11 +12774,11 @@
       "open_weights": true,
       "aa_score": 33.52,
       "coverage_pct": 33.3,
-      "tool_error_pct": 2.572,
+      "tool_error_pct": 3.511,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 33.3% < 60%",
-        "tool_error 2.57% > 1.5%"
+        "tool_error 3.51% > 1.5%"
       ]
     },
     {
@@ -12702,7 +12789,7 @@
       "open_weights": true,
       "aa_score": 32.22,
       "coverage_pct": 52.4,
-      "tool_error_pct": 0.986,
+      "tool_error_pct": 1.002,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 52.4% < 60%"
@@ -12716,7 +12803,7 @@
       "open_weights": true,
       "aa_score": 30.96,
       "coverage_pct": 28.6,
-      "tool_error_pct": 0.3,
+      "tool_error_pct": 0.267,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 28.6% < 60%"
@@ -12760,11 +12847,11 @@
       "open_weights": true,
       "aa_score": 29.06,
       "coverage_pct": 47.6,
-      "tool_error_pct": 3.782,
+      "tool_error_pct": 3.71,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 47.6% < 60%",
-        "tool_error 3.78% > 1.5%"
+        "tool_error 3.71% > 1.5%"
       ]
     },
     {
@@ -12790,7 +12877,7 @@
       "open_weights": true,
       "aa_score": 27.88,
       "coverage_pct": 57.1,
-      "tool_error_pct": 0.072,
+      "tool_error_pct": 0.062,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 57.1% < 60%"
@@ -12804,7 +12891,7 @@
       "open_weights": true,
       "aa_score": 24.88,
       "coverage_pct": 40.5,
-      "tool_error_pct": 0.764,
+      "tool_error_pct": 0.773,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.5% < 60%"

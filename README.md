@@ -97,12 +97,12 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run claude-opus-5.6 at xhigh for top-end advisor work. It leads hard on the cited reasoning and coding ranks while costing 2.92c vs 10.95c for gpt-6.2-astra, with similar turn time.
-- **`@heavy`:** Run claude-opus-5.6@high if you want the strongest heavy coding loop under this subscription lens. You pay a small speed and cost tax versus Gemini for a clear coding lead, but refusals are the thing that will bite you.
-- **`@orchestrator`:** Run Claude Opus 5.6 at high for orchestration if you want the best overall control at subscription pricing. It wins on memory, steerability, and cost, but you will feel its refusal quirks and weaker hallucination checks.
-- **`@daily`:** Run Gemini 4 Helium at high for daily work. It is far ahead on everyday reliability and automation, but you pay with slower 3.23-minute turns and a higher 0.70c effective cost.
-- **`@design`:** Run gpt-6.3-astra at medium if you want the strongest design output. You pay more than claude-opus-5.5 and only get 75.0 coverage, but the visual quality gap is big enough to feel.
-- **`@vision`:** Run gpt-6.3-astra at high for vision-heavy QA when image, chart, and PDF reads matter most. You pay more and wait a bit longer for a clear perception lead, but coherence needs watching.
+- **`@advisor`:** Run Claude Opus 5.6 at xhigh for advisor work. It leads the hard reasoning set by a real margin and does it at 2.92c, but you will feel occasional false-positive refusals.
+- **`@heavy`:** Run Claude Opus 5.6 at high for heavy engineering loops if you want the strongest code execution and repo work. You pay a small speed penalty and must watch for safety refusals and long-context rot.
+- **`@orchestrator`:** Run Claude Opus 5.6 at high for orchestration on standard subs. It is cheaper at 2.00c and faster at 5.85 min/turn, with enough memory and steerability to beat Gemini overall.
+- **`@daily`:** Run gemini-4-helium@high for daily work. It is far ahead on the practical agent benches here, with only a small cost bump and slower 3.23-minute turns you will notice on back-and-forth loops.
+- **`@design`:** Run gpt-6.3-astra at medium if design quality is the job. It is much stronger on clutter and still fast enough, but you pay more and only 75.0 coverage is mapped here.
+- **`@vision`:** Run gpt-6.3-astra@high if vision quality is the job. It wins the hard visual stuff by a real margin, but you pay more and you will feel weaker coherence on ambiguous checks.
 
 </details>
 
