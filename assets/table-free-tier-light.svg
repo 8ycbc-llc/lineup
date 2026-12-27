@@ -11,7 +11,7 @@
   <g transform="translate(205.9,15.0) scale(0.938)"><path fill="none" stroke="#1b6ec2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M2.0 10.4c1.6-4.8 6.4-6.4 10.3-3.3 1.2 1.0 1.6 2.5.8 3.6-.9 1.2-3.0 1.5-5.3.9-2.2-.5-3.8.2-5.8-1.2Z"/><circle cx="10.4" cy="8.1" r="1.05" fill="#1b6ec2"/></g>
   <text x="225.9" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b6ec2">DeepSeek</text>
   <text x="285.7" y="27" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#161615">1</text>
-  <text x="876" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#75736b">free-tier · 2026-12-26</text>
+  <text x="876" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#75736b">free-tier · 2026-12-27</text>
   <text x="20" y="64.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#75736b">ROLE</text>
   <text x="216" y="64.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#75736b">#1 PICK</text>
   <text x="480" y="64.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#75736b">SCORE &amp; LEAD</text>
@@ -226,7 +226,7 @@
   <rect x="480" y="732" width="126" height="4" rx="2" fill="#e8e6de"/>
   <rect x="480" y="732" width="48.5" height="4" rx="2" fill="#9a6024"/>
   <text x="720" y="723.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">$0</text>
-  <text x="720" y="737.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">5.8m / turn</text>
+  <text x="720" y="737.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">5.6m / turn</text>
   <text x="744" y="730" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#75736b">-</text>
   <line x1="16" y1="750" x2="880" y2="750" stroke="#eeece4"/>
   <text x="20" y="771" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">@design-motion</text>
@@ -283,7 +283,7 @@
   <rect x="480" y="1020" width="126" height="4" rx="2" fill="#e8e6de"/>
   <rect x="480" y="1020" width="35.4" height="4" rx="2" fill="#9a6024"/>
   <text x="720" y="1011.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">$0</text>
-  <text x="720" y="1025.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">2.1m / turn</text>
+  <text x="720" y="1025.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#75736b">2.0m / turn</text>
   <text x="744" y="1018" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#75736b">-</text>
   <line x1="16" y1="1038" x2="880" y2="1038" stroke="#eeece4"/>
   <text x="20" y="1059" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#161615">@finance</text>
