@@ -12,7 +12,7 @@
       "layer": "A",
       "summary": "Frontier reasoning, architecture, hard debugging, and high-stakes decisions.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 61,
       "candidates": [
         {
@@ -691,7 +691,7 @@
       "layer": "A",
       "summary": "Complex multi-file implementation, refactors, and long-horizon autonomous engineering loops.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 61,
       "candidates": [
         {
@@ -1365,7 +1365,7 @@
       "layer": "A",
       "summary": "Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 66,
       "candidates": [
         {
