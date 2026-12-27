@@ -2,7 +2,7 @@
 schema: schemas/lineup.schema.json
 version: 1
 channel: auto-recommended
-generated_at: '2026-12-27T05:08:37Z'
+generated_at: '2026-12-27T08:06:56Z'
 snapshot_date: '2026-12-27'
 snapshot_source: https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz
 synthesis_mode: 3A
@@ -8848,14 +8848,14 @@ lenses:
             matched_by:
             - misalignmentbench=38.9 (lt 65)
         interpretation:
-          summary: Run gemini-4-helium at xhigh if you want the strongest free advisor. It is materially ahead on hard reasoning
-            and code, with a real trade-off in tool reliability versus the others.
-          why_won: Gemini earned it on HLE Diamond at xhigh with a 91.3 rank versus Kimi max at 71.3, and FrontierCode 2.0
-            at xhigh with 82.6 versus 68.1.
-          catch: 'You will feel the higher tool error rate: 0.781 versus DeepSeek max at 0.28 and Kimi max at 0.05, even though
-            Gemini is fast at 228.7 tok/s and 4.18 min/turn.'
-          when_to_switch: Switch to Kimi max if tool-call cleanliness matters more than raw advisor quality, or to DeepSeek
-            max if you want similar speed at 213.0 tok/s with fewer tool-call issues.
+          summary: Run gemini-4-helium at xhigh if you want the strongest free advisor. It opens a real gap on hard reasoning
+            and code, with the trade-off that FrontierSWE v2 is borrowed from max for this effort.
+          why_won: It wins on HLE Diamond at xhigh with a 91.3 rank vs 71.3 for kimi-k3.2-flash@max, and on FrontierCode 2.0
+            at xhigh with 82.6 vs 68.1.
+          catch: Its FrontierSWE v2 rank is an estimate borrowed from max at 75.0 for xhigh, so the coding-agent edge is less
+            clean than the other benchmark gaps.
+          when_to_switch: Switch to kimi-k3.2-flash@max if you need the lower tool error rate at 0.05 or want to stay inside
+            a 256k native window instead of compacting at 180k.
           evidence_points:
           - 'FrontierSWE v2 percentile rank: gemini-4-helium@max (inferred for xhigh) 75.0'
           - 'FrontierCode 2.0 percentile rank: gemini-4-helium@xhigh 82.6 vs kimi-k3.2-flash@max 68.1'
@@ -9022,13 +9022,13 @@ lenses:
             - misalignmentbench=38.9 (lt 65)
         interpretation:
           summary: Run gemini-4-helium@xhigh on free tier for heavy engineering loops. It is far ahead on coding and autonomy,
-            with a real catch that you need to compact around 180k context.
-          why_won: gemini-4-helium@xhigh wins on FrontierCode 2.0 rank 82.6 vs kimi-k3.2-flash@max 68.1, and stretches that
-            lead on AutomationBench rank 96.8 vs 80.5.
-          catch: Tool errors at 0.781 are the highest here, so expect more harness cleanup even though turns are fast at 4.18
-            minutes and output is 228.7 tok/s.
-          when_to_switch: Switch to kimi-k3.2-flash@max if tool-call reliability matters more than raw coding rank, with tool
-            errors at 0.05 and a 256k native window.
+            with a real trade-off of higher tool error than the other free options.
+          why_won: 'gemini-4-helium@xhigh won because its percentile ranks are a blowout: FrontierCode 2.0 82.6, Omniscience
+            Non-Hallucination 91.6, AutomationBench 96.8, plus 4.18 min turns.'
+          catch: You will feel the 0.781 tool error rate in agentic runs, and you need to compact around 180k tokens to avoid
+            context drift.
+          when_to_switch: Switch to kimi-k3.2-flash@max if tool-call reliability matters more than raw coding rank, or if
+            you want a 256k native window with harness mitigation for long-context rot.
           evidence_points:
           - 'FrontierCode 2.0 percentile rank: gemini-4-helium@xhigh 82.6 vs kimi-k3.2-flash@max 68.1'
           - 'Omniscience Non-Hallucination percentile rank: gemini-4-helium@xhigh 91.6 vs kimi-k3.2-flash@max 73.1'
@@ -9254,14 +9254,14 @@ lenses:
           caution_flags: []
           providers: *id010
         interpretation:
-          summary: Run gemini-4-helium@high on free tier. It is clearly ahead for daily work, and you will feel the gap in
-            fewer hallucinations and stronger coding, with the trade-off of a higher 0.781 tool error rate.
-          why_won: 'gemini-4-helium@high wins by real margins: Omniscience Non-Hallucination rank 94.7 vs 73.1, AutomationBench
-            rank 92.2 vs 80.5, FrontierCode 2.0 rank 78.9 vs 68.1.'
-          catch: 'Tool use is the operational blemish: gemini-4-helium@high posts 0.781 tool error rate vs kimi-k3.2-flash@max
-            at 0.05, so bad calls will show up sooner.'
-          when_to_switch: Switch to kimi-k3.2-flash@max if your day is mostly tool-heavy flows or brief-style tasks, where
-            it beats gemini-4-helium@high on Briefcase rank 98.0 vs 92.8.
+          summary: Run gemini-4-helium@high on free tier. It clears kimi-k3.2-flash@max by 7.8 role-score points and gives
+            you much faster turns, but Kimi is cleaner on tool calls.
+          why_won: 'Gemini earned it on benchmark spread: Omniscience Non-Hallucination@high 94.7 vs Kimi@max 73.1, AutomationBench@high
+            92.2 vs 80.5, and FrontierCode 2.0@high 78.9 vs 68.1.'
+          catch: 'You will feel the tool reliability gap: Gemini tool error is 0.781 vs Kimi 0.05, so interactive tool runs
+            can need more babysitting despite Gemini''s 3.23-minute turns.'
+          when_to_switch: Switch to kimi-k3.2-flash@max if tool-call cleanliness matters more than raw breadth, or if Briefcase@max
+            matters since Kimi ranks 98.0 vs Gemini 92.8.
           evidence_points:
           - 'Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs kimi-k3.2-flash@max 73.1'
           - 'AutomationBench percentile rank: gemini-4-helium@high 92.2 vs kimi-k3.2-flash@max 80.5'
@@ -9354,14 +9354,14 @@ lenses:
           caution_flags: []
           providers: *id010
         interpretation:
-          summary: Run gemini-4-helium@high for free small-task fleets. It is the clear leader on coding, automation, and
-            non-hallucination, with fast 228.7 tok/s output and a 3.23-minute turn ceiling.
-          why_won: 'gemini-4-helium@high wins by real margins: FrontierCode 2.0 rank 78.9 vs 68.1, AutomationBench rank 92.2
-            vs 80.5, and Omniscience Non-Hallucination rank 94.7 vs 73.1.'
-          catch: 'Tooling is the tax: gemini-4-helium@high shows 0.781 tool error rate, far above kimi-k3.2-flash@max at 0.05,
-            so brittle tool loops will hurt.'
-          when_to_switch: Switch to kimi-k3.2-flash@max when tool-call reliability matters more than raw task quality, or
-            when you want a 256k native window instead of compacting at 180k.
+          summary: Run gemini-4-helium@high for free small-task fleets. It is far ahead on code, automation, and hallucination
+            control, with fast 228.7 tok/s output and a 3.23-minute turn cap.
+          why_won: gemini-4-helium@high leads kimi-k3.2-flash@max by 10.8 on FrontierCode 2.0, 21.6 on Omniscience Non-Hallucination,
+            and 11.7 on AutomationBench.
+          catch: 'Tool reliability is the tax: gemini-4-helium@high shows 0.781 tool error_pct versus 0.05 for kimi-k3.2-flash@max,
+            so brittle tool chains will feel it.'
+          when_to_switch: Switch to kimi-k3.2-flash@max if tool-call correctness matters more than raw rank, or if you need
+            its 256k native window over gemini's 180k compact point.
           evidence_points:
           - 'FrontierCode 2.0 percentile rank: gemini-4-helium@high 78.9 vs kimi-k3.2-flash@max 68.1'
           - 'Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs kimi-k3.2-flash@max 73.1'
@@ -9583,14 +9583,14 @@ lenses:
           caution_flags: []
           providers: *id010
         interpretation:
-          summary: Run gemini-4-helium@xhigh if you want the free physics model that actually separates itself. The gap is
-            big on derivations and science reasoning, and it is still fast at 4.18 min/turn.
-          why_won: 'It wins on physics work by a lot: CritPt v2 rank 83.2 at xhigh vs 46.7 at max, FrontierPhysics 79.2 vs
-            59.2, and TB-Science 87.6 vs 70.4.'
-          catch: 'Tooling is the tax: tool error rate is 0.781, much worse than kimi-k3.2-flash@max at 0.05, so agent loops
-            will need more babysitting.'
-          when_to_switch: Switch to kimi-k3.2-flash@max when tool reliability matters more than raw physics depth, or to deepseek-v4.1-flash-1214@max
-            for parallel tool-heavy runs with 213.0 tok/s output.
+          summary: Run gemini-4-helium at xhigh if you want the free physics pick that is not close. It clears the field on
+            research-style reasoning and still returns fast at 4.18 minutes per turn.
+          why_won: 'It wins on physics-heavy evals by a lot: CritPt v2 rank 83.2 at xhigh vs 46.7 at max, FrontierPhysics
+            79.2 vs 59.2, and TB-Science 87.6 vs 70.4.'
+          catch: 'Tooling is the tax: tool error rate is 0.781, much worse than kimi-k3.2-flash at 0.05, so agent loops with
+            calculators or simulators will need more babysitting.'
+          when_to_switch: Switch to kimi-k3.2-flash at max when tool reliability matters more than raw physics reasoning,
+            or when you want a 256k native window instead of compacting at 180k.
           evidence_points:
           - 'CritPt v2 percentile rank: gemini-4-helium@xhigh 83.2 vs kimi-k3.2-flash@max 46.7'
           - 'FrontierPhysics percentile rank: gemini-4-helium@xhigh 79.2 vs kimi-k3.2-flash@max 59.2'
@@ -9988,14 +9988,14 @@ lenses:
           caution_flags: []
           providers: *id011
         interpretation:
-          summary: Run gemini-4-helium@xhigh if you want the safest free default for web design work. It wins by a hair on
-            role score, is fast at 4.18 minutes per turn, but Kimi is better if React quality matters most.
-          why_won: 'gemini-4-helium@xhigh earned #1 on role score at 94.7, helped by a big Arena WebDev HTML rank lead of
-            96.9 at xhigh vs 90.7 for kimi-k3.2-flash@max.'
-          catch: Its Arena WebDev React rank at xhigh is 92.6, behind kimi-k3.2-flash@max at 96.6, so React-heavy UI work
-            may look less polished even though the overall gap is only 1.0.
-          when_to_switch: Switch to kimi-k3.2-flash@max when the job is mostly React component work or tool reliability matters
-            more, since its tool error rate is 0.05 vs 0.781 for gemini-4-helium@xhigh.
+          summary: Run gemini-4-helium@xhigh if you want the safest free default for web design work. It wins overall by 1.0
+            role-score points, but Kimi is the better pick when React quality matters more than speed certainty.
+          why_won: 'Gemini earned #1 on Arena WebDev HTML at xhigh with a 96.9 percentile rank vs kimi-k3.2-flash@max at 90.7,
+            and it is the only top option here with 4.18 min/turn and 228.7 tok/s listed.'
+          catch: 'It loses Arena WebDev React: kimi-k3.2-flash@max posts a 96.6 percentile rank vs gemini-4-helium@xhigh at
+            92.6, so React-heavy UI work is closer than the overall ranking suggests.'
+          when_to_switch: Switch to kimi-k3.2-flash@max when the job is mostly React components or you care more about lower
+            tool error, 0.05 vs gemini-4-helium@xhigh at 0.781.
           evidence_points:
           - 'Arena WebDev HTML percentile rank: gemini-4-helium@xhigh 96.9 vs kimi-k3.2-flash@max 90.7'
           - 'Arena WebDev React percentile rank: gemini-4-helium@xhigh 92.6 vs kimi-k3.2-flash@max 96.6'
@@ -10089,14 +10089,14 @@ lenses:
           caution_flags: []
           providers: *id010
         interpretation:
-          summary: Run DeepSeek V4.1 Flash first on free tier. It has the better design-product fit and a big Arena WebDev
-            React gap, but some coverage is inferred and you may hit English-to-Chinese switches.
-          why_won: DeepSeek won on Arena WebDev React at max effort with a 86.5 rank versus GLM-5.3's estimated 72.3 at low
-            effort.
-          catch: Its design score leans on inferred coverage, including ClutterBench low effort estimated for max, so expect
-            more uncertainty than the rank spread suggests.
-          when_to_switch: Switch to GLM-5.3 if you need a stated 4.06-minute turn cap and can trade speed for a lower role
-            score of 54.6 versus 58.9.
+          summary: Run DeepSeek V4.1 Flash 1214 first on free tier. It leads this role by 4.3 role-score points and the real
+            feel is faster output plus better UI/build instincts, with some tool-call weirdness.
+          why_won: Arena WebDev React rank at max is 86.5 versus GLM-5.3's estimated 72.3 at low, a meaningful gap for shipping
+            cleaner UI structure and component choices.
+          catch: ClutterBench is only an estimated 20.5 rank borrowed from low for max, and dossier notes mention tool-call
+            errors plus occasional English-to-Chinese switches.
+          when_to_switch: Pick GLM-5.3 if you need a stated 4.06-minute turn budget or want to avoid DeepSeek's language-switch
+            and tool-call quirks despite the lower estimated design rank.
           evidence_points:
           - 'ClutterBench percentile rank: deepseek-v4.1-flash-1214@low (inferred for max) 20.5'
           - 'Arena WebDev React percentile rank: deepseek-v4.1-flash-1214@max 86.5 vs glm-5.3@max (inferred for low) 72.3'
@@ -28306,14 +28306,14 @@ lenses:
           caution_flags: []
           providers: *id013
         interpretation:
-          summary: Run Gemini 4 Helium at high for daily work. It is far ahead on reliability-style evals, but you pay with
-            slower 3.23-minute turns and a higher 0.84c effective cost.
-          why_won: Gemini 4 Helium at high wins on Omniscience Non-Hallucination 94.7, Briefcase 92.8, and AutomationBench
-            92.2, which is a real gap over Claude Sonnet 5.6 at low.
-          catch: You will feel the slower 3.23-minute turns versus Claude Sonnet 5.6 at low at 2.44, and the effective cost
-            is higher at 0.84c versus 0.61c.
-          when_to_switch: Switch to Claude Sonnet 5.6 at low if you want faster, cheaper daily chat or if FrontierCode 2.0
-            matters more, where Claude low ranks 89.7 vs Gemini high at 78.9.
+          summary: Run Gemini 4 Helium at high for the default daily driver. It is far ahead on reliability-style evals, but
+            you pay with slower 3.23-minute turns and a higher 0.84c effective cost.
+          why_won: Gemini 4 Helium at high wins on Omniscience Non-Hallucination rank 94.7, Briefcase rank 92.8, and AutomationBench
+            rank 92.2, which is a real gap over Claude Sonnet 5.6 at low.
+          catch: 'You will feel the slower loop: 3.23 minutes per turn versus Claude Sonnet 5.6 at low at 2.44, and it also
+            costs 0.84c versus 0.61c.'
+          when_to_switch: Switch to Claude Sonnet 5.6 at low if iteration speed matters more or FrontierCode 2.0 rank 89.7
+            versus Gemini 4 Helium at high at 78.9 matches your workload better.
           evidence_points:
           - 'Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs claude-sonnet-5.6@low 53.3'
           - 'Briefcase percentile rank: gemini-4-helium@high 92.8 vs claude-sonnet-5.6@low 63.3'
@@ -28492,14 +28492,14 @@ lenses:
           caution_flags: []
           providers: *id013
         interpretation:
-          summary: Run DeepSeek V4.1 Flash at max for cheap, high-volume subagents. It clears the field on automation and
-            terminal work; the trade-off is occasional tool-call weirdness and English-to-Chinese slips.
-          why_won: 'It wins where this role lives: AutomationBench rank 81.2 at max, Terminal-Bench 4.1 rank 86.1 at max,
-            and FrontierCode 2.0 rank 63.8 at max.'
-          catch: You will feel some tool-call errors at 0.28 and occasional English-to-Chinese switches, so keep routing guards
-            around user-facing outputs.
-          when_to_switch: Switch to GLM-5.3 at high if hallucination control matters more than raw task throughput; Omniscience
-            Non-Hallucination rank is 59.9 at max, estimated for high, vs 24.2 at max.
+          summary: Run deepseek-v4.1-flash-1214 at max for cheap high-volume subagents. It is far ahead on coding and terminal
+            work, with faster output and fewer tool-call mistakes than the paid option.
+          why_won: It wins on Terminal-Bench 4.1 at max with percentile rank 86.1 vs glm-5.3 high's borrowed max rank 72.7,
+            and FrontierCode 2.0 at max 63.8 vs 43.2.
+          catch: You will feel occasional English-to-Chinese switches, and its Omniscience Non-Hallucination rank at max is
+            just 24.2 vs glm-5.3 high's borrowed max rank 59.9.
+          when_to_switch: Switch to glm-5.3 at high if factual restraint matters more than raw automation, or to claude-haiku-5.5
+            at high if you need 257.4 output tok/s despite 0.12c cost and 1.829 tool errors.
           evidence_points:
           - 'AutomationBench percentile rank: deepseek-v4.1-flash-1214@max 81.2'
           - 'FrontierCode 2.0 percentile rank: deepseek-v4.1-flash-1214@max 63.8 vs glm-5.3@max (inferred for high) 43.2'
