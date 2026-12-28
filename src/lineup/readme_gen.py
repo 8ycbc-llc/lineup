@@ -388,7 +388,7 @@ def render_lens_table_svg(
         [
             f'  <text x="20" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">ROLE</text>',
             f'  <text x="216" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">#1 PICK</text>',
-            f'  <text x="480" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">SCORE &amp; LEAD</text>',
+            f'  <text x="480" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">SCORE &amp; GAP</text>',
             f'  <text x="720" y="{cy}" text-anchor="end" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">{metric_hdr}</text>',
             f'  <text x="744" y="{cy}" font-family="{font_mono}" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{muted}">RUNNER-UP</text>',
             f'  <line x1="1" y1="{top_h + col_h}" x2="{width - 1}" y2="{top_h + col_h}" stroke="{border}"/>',
@@ -439,20 +439,27 @@ def render_lens_table_svg(
             pretty_top = _pretty_model(top["model_id"])
             eff_txt = str(top["effort"])
 
-            # Col 2: Authentic Lab Logo + Vivid Color-Coded Model Name + subtle inline effort chip
-            parts.append("  " + _lab_icon_svg(top.get("family", ""), 216, y0 + 15, 18, mcol, dark=dark))
+            # Leave room for a second line when evidence comes from another effort.
+            inferred = top.get("inferred_coverage_pct") or 0
+            pick_y = y0 - 8 if inferred else y0
+            parts.append("  " + _lab_icon_svg(top.get("family", ""), 216, pick_y + 15, 18, mcol, dark=dark))
             parts.append(
-                f'  <text x="242" y="{y0 + 28.5}" font-family="{font_sans}" font-size="13.5" font-weight="700" fill="{mcol}">{_esc(pretty_top)}</text>'
+                f'  <text x="242" y="{pick_y + 28.5}" font-family="{font_sans}" font-size="13.5" font-weight="700" fill="{mcol}">{_esc(pretty_top)}</text>'
             )
             name_w = _approx_text_width(pretty_top, 13.8)
             chip_x = min(414.0, 242.0 + name_w + 10.0)
             chip_w = max(36.0, len(eff_txt) * 6.5 + 12.0)
             parts.append(
-                f'  <rect x="{chip_x:.1f}" y="{y0 + 15.5}" width="{chip_w:.1f}" height="17" rx="3" fill="{eff_bg}"/>'
+                f'  <rect x="{chip_x:.1f}" y="{pick_y + 15.5}" width="{chip_w:.1f}" height="17" rx="3" fill="{eff_bg}"/>'
             )
             parts.append(
-                f'  <text x="{chip_x + chip_w / 2:.1f}" y="{y0 + 27}" text-anchor="middle" font-family="{font_mono}" font-size="10" font-weight="500" fill="{eff_ink}">{_esc(eff_txt)}</text>'
+                f'  <text x="{chip_x + chip_w / 2:.1f}" y="{pick_y + 27}" text-anchor="middle" font-family="{font_mono}" font-size="10" font-weight="500" fill="{eff_ink}">{_esc(eff_txt)}</text>'
             )
+            if inferred:
+                coverage = f"{top['direct_coverage_pct']:g}% direct · {inferred:g}% inferred"
+                parts.append(
+                    f'  <text x="242" y="{y0 + 37}" font-family="{font_sans}" font-size="10.5" fill="{ink2}">{coverage}</text>'
+                )
 
             # Col 3: Score + Lead delta on top, crisp thin 4px MyPriors bar underneath (scaled 35..100 for real contrast)
             score_val = float(top["role_score"])
@@ -461,15 +468,10 @@ def render_lens_table_svg(
             )
             if alt:
                 delta = round(score_val - float(alt["role_score"]), 1)
-                if delta < 0.2:
-                    d_txt = "tie"
-                    d_col = lead_tight
-                elif delta < 2.0:
-                    d_txt = f"+{delta:.1f}"
-                    d_col = lead_tight
-                else:
-                    d_txt = f"+{delta:.1f}"
-                    d_col = lead_good
+                d_txt = "tie" if abs(delta) < 0.2 else f"{delta:+.1f}"
+                if rdata.get("hysteresis_hold"):
+                    d_txt = f"held {delta:+.1f}"
+                d_col = lead_tight if delta < 2.0 else lead_good
                 parts.append(
                     f'  <text x="606" y="{y0 + 22}" text-anchor="end" font-family="{font_mono}" font-size="10.5" font-weight="600" fill="{d_col}">{_esc(d_txt)}</text>'
                 )

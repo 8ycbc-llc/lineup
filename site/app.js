@@ -649,10 +649,12 @@
         const fillW = Math.max(6, Math.min(100, Math.round(((Number(top.role_score || 0) - 35) / 65) * 100)));
         const mcol = modelColor(top.family, top.model_id);
         const delta = alt ? Math.round((top.role_score - alt.role_score) * 10) / 10 : null;
-        const deltaHtml =
-          delta == null
-            ? ""
-            : `<span class="score-delta ${delta < 2 ? "tight" : "clear"}">${delta < 0.2 ? "tie" : "+" + delta.toFixed(1)}</span>`;
+        let deltaHtml = "";
+        if (delta != null) {
+          const gap = (delta >= 0 ? "+" : "") + delta.toFixed(1);
+          const label = rd.hysteresis_hold ? `held ${gap}` : Math.abs(delta) < 0.2 ? "tie" : gap;
+          deltaHtml = `<span class="score-delta ${delta < 2 ? "tight" : "clear"}">${label}</span>`;
+        }
         const isSpeedLens = ldata && ldata.mode === "speed_first";
         const metricText = isSpeedLens
           ? fmtTime(top.minutes_per_turn) + (top.output_tok_s != null ? " · " + Math.round(top.output_tok_s) + " t/s" : "")

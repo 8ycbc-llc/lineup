@@ -184,7 +184,11 @@ before models[model_id].context.auto_compact_at.
 
 ## How It Works
 
-[Role weights](config/roles.yaml) determine which benchmarks count. A model needs results for at least half of the benchmark weight. The compiler checks tool errors, effort regressions and the [limits for each lens](config/lenses.yaml). It keeps the incumbent unless a challenger improves enough on score or cost.
+[Role weights](config/roles.yaml) determine which benchmarks count. The compiler checks tool errors, effort regressions and the [limits for each lens](config/lenses.yaml). A **held** pick kept first place because the challenger fell short of the score or cost improvement required to switch. The gap compares the pick's score with the runner-up's.
+
+**Direct** results measure the listed effort. **Inferred** results come from another effort or a benchmark that omitted effort. For example, a Mathematician pick with 0% direct and 65% inferred coverage has no measurements at the listed effort. Those percentages describe benchmark weight. A percentile rank of 100 means the variant placed first.
+
+In the profiles, `coverage_pct` combines `direct_coverage_pct` and `inferred_coverage_pct`. `inferred_from` lists the source effort for each borrowed benchmark, or `unknown` when the board omitted it. Role eligibility requires 50% combined coverage. New-model staging has a separate 60% threshold.
 
 `@lawyer` uses legal research, document tasks, legal reasoning and factual recall. `@physicist` uses FrontierPhysics, CritPt v2 and scientific computing tasks. `@mathematician` uses ProofBench and FrontierMath. These tests affect the role rankings only. They do not change the general coverage threshold for new models.
 
@@ -202,14 +206,6 @@ Use `design` for general work. The specialist roles are `design-creative`, `desi
 `design-product`, `design-reproduction`, `design-motion`, `design-slides` and `design-vector`.
 Check for an empty `candidates` array before routing. SVG remains in replay while its source
 awaits validation. Each role inherits the general design cost, latency and tool-error limits.
-
-`coverage_pct` combines the benchmark weight measured at the requested effort
-(`direct_coverage_pct`) and the weight borrowed from other efforts (`inferred_coverage_pct`).
-`inferred_from` gives the source effort per borrowed benchmark. An `unknown` entry means
-the board omitted effort, even if Priors assigned a variant for scoring. Role eligibility requires
-50% combined coverage. New-model staging has a separate 60% threshold.
-Percentile ranks describe relative position among measured variants. A rank of 100 means
-the variant placed first, regardless of the fraction of tasks it solved.
 
 `design_workflow` gives optional landing-page guidance for general, creative and web picks.
 An empty `recommended_skills` list means use the brief and assets without an extra skill.
