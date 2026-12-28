@@ -1,6 +1,6 @@
 {
   "schema": "closura.lineup.site-bundle.v1",
-  "generated_at": "2026-12-28T22:37:24Z",
+  "generated_at": "2026-12-28T22:38:51Z",
   "snapshot_date": "2026-12-28",
   "synthesis_mode": "3A",
   "channels": {
@@ -8,7 +8,7 @@
       "schema": "schemas/lineup.schema.json",
       "version": 1,
       "channel": "auto-recommended",
-      "generated_at": "2026-12-28T22:37:24Z",
+      "generated_at": "2026-12-28T22:38:51Z",
       "snapshot_date": "2026-12-28",
       "snapshot_source": "https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz",
       "synthesis_mode": "3A",
@@ -10740,7 +10740,7 @@
               "layer": "B",
               "summary": "Adversarial code review, sycophancy resistance, security audit, and BS detection.",
               "hysteresis_hold": false,
-              "incumbent_present": false,
+              "incumbent_present": true,
               "rejected_count": 66,
               "candidates": [
                 {
@@ -27661,7 +27661,7 @@
               "layer": "B",
               "summary": "Adversarial code review, sycophancy resistance, security audit, and BS detection.",
               "hysteresis_hold": false,
-              "incumbent_present": false,
+              "incumbent_present": true,
               "rejected_count": 36,
               "candidates": [
                 {
@@ -38519,7 +38519,7 @@
               "layer": "B",
               "summary": "Adversarial code review, sycophancy resistance, security audit, and BS detection.",
               "hysteresis_hold": false,
-              "incumbent_present": false,
+              "incumbent_present": true,
               "rejected_count": 71,
               "candidates": [
                 {
@@ -50143,7 +50143,7 @@
               "layer": "B",
               "summary": "Adversarial code review, sycophancy resistance, security audit, and BS detection.",
               "hysteresis_hold": false,
-              "incumbent_present": false,
+              "incumbent_present": true,
               "rejected_count": 67,
               "candidates": [
                 {
