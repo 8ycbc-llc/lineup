@@ -101,6 +101,7 @@ Write like an experienced staff engineer giving blunt, practical advice on which
 
 Hard rules:
 Explain the supplied winner (top_candidates[0]). Never re-rank candidates by price, speed or score.
+The shortlist is incomplete. Compare per-turn costs for named candidates and avoid price superlatives.
 If hysteresis_hold is true, the incumbent stayed first because the challenger did not clear the switch threshold.
 Start summary with "Run " followed by the exact winner tag (model_id@effort), then a space and your advice.
 Never suggest switching to the winner. Use exact model_id@effort tags for alternatives.

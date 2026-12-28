@@ -2,7 +2,7 @@
 schema: schemas/lineup.schema.json
 version: 1
 channel: auto-recommended
-generated_at: '2026-12-28T22:46:41Z'
+generated_at: '2026-12-28T23:02:32Z'
 snapshot_date: '2026-12-28'
 snapshot_source: https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz
 synthesis_mode: 3A
@@ -7259,14 +7259,14 @@ lenses:
           providers: *id012
         cross_family: true
         interpretation:
-          summary: Run claude-opus-5.6@low for review. It is materially ahead on BSBench v2 at low effort and HoneyBench,
-            but you pay with false-positive refusals and the highest cost here.
-          why_won: 'It earned #1 by a real gap on BSBench v2 at low effort, 87.7 vs GPT-6.2 Astra''s estimated 63.5 at medium,
-            with extra headroom on HoneyBench 96.0 vs estimated 92.0.'
-          catch: You will feel false-positive safety refusals in adversarial review flows, and it is the priciest option here
-            at 71.92c with only 45.0 direct coverage.
-          when_to_switch: Switch to GPT-6.2 Astra at medium if tool reliability matters more than refusal resistance, since
-            its tool error is 0.105 vs 0.633 and turns are faster at 2.87 minutes.
+          summary: Run claude-opus-5.6@low for review. It costs 71.92c per turn versus 74.59c for GPT-6.2 Astra at medium,
+            but takes about a minute longer.
+          why_won: Opus ranks 87.7 on BSBench v2 at low effort, ahead of Astra's estimated 63.5 at medium based on its max-effort
+            result.
+          catch: Opus can refuse legitimate review requests, and only 45% of the benchmark weight comes from direct measurements
+            at low effort.
+          when_to_switch: Switch to gpt-6.2-astra@medium for faster turns (2.87 vs 3.88 minutes) or fewer tool errors (0.105%
+            vs 0.633%).
           evidence_points:
           - 'BSBench v2 percentile rank: claude-opus-5.6@low 87.7 vs gpt-6.2-astra@max (inferred for medium) 63.5'
           - 'FrontierCode 2.0 percentile rank: claude-opus-5.6@low 100.0 vs gpt-6.2-astra@medium 92.1'
@@ -7274,7 +7274,7 @@ lenses:
             unknown, inferred for medium) 92.0'
           - 'Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]'
           - 'Turn latency: claude-opus-5.6@low 3.9m vs gpt-6.2-astra@medium 2.9m'
-          author: llm:gpt-5.4
+          author: editor
       finance:
         layer: B
         summary: Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.
