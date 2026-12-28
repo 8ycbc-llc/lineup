@@ -97,7 +97,7 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run Claude Opus 5.6 at xhigh for advisor work. It leads cleanly on the hard reasoning set here and is much cheaper than GPT-6.2 Astra, but you will hit occasional false safety refusals.
+- **`@advisor`:** Run Claude Opus 5.6 at xhigh for advisor work. It leads by real margins on hard reasoning and code while costing 2.83c, but you will feel occasional false safety refusals.
 - **`@heavy`:** Run claude-opus-5.6@high for heavy coding loops if you want the strongest implementation push; you pay a bit more latency than helium and must watch refusals and long-context drift.
 - **`@orchestrator`:** Run Claude Opus 5.6 high if you want the best orchestrator feel on a standard sub. It wins on memory and steering at lower cost, but you will hit refusal quirks and weaker BS filtering than Gemini 4 Neon xhigh.
 - **`@daily`:** Run gemini-4-helium@high if you want the strongest daily driver under standard subs. It costs more and runs a bit slower than the others, but the role-score gap is big enough that you will feel it.
