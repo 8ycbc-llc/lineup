@@ -97,12 +97,12 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run Claude Opus 5.6 at xhigh for advisor work. It leads hard enough to matter and is much cheaper than GPT-6.2 Astra, but you will need a fallback for occasional safety refusals.
-- **`@heavy`:** Run Claude Opus 5.6 at high when you need the strongest heavy coding loop. It wins on core implementation work, but you will pay with more safety refusals and slower turns than Gemini 4 Helium.
-- **`@orchestrator`:** Run Claude Opus 5.6 high if you want the best orchestrator under a standard sub. It wins on memory, steerability, speed, and cost, but you will hit occasional false safety refusals.
-- **`@daily`:** Run gemini-4-helium at high if you want the strongest daily driver. It costs more and takes 3.28 minutes per turn, but the role score gap over claude-sonnet-5.6 at low is a real blowout.
-- **`@design`:** Run GPT-6.3 Astra at medium if design quality is the job. It is much stronger on clutter and still ahead on core design benches, but you pay more and wait longer than Opus 5.5.
-- **`@vision`:** Run gpt-6.3-astra at high for vision-heavy QA when image, chart, and PDF reads matter most. You pay more and wait longer, but its visual read quality is a real step up.
+- **`@advisor`:** Run Claude Opus 5.6 at xhigh for advisor work. It leads by a real margin and is also the cheapest here, but you will need a fallback for occasional false safety refusals.
+- **`@heavy`:** Run Claude Opus 5.6 at high for the hardest coding loops. It has the strongest heavy-role score, but you will pay with false safety refusals and weaker non-hallucination than Gemini 4 Neon.
+- **`@orchestrator`:** Run Claude Opus 5.6 high if you want the best orchestrator under a standard sub. It wins on memory and steering at half Gemini 4 Neon xhigh's subscription cost, but you will feel its refusal quirks.
+- **`@daily`:** Run gemini-4-helium@high if you want the best daily driver under standard subscriptions. It is much stronger on hallucination control and tool-heavy work, but you pay with 3.28-minute turns and 0.94c effective cost.
+- **`@design`:** Run gpt-6.3-astra@medium if design quality is the job. It is much stronger on cluttered UI and still stays near Claude on turn time, but you pay more and should watch reliability drift.
+- **`@vision`:** Run gpt-6.3-astra at high for hard visual QA and dense PDFs. It wins where this role hurts, but you pay with weaker coherence and a pricier 4.58c turn.
 
 </details>
 
