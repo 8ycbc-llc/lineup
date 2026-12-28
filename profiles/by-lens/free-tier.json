@@ -747,7 +747,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 low if you need a free orchestrator now. You get fast 70.6 tok/s output and a strong BSBench v2 rank, but delegation and long-context control need harness help.",
+        "summary": "Run glm-5.3@low if you need a free orchestrator now. You get fast 70.6 tok/s output and a strong BSBench v2 rank, but delegation and long-context control need harness help.",
         "why_won": "At $0, glm-5.3 low wins on practical throughput at 70.6 tok/s with a 4.02-minute turn cap, plus an inferred BSBench v2 rank of 86.5 at minimal effort.",
         "catch": "You will feel the weak orchestration signals: inferred Agent Steerability rank 30.9 at max effort and FrontierMemory rank 25.9 at max effort, plus prompt-hoarding risk.",
         "when_to_switch": "Switch when handoffs across model families or long memory chains start slipping; this one has only inferred coverage and needs prompt and harness mitigation to stay reliable.",
@@ -1035,7 +1035,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium for free small-agent work. It is the clear quality leader here and also the fastest, with the real trade-off being a higher tool error rate than Kimi.",
+        "summary": "Run gemini-4-helium@high for free small-agent work. It is the clear quality leader here and also the fastest, with the real trade-off being a higher tool error rate than Kimi.",
         "why_won": "Gemini won on benchmark headroom: AutomationBench rank 92.3 at high effort, FrontierCode 2.0 rank 79.0 at high effort, and Omniscience Non-Hallucination rank 94.7 at high effort.",
         "catch": "You will feel the tool-call messier edge: tool error rate 0.822 vs kimi-k3.2-flash at max effort on 0.032, even though Gemini is faster at 220.6 tok/s and 3.28 min/turn.",
         "when_to_switch": "Switch to kimi-k3.2-flash if your subagents are tool-heavy and retries hurt more than raw quality; its tool error rate is 0.032 with a 160k compact point and 256k native window.",
@@ -1394,7 +1394,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium at xhigh if you want the free-tier physicist that actually carries derivations, critique, and science tasks by a wide margin. You trade some tool reliability for much stronger research judgment and faster output.",
+        "summary": "Run gemini-4-helium@xhigh if you want the free-tier physicist that actually carries derivations, critique, and science tasks by a wide margin. You trade some tool reliability for much stronger research judgment and faster output.",
         "why_won": "It wins on every cited physics-relevant rank: CritPt v2 at xhigh 83.3 vs kimi max 46.5, FrontierPhysics 79.3 vs 59.5, and TB-Science 87.7 vs 70.5.",
         "catch": "You will feel the higher tool error rate, 0.822 vs kimi-k3.2-flash max at 0.032, so tool-heavy runs need more supervision despite the 220.6 tok/s output speed.",
         "when_to_switch": "Switch to kimi-k3.2-flash at max when tool calling reliability matters more than raw physics reasoning, or if you want the larger 256k native window over auto-compact at 180k.",
@@ -1589,7 +1589,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium. It is not close here: much stronger math ranks at xhigh effort, with faster turns than DeepSeek, but only 65.0 coverage in this free-tier slice.",
+        "summary": "Run gemini-4-helium@xhigh on the free tier. It is not close here: much stronger math ranks at xhigh effort, with faster turns than DeepSeek, but only 65.0 coverage in this free-tier slice.",
         "why_won": "It wins on FrontierMath tier 4 at xhigh effort with an 83.5 rank vs DeepSeek's estimated 51.5 at low, and on tiers 1-3 with 90.1 vs an estimated 69.7.",
         "catch": "Free-tier coverage is only 65.0, so you will hit gaps, and its tool error rate is 0.822 vs DeepSeek's 0.35 if your workflow leans on tools.",
         "when_to_switch": "Switch to glm-5.3 if you need full 100.0 coverage and 4.02-minute turns, or to DeepSeek if lower tool error matters more than Gemini's big FrontierMath lead.",
@@ -1715,7 +1715,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 on free tier if you need design help at all. It is a borrowed low-effort pick with strong anti-slop rank, decent web build rank, and fast enough 4.02-minute turns.",
+        "summary": "Run glm-5.3@low on free tier if you need design help at all. It is a borrowed low-effort pick with strong anti-slop rank, decent web build rank, and fast enough 4.02-minute turns.",
         "why_won": "It wins here on free access plus Design Anti-Slop rank 90.5 at max, borrowed for low effort, with WebDev Arena rank 73.6 also carrying real weight.",
         "catch": "All benchmark coverage is inferred from max, not measured at low, so expect some drift from the borrowed ranks when prompts get fussy or highly visual.",
         "when_to_switch": "Switch as soon as you can pay or need measured low-effort design data, because this free-tier win rests on inferred coverage rather than direct evidence.",
@@ -1832,7 +1832,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 on free tier if you need design ideation at all. The real value is a borrowed Design Anti-Slop rank of 90.5 at max effort, but raw Frontier Design is only 32.3 and this low-effort pick is inferred, not directly measured.",
+        "summary": "Run glm-5.3@low on free tier if you need design ideation at all. The real value is a borrowed Design Anti-Slop rank of 90.5 at max effort, but raw Frontier Design is only 32.3 and this low-effort pick is inferred, not directly measured.",
         "why_won": "It wins here because the only cited edge is Design Anti-Slop percentile rank 90.5 at max effort, borrowed as an estimate for low, with free access and 4.02-minute turns.",
         "catch": "You are flying on inferred coverage only, with no direct measured design score at low effort, and 4.02 minutes per turn is slow enough to drag iterative creative work.",
         "when_to_switch": "Switch the moment you need directly measured design performance instead of borrowed max-effort ranks, or when 4.02-minute turns start killing concept iteration cadence.",
@@ -2076,7 +2076,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 low if you need a free UI/design model now. It is fast enough for iteration, but the design judgment signal is thin and the benchmark ranks are borrowed from max effort.",
+        "summary": "Run glm-5.3@low if you need a free UI/design model now. It is fast enough for iteration, but the design judgment signal is thin and the benchmark ranks are borrowed from max effort.",
         "why_won": "It is the only free-tier candidate here, with Arena WebDev React rank 72.3 at max effort, borrowed as an estimate for low effort.",
         "catch": "Design Critique rank is only 19.0 at max effort, borrowed for low, so expect workable UI edits more than sharp product taste or hierarchy calls.",
         "when_to_switch": "Switch as soon as you can pay or need stronger design judgment, especially if weak hierarchy, density, or critique quality starts costing review cycles.",
@@ -2125,7 +2125,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3-flash at max if you need a free image-to-UI reproducer. The trade-off is middling Arena Image to WebDev rank at max, but you get full free-tier coverage and fast enough turns.",
+        "summary": "Run glm-5.3-flash@max if you need a free image-to-UI reproducer. The trade-off is middling Arena Image to WebDev rank at max, but you get full free-tier coverage and fast enough turns.",
         "why_won": "It wins here on Arena Image to WebDev with a 60.0 rank at max, and it is the only free-tier candidate with full direct coverage.",
         "catch": "You will feel the 5.54-minute turns on iterative pixel-pushing, and a 60.0 Arena Image to WebDev rank at max is workable, not dominant.",
         "when_to_switch": "Switch when you can pay for a stronger image-to-frontend model or need tighter iteration loops than 5.54 minutes per turn.",
@@ -2237,7 +2237,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 low if you need free motion-design output at all. It is a borrowed pick from Code2Video-AA max rank 58.6, so expect usable results with more uncertainty than a directly measured winner.",
+        "summary": "Run glm-5.3@low if you need free motion-design output at all. It is a borrowed pick from Code2Video-AA max rank 58.6, so expect usable results with more uncertainty than a directly measured winner.",
         "why_won": "It wins this free-tier slot on the only supplied signal: Code2Video-AA rank 58.6 at max, borrowed as an estimate for low effort.",
         "catch": "This pick is fully inferred, not directly measured at low effort, so production feel may drift from the borrowed Code2Video-AA rank and you only get 4.02-minute turns.",
         "when_to_switch": "Switch as soon as you can pay or need a directly measured option, especially if the inferred low-effort behavior starts missing animation structure or timing.",
@@ -2374,7 +2374,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium if you want the best free writing quality. It is much stronger for prose, but you pay with slower turns at 4.25 minutes versus 2.16 for glm-5.3.",
+        "summary": "Run gemini-4-helium@xhigh if you want the best free writing quality. It is much stronger for prose, but you pay with slower turns at 4.25 minutes versus 2.16 for glm-5.3.",
         "why_won": "It wins on writing quality by a wide margin: Creative Writing Arena rank 97.5 at xhigh versus glm-5.3 estimated 84.4 at high, plus Workability Writing 61.5 estimated for xhigh versus 7.7 estimated for high.",
         "catch": "You will feel the latency. Free turns can run 4.25 minutes, nearly 2x glm-5.3, so iteration speed is the real tax.",
         "when_to_switch": "Switch to glm-5.3 when turnaround matters more than polish, or when 96k to 128k class context is enough and you want faster free passes.",
@@ -2430,7 +2430,7 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Run glm-5.3 high if you need a free reviewer now. It is fast enough at 2.16 minutes per turn, but this pick rides inferred coverage, so expect more uncertainty than a fully measured winner.",
+        "summary": "Run glm-5.3@high if you need a free reviewer now. It is fast enough at 2.16 minutes per turn, but this pick rides inferred coverage, so expect more uncertainty than a fully measured winner.",
         "why_won": "It wins the free tier on role score 53.2, with inferred ranks of 86.5 on BSBench v2 at minimal effort, 43.0 on FrontierCode 2.0 at max effort, and 40.5 on DeepSecBench at max effort.",
         "catch": "You are flying on estimates for 80.0 of coverage and 0.0 direct coverage, so the review quality is less proven than the score suggests.",
         "when_to_switch": "Switch the moment you need directly measured review benchmarks or stronger security-review confidence, since this free pick has no direct benchmark coverage to lean on.",
@@ -2576,7 +2576,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium first on free tier. It is the clear finance pick if you want fewer bad leaps and faster spreadsheet-style work, with the catch that its finance rank is partly borrowed at xhigh.",
+        "summary": "Run gemini-4-helium@xhigh first on free tier. It is the clear finance pick if you want fewer bad leaps and faster spreadsheet-style work, with the catch that its finance rank is partly borrowed at xhigh.",
         "why_won": "Gemini won on Omniscience Non-Hallucination at xhigh with a 91.7 rank versus kimi-k3.2-flash@max at 73.2, and it also pushes 220.6 tok/s for quicker turns.",
         "catch": "Its Vals Finance rank is an estimate borrowed from high at 82.1 for xhigh, so some of the finance lead is less directly measured than kimi's.",
         "when_to_switch": "Switch to kimi-k3.2-flash if you need directly measured finance coverage and very low tool error at 0.032, and you can tolerate long-context coherence rot risk.",
@@ -2630,7 +2630,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 on free tier if you need an SRE agent at all. You get full role coverage, fast 4.02-minute turns, and strong terminal behavior, but much of the SRE/security case is inferred, not directly measured.",
+        "summary": "Run glm-5.3@low on free tier if you need an SRE agent at all. You get full role coverage, fast 4.02-minute turns, and strong terminal behavior, but much of the SRE/security case is inferred, not directly measured.",
         "why_won": "It wins here on free-only availability with Terminal-Bench 4.1 rank 68.3 at low effort and Vals SREBench rank 57.9 at max effort, borrowed for low.",
         "catch": "The main risk is confidence: Vals SREBench rank 57.9 and DeepSecBench rank 40.5 are max-effort estimates borrowed for low effort, so production behavior may land softer.",
         "when_to_switch": "Switch when you need directly measured incident or security proof at your chosen effort, or when a 128k window and auto-compact at 96000 start pinching long investigations.",
@@ -2760,7 +2760,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium if you want free vision work that actually clears charts and dense PDFs. It is far ahead on role score, much faster per turn, but most of that edge is inferred rather than directly measured.",
+        "summary": "Run gemini-4-helium@medium if you want free vision work that actually clears charts and dense PDFs. It is far ahead on role score, much faster per turn, but most of that edge is inferred rather than directly measured.",
         "why_won": "It wins on vision-relevant ranks with Chartography 83.0 at xhigh, Multimodal Knowledge 81.1 at xhigh, and GDP-PDF 72.6 at medium, while finishing turns in 2.43 minutes.",
         "catch": "Only 20.0 of its coverage is direct and 65.0 is inferred, so you are trusting borrowed xhigh ranks for a medium-effort pick.",
         "when_to_switch": "Switch to glm-5.3-flash if you want the most directly measured free option with 80.0 direct coverage, or to deepseek if lower tool error at 0.35 matters more than speed.",

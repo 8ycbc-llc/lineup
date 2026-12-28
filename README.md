@@ -97,11 +97,11 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run Claude Opus 5.6 at xhigh for advisor work. It leads cleanly on the hard reasoning set here and is much cheaper than GPT-6.2 Astra, but you will hit occasional false safety refusals.
+- **`@advisor`:** Run claude-opus-5.6@xhigh for advisor work. It leads cleanly on the hard reasoning set here and is much cheaper than GPT-6.2 Astra, but you will hit occasional false safety refusals.
 - **`@heavy`:** Run claude-opus-5.6@high for heavy coding loops if you want the strongest implementation push; you pay a bit more latency than helium and must watch refusals and long-context drift.
-- **`@orchestrator`:** Run Claude Opus 5.6 high if you want the best orchestrator feel on a standard sub. It wins on memory and steering at lower cost, but you will hit refusal quirks and weaker BS filtering than Gemini 4 Neon xhigh.
+- **`@orchestrator`:** Run claude-opus-5.6@high for orchestration. It leads on memory and costs about half as much as Gemini 4 Neon at xhigh, which scores higher on fact checking.
 - **`@daily`:** Run gemini-4-helium@high if you want the strongest daily driver under standard subs. It costs more and runs a bit slower than the others, but the role-score gap is big enough that you will feel it.
-- **`@design`:** Run gpt-6.3-astra at medium if design quality is the job. It is much stronger on visual cleanup and still lands near Opus on turn time, but you pay more and only get 75.0 coverage.
+- **`@design`:** Run gpt-6.3-astra@medium if design quality is the job. It is much stronger on visual cleanup and still lands near Opus on turn time, but you pay more and only get 75.0 coverage.
 - **`@vision`:** Run gpt-6.3-astra@high for hard visual QA and dense PDFs. It wins the actual image-heavy work by a lot, but you pay with slower 6.63-minute turns, 4.58c cost, and shakier coherence.
 
 </details>

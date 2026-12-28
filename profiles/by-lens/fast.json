@@ -673,7 +673,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Opus 5.6 at low effort if you want the fastest advisor that still thinks like a frontier model. It wins hard on core reasoning, but you will pay with false-positive refusals and a 3.88 minute turn.",
+        "summary": "Run claude-opus-5.6@low if you want the fastest advisor that still thinks like a frontier model. It wins hard on core reasoning, but you will pay with false-positive refusals and a 3.88 minute turn.",
         "why_won": "It earned #1 by opening real gaps at low effort: FrontierCode 2.0 rank 100.0 vs 90.7, Briefcase 87.3 vs 70.3, and HLE Diamond 94.9 vs 83.9 against GPT-6.3 Astra at medium.",
         "catch": "The operational pain is false-positive safety refusals that are intrinsic, plus a long-context pricing and coherence cliff with auto-compaction at 160000.",
         "when_to_switch": "Switch to GPT-6.2 Astra at medium if you need faster 2.87 minute turns, far lower tool error at 0.105, and a much cheaper 74.59c path without giving up much role score.",
@@ -4358,7 +4358,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at medium if math quality is the job. It buys a real proof-solving edge over 6.2, but you pay with slower 3.79-minute turns, higher $1.13 cost, and shakier non-hallucination.",
+        "summary": "Run gpt-6.3-astra@medium if math quality is the job. It buys a real proof-solving edge over 6.2, but you pay with slower 3.79-minute turns, higher $1.13 cost, and shakier non-hallucination.",
         "why_won": "It leads on FrontierMath tiers 1-3 at 99.3 rank and tier 4 at 100.0 rank, both inferred for medium from max, which is a clear gap over gpt-6.2-astra.",
         "catch": "You will feel the 3.79-minute turns and $1.13 effective cost, and its Omniscience non-hallucination rank at medium is only 44.7 versus gemini-4-neon@low at 90.8.",
         "when_to_switch": "Switch to gpt-6.2-astra for tighter latency and lower spend, or to gemini-4-neon when you need 1.43-minute turns and cleaner non-hallucination over absolute math rank.",
@@ -4797,10 +4797,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.2-astra@medium if fast really means fast. It is the quickest here at 2.87 minutes per turn with the lowest tool error at 0.105, while staying close to claude-opus-5.5@medium on role score.",
-        "why_won": "It wins on actual turn time: 2.87 minutes per turn vs 3.63 for claude-opus-5.5@medium and 3.79 for gpt-6.3-astra@medium, with tool error just 0.105.",
-        "catch": "You are buying speed over confidence: its design role score is 79.8, a small step behind claude-opus-5.5@medium at 81.1, and dossier notes mention coherent English problems.",
-        "when_to_switch": "Switch to claude-opus-5.5@medium when you need broader design coverage and faster text streaming at 116.9 output tok/s, and can tolerate occasional false-positive safety refusals.",
+        "summary": "Run gpt-6.3-astra@medium for the highest design score within the four-minute limit. It averages 3.79 minutes per turn.",
+        "why_won": "It scores 96.3 against 81.1 for claude-opus-5.5@medium. Its ClutterBench percentile rank at medium is 91.8 against 24.7.",
+        "catch": "The Frontier Design and DesignArena HII ranks are estimates drawn from max effort.",
+        "when_to_switch": "Switch to gpt-6.2-astra@medium for quicker iterations at 2.87 minutes per turn if a design score of 79.8 is enough.",
         "evidence_points": [
           "ClutterBench percentile rank: gpt-6.3-astra@medium 91.8 vs claude-opus-5.5@medium 24.7",
           "Frontier Design percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0 vs claude-opus-5.5@max (inferred for medium) 90.3",
@@ -4808,7 +4808,7 @@
           "Failure triage: Day-1 Launch Hype vs Real-World Reliability Gap [harness_mitigable -> monitor]",
           "Turn latency: gpt-6.3-astra@medium 3.8m vs claude-opus-5.5@medium 3.6m"
         ],
-        "author": "llm:gpt-5.4"
+        "author": "editor"
       }
     },
     "design-creative": {
@@ -5248,7 +5248,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at medium if you want the fastest strong creative pick. It clears Claude by a real margin on design ranks, but you pay more and its evidence is inferred, not direct.",
+        "summary": "Run gpt-6.3-astra@medium if you want the fastest strong creative pick. It clears Claude by a real margin on design ranks, but you pay more and its evidence is inferred, not direct.",
         "why_won": "It wins on TasteBench Original Design with an inferred medium rank of 100.0 vs 83.3, and on Frontier Design with a borrowed medium rank of 100.0 vs 90.3.",
         "catch": "Coverage is only 65.0 and all of it is inferred; expect some day-1 hype gap risk, plus 3.79 min turns and $1.13 effective cost are not cheap for a fast lane.",
         "when_to_switch": "Switch to claude-opus-5.5 at medium if you want broader 100.0 coverage, lower 76.43c cost, and much faster 116.9 tok/s output, and can tolerate false-positive refusals.",
@@ -5824,7 +5824,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at medium if you want the strongest web design output without giving up latency. It wins by a hair on React work, but you are paying more and betting on inferred coverage.",
+        "summary": "Run gpt-6.3-astra@medium if you want the strongest web design output without giving up latency. It wins by a hair on React work, but you are paying more and betting on inferred coverage.",
         "why_won": "It leads Arena WebDev React at 100.0 percentile rank for max effort, borrowed for medium, over claude-opus-5.6 at 99.3 borrowed for low, with similar 3.79 vs 3.88 min turns.",
         "catch": "You will feel weaker coherence and hallucination control: BSBench v2 is 58.3 at max borrowed for medium vs Claude's 87.7 at low, and cost is $1.13 per turn.",
         "when_to_switch": "Switch to claude-opus-5.6 if Astra's writing gets flaky or refusals are acceptable, or to gpt-6.2-astra if you need much lower tool errors and faster 2.87 min turns.",
@@ -6276,7 +6276,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at medium if UI/design quality is the priority and you can afford a slightly slower turn. It beats Sol by 3.0 role-score points and has the strongest web-app design evidence.",
+        "summary": "Run gpt-6.3-astra@medium if UI/design quality is the priority and you can afford a slightly slower turn. It beats Sol by 3.0 role-score points and has the strongest web-app design evidence.",
         "why_won": "It earned #1 on TasteBench Web Apps at an inferred medium effort rank of 100.0 and led Arena WebDev React with an inferred medium rank of 100.0 vs Sol's inferred low rank of 91.9.",
         "catch": "You will pay for it and wait a bit longer: $1.13 per turn and 3.79 minutes vs Sol at 18.83c and 2.05 minutes, with weaker coherence ranks on BSBench v2 and non-hallucination.",
         "when_to_switch": "Switch to gpt-6.2-sol at low when latency or budget matters more, or when clutter-heavy UI cleanup matters since Sol posts 97.3 on ClutterBench vs Astra medium at 91.8.",
@@ -6520,7 +6520,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Claude Opus 5.5 is the best pure repro pick, but it wins by a 1.4-point estimated Arena Image to WebDev edge while running slower and carrying refusal risk.",
+        "summary": "Run claude-opus-5.5@medium to reproduce a design from an image. Its estimated lead on Arena Image to WebDev is just 1.4 percentile points.",
         "why_won": "It earned #1 on estimated Arena Image to WebDev at max effort, borrowed for medium: 100.0 vs GPT-6.2 Astra at 98.6.",
         "catch": "You will feel the 3.63-minute turns and intrinsic false-positive safety refusals, plus weaker medium-effort MLCR dense recall at 67.4 and Omniscience non-hallucination at 20.6.",
         "when_to_switch": "Switch to GPT-6.2 Astra if you need faster 2.87-minute turns, far lower tool errors at 0.105, or fewer coherence misses on long, fussy rebuilds.",
@@ -6530,7 +6530,7 @@
           "Failure triage: False-Positive Safety Refusals [intrinsic -> switch model]",
           "Turn latency: claude-opus-5.5@medium 3.6m vs gpt-6.2-astra@medium 2.9m"
         ],
-        "author": "llm:gpt-5.4"
+        "author": "editor"
       }
     },
     "design-motion": {
@@ -6952,7 +6952,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra medium if slide taste is the job. It is much stronger on TasteBench Slides, but you pay with slightly slower turns and higher cost than Claude or Gemini.",
+        "summary": "Run gpt-6.3-astra@medium if slide taste is the job. It is much stronger on TasteBench Slides, but you pay with slightly slower turns and higher cost than Claude or Gemini.",
         "why_won": "It won on TasteBench Slides with an inferred medium-effort rank of 100.0 versus claude-opus-5.5 medium at 85.7, which is a real quality gap for layout and visual storytelling.",
         "catch": "You will feel the $1.13 effective cost and 3.79-minute turns, plus mixed reliability chatter and a hard 2x cliff at 272k if prompts sprawl.",
         "when_to_switch": "Switch to claude-opus-5.5 medium if Astra's cost or latency hurts, or to gemini-4-neon low when you need 1.43-minute turns and can accept a much lower inferred rank of 55.4.",
@@ -7457,7 +7457,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at medium if raw 3D output matters most. It leads this lane, but you pay more, wait longer at 3.79 minutes, and accept shakier coherence than the score suggests.",
+        "summary": "Run gpt-6.3-astra@medium if raw 3D output matters most. It leads this lane, but you pay more, wait longer at 3.79 minutes, and accept shakier coherence than the score suggests.",
         "why_won": "It wins on 3D-specific ranks with AA 3D at 100.0 inferred for medium vs 95.5 and VoxelBench at 100.0 inferred for medium vs 89.6 for gpt-6.2-astra.",
         "catch": "You will feel the slower 3.79-minute turns, higher $1.13 cost, and weaker coherence: BSBench v2 is 58.3 inferred for medium vs 87.7 for claude-opus-5.6@low.",
         "when_to_switch": "Switch to gpt-6.2-astra when you want near-top 3D quality with better speed at 2.87 minutes, much lower cost at 74.59c, and far lower tool error at 0.105.",
@@ -8032,7 +8032,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run Claude Sonnet 5.6 at low effort for fast writing. It is much cheaper and quicker than Opus, while the writing ranks are basically a tie in real use.",
+        "summary": "Run claude-sonnet-5.6@low for fast writing. It is much cheaper and quicker than Opus, while the writing ranks are basically a tie in real use.",
         "why_won": "It wins on speed and cost, and still posts top inferred writing ranks: Workability Writing 100.0 at high effort and Creative Writing Arena 97.9 at medium effort, both inferred for low.",
         "catch": "The catch is false-positive safety refusals, and its writing edge is inferred from higher efforts rather than measured directly at low effort.",
         "when_to_switch": "Switch to Claude Opus 5.6 if you want the stronger Mazur Writing rank at high effort, 100.0 inferred for low, and can eat 71.92c and 3.88-minute turns.",
@@ -9457,7 +9457,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at medium if you want the strongest fast SRE pick. It wins on terminal work, but you pay more, wait longer, and its SRE lead is partly inferred rather than directly measured.",
+        "summary": "Run gpt-6.3-astra@medium if you want the strongest fast SRE pick. It wins on terminal work, but you pay more, wait longer, and its SRE lead is partly inferred rather than directly measured.",
         "why_won": "It takes Terminal-Bench 4.1 at medium with a 92.6 rank over gpt-6.2-astra at medium on 90.5, while also carrying an estimated 100.0 rank on Vals SREBench from max.",
         "catch": "You will feel the trade-off: 3.79 minutes per turn, $1.13 effective cost, and 0.56 tool error versus gpt-6.2-astra at 2.87 minutes, 74.59c, and 0.105.",
         "when_to_switch": "Switch to gpt-6.2-astra at medium when incident loops are tool-heavy or latency-sensitive, because the 2.1-point Terminal-Bench 4.1 gap is small but the reliability and speed gap is not.",
@@ -10083,7 +10083,7 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gpt-6.3-astra at medium for fast vision work when image and PDF read quality matter most. It wins by a lot on the core visual tasks, but you trade away some coherence and pay more.",
+        "summary": "Run gpt-6.3-astra@medium for fast vision work when image and PDF read quality matter most. It wins by a lot on the core visual tasks, but you trade away some coherence and pay more.",
         "why_won": "It earns #1 on GDP-PDF at medium with an 88.9 rank vs claude-opus-5.6@low at 70.1, and its Multimodal Knowledge estimate for medium is 91.9 vs 73.0.",
         "catch": "You will feel weaker coherence: BSBench v2 estimated for medium is 58.3 vs claude-opus-5.6@low at 87.7, and it costs $1.13 vs 71.92c.",
         "when_to_switch": "Switch to claude-opus-5.6@low if you need cleaner judgment on ambiguous visual checks or fewer hallucination headaches, despite its false-positive safety refusals.",
