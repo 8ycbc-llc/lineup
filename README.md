@@ -97,7 +97,7 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run claude-opus-5.6@xhigh for advisor work. It leads cleanly on the hard reasoning set here and is much cheaper than GPT-6.2 Astra, but you will hit occasional false safety refusals.
+- **`@advisor`:** Run claude-opus-5.6@xhigh for advisor work. It leads by real margins on hard reasoning and code while costing 2.83c, but you will feel occasional false safety refusals.
 - **`@heavy`:** Run claude-opus-5.6@high for heavy coding loops if you want the strongest implementation push; you pay a bit more latency than helium and must watch refusals and long-context drift.
 - **`@orchestrator`:** Run claude-opus-5.6@high for orchestration. It leads on memory and costs about half as much as Gemini 4 Neon at xhigh, which scores higher on fact checking.
 - **`@daily`:** Run gemini-4-helium@high if you want the strongest daily driver under standard subs. It costs more and runs a bit slower than the others, but the role-score gap is big enough that you will feel it.

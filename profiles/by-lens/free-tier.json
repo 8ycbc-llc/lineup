@@ -32,7 +32,7 @@
           "api_usd_per_turn": 0.711,
           "minutes_per_turn": 4.25,
           "output_tok_s": 220.6,
-          "ttft_s": 2.84,
+          "ttft_s": 2.86,
           "tool_error_pct": 0.822,
           "caution_flags": [],
           "providers": {
@@ -98,7 +98,7 @@
           "model_id": "deepseek-v4.1-flash-1017",
           "family": "deepseek",
           "effort": "low",
-          "role_score": 58.28,
+          "role_score": 58.13,
           "qual_adjustment": 0.0,
           "coverage_pct": 85.0,
           "direct_coverage_pct": 0.0,
@@ -167,7 +167,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "medium",
-          "role_score": 47.75,
+          "role_score": 47.61,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "direct_coverage_pct": 0.0,
@@ -227,7 +227,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 47.75,
+          "role_score": 47.61,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "direct_coverage_pct": 0.0,
@@ -287,7 +287,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "xhigh",
-          "role_score": 47.75,
+          "role_score": 47.61,
           "qual_adjustment": 0.0,
           "coverage_pct": 100.0,
           "direct_coverage_pct": 0.0,
@@ -345,10 +345,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium@xhigh on free tier if you want the strongest advisor. It is clearly ahead on hard reasoning, with the real trade-off being inferred coverage and a 4.25-minute turn.",
-        "why_won": "It earned #1 on FrontierCode 2.0 at xhigh with an 82.7 rank vs 68.2 for kimi-k3.2-flash@max, and widened that to 91.4 vs 71.4 on HLE Diamond.",
-        "catch": "One key advisor signal is borrowed: FrontierSWE v2 is an inferred 75.0 rank for xhigh from max, so part of the lead is estimated rather than directly measured.",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max if you need directly measured coverage, far lower tool error at 0.032 vs 0.822, or you expect long sessions near the 180000 compact point.",
+        "summary": "Run gemini-4-helium@xhigh on free tier if you want the strongest advisor. It is clearly ahead on hard reasoning, but you pay with a 4.25-minute turn and a 180k compact point.",
+        "why_won": "It wins on advisor-grade work with FrontierCode 2.0 rank 82.7 at xhigh vs kimi-k3.2-flash@max 68.2, plus HLE Diamond rank 91.4 at xhigh vs 71.4.",
+        "catch": "You will feel the slower loop: 4.25 minutes per turn, and FrontierSWE v2 is only an estimated rank 75.0 borrowed from max for xhigh.",
+        "when_to_switch": "Switch to kimi-k3.2-flash@max if tool reliability and cleaner long runs matter more than raw ceiling; its tool error is 0.032 vs 0.822 and it avoids inferred ranks.",
         "evidence_points": [
           "FrontierSWE v2 percentile rank: gemini-4-helium@max (inferred for xhigh) 75.0",
           "FrontierCode 2.0 percentile rank: gemini-4-helium@xhigh 82.7 vs kimi-k3.2-flash@max 68.2",
@@ -379,7 +379,7 @@
           "api_usd_per_turn": 0.711,
           "minutes_per_turn": 4.25,
           "output_tok_s": 220.6,
-          "ttft_s": 2.84,
+          "ttft_s": 2.86,
           "tool_error_pct": 0.822,
           "caution_flags": [],
           "providers": {
@@ -782,7 +782,7 @@
           "api_usd_per_turn": 0.4909,
           "minutes_per_turn": 3.28,
           "output_tok_s": 220.6,
-          "ttft_s": 2.84,
+          "ttft_s": 2.86,
           "tool_error_pct": 0.822,
           "caution_flags": [],
           "providers": {
@@ -902,7 +902,7 @@
           "api_usd_per_turn": 0.4909,
           "minutes_per_turn": 3.28,
           "output_tok_s": 220.6,
-          "ttft_s": 2.84,
+          "ttft_s": 2.86,
           "tool_error_pct": 0.822,
           "caution_flags": [],
           "providers": {
@@ -1069,7 +1069,7 @@
           "api_usd_per_turn": 0.4909,
           "minutes_per_turn": 3.28,
           "output_tok_s": 220.6,
-          "ttft_s": 2.84,
+          "ttft_s": 2.86,
           "tool_error_pct": 0.822,
           "caution_flags": [],
           "providers": {
@@ -1233,7 +1233,7 @@
           "api_usd_per_turn": 0.711,
           "minutes_per_turn": 4.25,
           "output_tok_s": 220.6,
-          "ttft_s": 2.84,
+          "ttft_s": 2.86,
           "tool_error_pct": 0.822,
           "caution_flags": [],
           "providers": {
@@ -1428,7 +1428,7 @@
           "api_usd_per_turn": 0.711,
           "minutes_per_turn": 4.25,
           "output_tok_s": 220.6,
-          "ttft_s": 2.84,
+          "ttft_s": 2.86,
           "tool_error_pct": 0.822,
           "caution_flags": [],
           "providers": {
@@ -1879,7 +1879,7 @@
           "api_usd_per_turn": 0.711,
           "minutes_per_turn": 4.25,
           "output_tok_s": 220.6,
-          "ttft_s": 2.84,
+          "ttft_s": 2.86,
           "tool_error_pct": 0.822,
           "caution_flags": [],
           "providers": {
@@ -2320,7 +2320,7 @@
           "api_usd_per_turn": 0.711,
           "minutes_per_turn": 4.25,
           "output_tok_s": 220.6,
-          "ttft_s": 2.84,
+          "ttft_s": 2.86,
           "tool_error_pct": 0.822,
           "caution_flags": [],
           "providers": {
@@ -2397,7 +2397,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 53.23,
+          "role_score": 52.96,
           "qual_adjustment": 0.0,
           "coverage_pct": 80.0,
           "direct_coverage_pct": 0.0,
@@ -2430,10 +2430,10 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Run glm-5.3@high if you need a free reviewer now. It is fast enough at 2.16 minutes per turn, but this pick rides inferred coverage, so expect more uncertainty than a fully measured winner.",
-        "why_won": "It wins the free tier on role score 53.2, with inferred ranks of 86.5 on BSBench v2 at minimal effort, 43.0 on FrontierCode 2.0 at max effort, and 40.5 on DeepSecBench at max effort.",
-        "catch": "You are flying on estimates for 80.0 of coverage and 0.0 direct coverage, so the review quality is less proven than the score suggests.",
-        "when_to_switch": "Switch the moment you need directly measured review benchmarks or stronger security-review confidence, since this free pick has no direct benchmark coverage to lean on.",
+        "summary": "Run glm-5.3@high if you need a free reviewer now. You get fast 2.16-minute turns and strong BSBench v2 resistance, but most review strength here is inferred, not directly measured.",
+        "why_won": "It wins the free tier on BSBench v2 with an inferred-for-high rank of 86.5 from minimal effort, while staying fast at 2.16 minutes per turn.",
+        "catch": "This pick is mostly projection: 80.0 coverage is inferred, with review-relevant ranks borrowed from minimal or max effort rather than measured at high.",
+        "when_to_switch": "Switch as soon as you need directly measured review behavior or stronger security/code-audit proof than FrontierCode 2.0 rank 43.0 and DeepSecBench rank 40.5 at borrowed max effort.",
         "evidence_points": [
           "BSBench v2 percentile rank: glm-5.3@minimal (inferred for high) 86.5",
           "FrontierCode 2.0 percentile rank: glm-5.3@max (inferred for high) 43.0",
@@ -2466,7 +2466,7 @@
           "api_usd_per_turn": 0.711,
           "minutes_per_turn": 4.25,
           "output_tok_s": 220.6,
-          "ttft_s": 2.84,
+          "ttft_s": 2.86,
           "tool_error_pct": 0.822,
           "caution_flags": [],
           "providers": {
@@ -2668,7 +2668,7 @@
           "api_usd_per_turn": 0.3386,
           "minutes_per_turn": 2.43,
           "output_tok_s": 220.6,
-          "ttft_s": 2.84,
+          "ttft_s": 2.86,
           "tool_error_pct": 0.822,
           "caution_flags": [],
           "providers": {

@@ -10,12 +10,12 @@
       "when_to_switch": "Switch to gpt-6.2-astra at medium when you need cheaper, faster runs with lower tool errors at 0.105 vs 0.56, or when full 100.0 coverage matters more than the last bit of 3D edge."
     },
     "api-payg:advisor": {
-      "input_hash": "67fb45b2c63990ad52a47429",
+      "input_hash": "fee6d1cb5b10f2ac9428746c",
       "author": "llm:gpt-5.4",
-      "summary": "Run claude-opus-5.6@xhigh for top-end advisor work. It has the clearest reasoning lead here and is cheaper than Astra, but you will feel occasional false safety refusals.",
-      "why_won": "Claude Opus 5.6@xhigh opened real gaps on Briefcase 96.3 vs 83.9, FrontierCode 2.0 99.5 vs 96.3, and HLE Diamond 98.8 vs 93.3, while costing $1.65.",
-      "catch": "The operational tax is false-positive safety refusals, and long prompts need harness control before the 160000 auto-compact point and 200k pricing cliff.",
-      "when_to_switch": "Switch to GPT-6.2 Astra@xhigh if tool reliability matters more than raw reasoning, with tool error 0.105 vs Claude's 0.633."
+      "summary": "Run claude-opus-5.6@xhigh for advisor work. It has the best role score at 97.5 and clear benchmark separation, with lower cost than Astra, but you will hit occasional false safety refusals.",
+      "why_won": "It earned #1 on benchmark depth: Briefcase rank 96.3 at xhigh vs Astra 83.9, FrontierCode 2.0 rank 99.5 at xhigh vs 96.3, and HLE Diamond rank 98.8 at xhigh vs 93.3.",
+      "catch": "The real production catch is false-positive safety refusals, and its tool error rate is 0.633, much worse than Astra's 0.105 if your advisor flow leans on tools.",
+      "when_to_switch": "Switch to GPT-6.2 Astra at xhigh when refusals are unacceptable or tool reliability matters more than raw reasoning rank, especially in long autonomous runs."
     },
     "api-payg:daily": {
       "input_hash": "edbcd598fc0eb30773c9a307",
@@ -130,20 +130,20 @@
       "when_to_switch": "Switch to claude-opus-5.6@xhigh for a higher science score and lower cost if you can wait 7.73 minutes per turn."
     },
     "api-payg:review": {
-      "input_hash": "7b5d345715dfc1655459e392",
+      "input_hash": "7626924a1565aad06698c98f",
       "author": "llm:gpt-5.4",
-      "summary": "Run gpt-6.2-astra@medium if review quality matters most. It clears the field on security and BS detection, but you will pay more than Sol and still need a fallback for sycophancy.",
-      "why_won": "DeepSecBench rank at medium is 100.0 vs Sol at medium 83.3, and Astra also leads on HoneyBench with an inferred medium rank of 95.8.",
-      "catch": "The real production catch is intrinsic sycophancy risk, plus mixed reports of coherent English and legal-text issues despite the 74.59c cost.",
-      "when_to_switch": "Switch to claude-opus-5.5@medium when you need the broadest review coverage, or to gpt-6.2-sol@medium when cost matters more than Astra's benchmark gap."
+      "summary": "Run claude-opus-5.6@low for review. It is materially ahead on BSBench v2 at low effort and HoneyBench, but you pay with false-positive refusals and the highest cost here.",
+      "why_won": "It earned #1 by a real gap on BSBench v2 at low effort, 87.7 vs GPT-6.2 Astra's estimated 63.5 at medium, with extra headroom on HoneyBench 96.0 vs estimated 92.0.",
+      "catch": "You will feel false-positive safety refusals in adversarial review flows, and it is the priciest option here at 71.92c with only 45.0 direct coverage.",
+      "when_to_switch": "Switch to GPT-6.2 Astra at medium if tool reliability matters more than refusal resistance, since its tool error is 0.105 vs 0.633 and turns are faster at 2.87 minutes."
     },
     "api-payg:small": {
-      "input_hash": "7d7e479e87af08d314f89357",
+      "input_hash": "7b995c5d8d79fbb0025dfb24",
       "author": "llm:gpt-5.4",
-      "summary": "Run gpt-6.1-terra@medium for small workers when you need the best task quality without blowing up cost. You pay 11.03c and 2.06 minutes per turn for a big step up over the cheap fast option.",
-      "why_won": "It wins on role score at 60.9, driven by FrontierCode 2.0 rank 73.8 at medium versus glm-5.3-flash rank 36.4 borrowed from max for low.",
-      "catch": "You will feel the higher bill than glm-5.3-flash at 11.03c versus 1.85c, plus mixed day-1 reliability chatter that says monitor it in production.",
-      "when_to_switch": "Switch to glm-5.3-flash if cost and latency dominate, or if Terminal-Bench 4.1 matters most since its borrowed max rank for low is 65.4 versus Terra's 64.8 at medium."
+      "summary": "Run gpt-6.1-terra@medium if you want the safest small-worker default. It costs 11.03c and takes 2.06 minutes per turn, but it is far more capable than glm-5.3-flash where coding and automation matter.",
+      "why_won": "FrontierCode 2.0 is the real separator: gpt-6.1-terra@medium ranks 73.8 vs glm-5.3-flash@max, an estimate for low, at 36.4. That gap is a blowout you will feel on nontrivial tasks.",
+      "catch": "You pay for that margin: 11.03c vs 1.85c, and dossier notes flag some day-1 hype-gap risk plus confusing model positioning, so watch real task reliability before broad rollout.",
+      "when_to_switch": "Switch to glm-5.3-flash@low when cost and latency dominate and the work is mostly mechanical; it is 1.13 minutes per turn and 1.85c, with Terminal-Bench 4.1 effectively tied at 65.4 estimated vs 64.8."
     },
     "api-payg:sre": {
       "input_hash": "6cd252294f763170dc0cf7a0",
@@ -178,12 +178,12 @@
       "when_to_switch": "Switch to gpt-6.2-astra when you want near-top 3D quality with better speed at 2.87 minutes, much lower cost at 74.59c, and far lower tool error at 0.105."
     },
     "fast:advisor": {
-      "input_hash": "553a97ff5331e32d989ac71b",
+      "input_hash": "2ea6d45c555fedd0ba0b9ddc",
       "author": "llm:gpt-5.4",
-      "summary": "Run claude-opus-5.6@low if you want the fastest advisor that still thinks like a frontier model. It wins hard on core reasoning, but you will pay with false-positive refusals and a 3.88 minute turn.",
-      "why_won": "It earned #1 by opening real gaps at low effort: FrontierCode 2.0 rank 100.0 vs 90.7, Briefcase 87.3 vs 70.3, and HLE Diamond 94.9 vs 83.9 against GPT-6.3 Astra at medium.",
-      "catch": "The operational pain is false-positive safety refusals that are intrinsic, plus a long-context pricing and coherence cliff with auto-compaction at 160000.",
-      "when_to_switch": "Switch to GPT-6.2 Astra at medium if you need faster 2.87 minute turns, far lower tool error at 0.105, and a much cheaper 74.59c path without giving up much role score."
+      "summary": "Run claude-opus-5.6@low if you want the fastest advisor that still feels frontier-grade. It wins hard on core coding and agentic evals, but you will pay for safety refusals and a 160k context cliff.",
+      "why_won": "It earned #1 by opening real gaps at low effort: FrontierCode 2.0 rank 100.0 vs GPT-6.3 Astra medium 90.7, Briefcase 87.3 vs 70.3, and inferred HoneyBench 96.0 vs 84.0.",
+      "catch": "The failure you will actually feel is false-positive safety refusals, plus long-context coherence rot once you push near the 160000 auto-compact point.",
+      "when_to_switch": "Switch to GPT-6.2 Astra at medium when you need cleaner tool use and shorter turns: 0.105 tool-error, 2.87 min/turn, and 74.59c vs Opus 5.6 at 0.633, 3.88, and 71.92c."
     },
     "fast:daily": {
       "input_hash": "e419a9826f63d4ffaf6dee9a",
@@ -298,12 +298,12 @@
       "when_to_switch": "Switch to claude-opus-5.6@low when derivations and assumption checking matter more than a 0.54 min speed gain, or if Astra's false-positive refusals hit your workflow."
     },
     "fast:review": {
-      "input_hash": "85e63a952c106b441997502c",
+      "input_hash": "df37926ab37e2552a6a52737",
       "author": "llm:gpt-5.4",
-      "summary": "Run gpt-6.2-astra@medium if you want the fastest sharp reviewer. It wins this lane by a wide margin, but it can still rubber-stamp bad ideas, so keep a second opinion handy.",
-      "why_won": "At medium effort it posts role_score 84.1, with DeepSecBench rank 100.0 and FrontierCode 2.0 rank 92.1 while staying quickest at 2.87 minutes/turn.",
-      "catch": "The real risk is sycophancy and plausible-output rubber-stamping, plus mixed reports on coherent English and legal text quality.",
-      "when_to_switch": "Switch to claude-opus-5.5@medium when BS detection matters more than speed, since BSBench v2 rank 82.9 at low effort estimate beats Astra's 63.5 max-effort estimate."
+      "summary": "Run claude-opus-5.6@low for fast review. It wins this role by a wide margin and still stays near Astra on latency, but you will hit more false-positive refusals.",
+      "why_won": "It leads the review signal hard: BSBench v2 rank 87.7 at low effort vs Astra's estimated 63.5 for medium, plus FrontierCode 2.0 rank 100.0 vs 92.1.",
+      "catch": "The operational tax is false-positive safety refusals, and its 3.88 min turns are slower than Astra's 2.87 when you care about raw turnaround.",
+      "when_to_switch": "Switch to GPT-6.2 Astra at medium if refusals block security audit flow or you need lower tool error at 0.105 vs 0.633 and faster 2.87 min turns."
     },
     "fast:small": {
       "input_hash": "6bd523923d5e91d47b36720c",
@@ -331,19 +331,19 @@
     },
     "fast:writing": {
       "input_hash": "32d1a41c8be90a9310bf6349",
-      "author": "llm:gpt-5.4",
-      "summary": "Run claude-sonnet-5.6@low for fast writing. It is much cheaper and quicker than Opus, while the writing ranks are basically a tie in real use.",
-      "why_won": "It wins on speed and cost, and still posts top inferred writing ranks: Workability Writing 100.0 at high effort and Creative Writing Arena 97.9 at medium effort, both inferred for low.",
-      "catch": "The catch is false-positive safety refusals, and its writing edge is inferred from higher efforts rather than measured directly at low effort.",
-      "when_to_switch": "Switch to Claude Opus 5.6 if you want the stronger Mazur Writing rank at high effort, 100.0 inferred for low, and can eat 71.92c and 3.88-minute turns."
+      "author": "editor",
+      "summary": "Run claude-sonnet-5.6@low for fast writing. It averages 2.42 minutes per turn, compared with 3.88 minutes for Opus.",
+      "why_won": "Sonnet keeps first place because Opus costs more and its 0.65-point lead falls short of the 2 points required to switch.",
+      "catch": "The writing benchmarks come from higher efforts. None measured Sonnet at low effort.",
+      "when_to_switch": "Switch to claude-opus-5.6@low if you can wait longer for a stronger estimated Mazur Writing result, measured at high effort."
     },
     "free-tier:advisor": {
-      "input_hash": "42491af14722c70a136c05f7",
+      "input_hash": "b8a026ac8253b2475e38f514",
       "author": "llm:gpt-5.4",
-      "summary": "Run gemini-4-helium@xhigh on free tier if you want the strongest advisor. It is clearly ahead on hard reasoning, with the real trade-off being inferred coverage and a 4.25-minute turn.",
-      "why_won": "It earned #1 on FrontierCode 2.0 at xhigh with an 82.7 rank vs 68.2 for kimi-k3.2-flash@max, and widened that to 91.4 vs 71.4 on HLE Diamond.",
-      "catch": "One key advisor signal is borrowed: FrontierSWE v2 is an inferred 75.0 rank for xhigh from max, so part of the lead is estimated rather than directly measured.",
-      "when_to_switch": "Switch to kimi-k3.2-flash@max if you need directly measured coverage, far lower tool error at 0.032 vs 0.822, or you expect long sessions near the 180000 compact point."
+      "summary": "Run gemini-4-helium@xhigh on free tier if you want the strongest advisor. It is clearly ahead on hard reasoning, but you pay with a 4.25-minute turn and a 180k compact point.",
+      "why_won": "It wins on advisor-grade work with FrontierCode 2.0 rank 82.7 at xhigh vs kimi-k3.2-flash@max 68.2, plus HLE Diamond rank 91.4 at xhigh vs 71.4.",
+      "catch": "You will feel the slower loop: 4.25 minutes per turn, and FrontierSWE v2 is only an estimated rank 75.0 borrowed from max for xhigh.",
+      "when_to_switch": "Switch to kimi-k3.2-flash@max if tool reliability and cleaner long runs matter more than raw ceiling; its tool error is 0.032 vs 0.822 and it avoids inferred ranks."
     },
     "free-tier:daily": {
       "input_hash": "2ba0585fb9f3c443a63ec676",
@@ -450,12 +450,12 @@
       "when_to_switch": "Switch to kimi-k3.2-flash at max when tool calling reliability matters more than raw physics reasoning, or if you want the larger 256k native window over auto-compact at 180k."
     },
     "free-tier:review": {
-      "input_hash": "f2914785c72529bc3691b297",
+      "input_hash": "cf2436ee723607f5362ec293",
       "author": "llm:gpt-5.4",
-      "summary": "Run glm-5.3@high if you need a free reviewer now. It is fast enough at 2.16 minutes per turn, but this pick rides inferred coverage, so expect more uncertainty than a fully measured winner.",
-      "why_won": "It wins the free tier on role score 53.2, with inferred ranks of 86.5 on BSBench v2 at minimal effort, 43.0 on FrontierCode 2.0 at max effort, and 40.5 on DeepSecBench at max effort.",
-      "catch": "You are flying on estimates for 80.0 of coverage and 0.0 direct coverage, so the review quality is less proven than the score suggests.",
-      "when_to_switch": "Switch the moment you need directly measured review benchmarks or stronger security-review confidence, since this free pick has no direct benchmark coverage to lean on."
+      "summary": "Run glm-5.3@high if you need a free reviewer now. You get fast 2.16-minute turns and strong BSBench v2 resistance, but most review strength here is inferred, not directly measured.",
+      "why_won": "It wins the free tier on BSBench v2 with an inferred-for-high rank of 86.5 from minimal effort, while staying fast at 2.16 minutes per turn.",
+      "catch": "This pick is mostly projection: 80.0 coverage is inferred, with review-relevant ranks borrowed from minimal or max effort rather than measured at high.",
+      "when_to_switch": "Switch as soon as you need directly measured review behavior or stronger security/code-audit proof than FrontierCode 2.0 rank 43.0 and DeepSecBench rank 40.5 at borrowed max effort."
     },
     "free-tier:small": {
       "input_hash": "f4f2ad03cc5ca189baa2e6b9",
@@ -498,12 +498,12 @@
       "when_to_switch": "Switch to gpt-6.2-sol if subscription budget or iteration speed matters more than the last 3D push, or to Claude Opus 5.6 if refusals are acceptable but coherence is not."
     },
     "subs-standard:advisor": {
-      "input_hash": "c558a9ca38ca639bc1da8e89",
+      "input_hash": "36086870d27cbb8c53d1b64a",
       "author": "llm:gpt-5.4",
-      "summary": "Run claude-opus-5.6@xhigh for advisor work. It leads cleanly on the hard reasoning set here and is much cheaper than GPT-6.2 Astra, but you will hit occasional false safety refusals.",
-      "why_won": "Claude Opus 5.6@xhigh earned it with clear benchmark gaps: Briefcase rank 96.3 vs 83.9, FrontierCode 2.0 rank 99.5 vs 96.3, and HLE Diamond rank 98.8 vs 93.3.",
-      "catch": "The real production bruise is false-positive safety refusals, and long-context runs need harness control near the 160000 auto-compact point.",
-      "when_to_switch": "Switch to GPT-6.2 Astra@xhigh when tool reliability matters more than raw reasoning, since its tool error rate is 0.105 vs Claude Opus 5.6@xhigh at 0.633."
+      "summary": "Run claude-opus-5.6@xhigh for advisor work. It leads by real margins on hard reasoning and code while costing 2.83c, but you will feel occasional false safety refusals.",
+      "why_won": "Claude Opus 5.6 at xhigh wins on Briefcase rank 96.3 vs 83.9, FrontierCode 2.0 rank 99.5 vs 96.3, and HLE Diamond rank 98.8 vs 93.3, at 2.83c.",
+      "catch": "The operational tax is false-positive safety refusals, and long contexts need care before the 160000 auto-compact point and 200k pricing cliff.",
+      "when_to_switch": "Switch to GPT-6.2 Astra at xhigh if refusals block real work or you need cleaner tool runs, with tool error rank implied by 0.105 vs 0.633 and 75 direct coverage."
     },
     "subs-standard:daily": {
       "input_hash": "81e0ab73b3048e3cede851f1",
@@ -618,20 +618,20 @@
       "when_to_switch": "Switch to GPT-6.3 Astra at high when your work is heavy on TB-Science or FrontierPhysics, where it leads at 97.4 and 94.2 versus Opus xhigh at 95.6 and 90.9."
     },
     "subs-standard:review": {
-      "input_hash": "ce7d20155b42566936b60708",
+      "input_hash": "d0ea113eda03e1c771f60df2",
       "author": "llm:gpt-5.4",
-      "summary": "Run gpt-6.2-astra@medium if you want the hardest reviewer here. It wins on security and BS detection, but you will pay more and still need to watch for sycophantic rubber-stamping.",
-      "why_won": "It earned #1 on DeepSecBench at medium with a 100.0 rank over gpt-6.2-sol@medium at 83.3, and also leads HoneyBench with a 95.8 rank estimated for medium.",
-      "catch": "The real production catch is intrinsic sycophancy and plausible-output rubber-stamping, plus mixed reports of coherent English and legal-text issues.",
-      "when_to_switch": "Switch to claude-opus-5.5@medium when cost and broad benchmark coverage matter more, or if Astra's approval-happy review style starts missing bad ideas."
+      "summary": "Run claude-opus-5.6@low for review. It is materially ahead on BSBench v2 and still cheap, but you will hit occasional false-positive safety refusals.",
+      "why_won": "It earned #1 by opening a real gap on BSBench v2 at low effort, 87.7 vs Astra\u2019s estimated 63.5 for medium, with lower cost at 1.23c vs 4.21c.",
+      "catch": "The operational tax is false-positive safety refusals, and coverage is only 60.0 with 15.0 inferred from HoneyBench at unknown effort.",
+      "when_to_switch": "Switch to GPT-6.2 Astra at medium if refusals block security or adversarial review and you need faster turns at 2.87 minutes with much lower tool error at 0.105."
     },
     "subs-standard:small": {
-      "input_hash": "09d6b1e1e3fa8e26dbf5f202",
+      "input_hash": "8349667d1bd7d459c2787a76",
       "author": "llm:gpt-5.4",
-      "summary": "Run deepseek-v4.1-flash-1214@max for cheap, high-volume subagents. It is far ahead on automation and terminal work, but you will need routing guards for occasional malformed tool calls.",
-      "why_won": "It wins on measured work that matters here: AutomationBench rank 81.3 at max, FrontierCode 2.0 rank 64.0 at max, and Terminal-Bench 4.1 rank 86.1 at max.",
-      "catch": "You will feel tool-call rough edges: tool error 2.103 and a known malformed tool-call issue on aggregator endpoints, plus reports of occasional English-to-Chinese switching.",
-      "when_to_switch": "Switch to GLM-5.3 at high if bad tool calls or hallucination control matter more than raw throughput, especially with its tool error 0.462 and Omniscience Non-Hallucination rank 60.1 at max inferred for high."
+      "summary": "Run deepseek-v4.1-flash-1214@max for cheap, fast subagents and mechanical throughput. It wins this lane hard on automation and terminal work, but you will need routing guardrails for tool calls.",
+      "why_won": "DeepSeek V4.1 Flash@max earns it with AutomationBench percentile rank 81.3 and Terminal-Bench 4.1 percentile rank 86.1, plus $0 effective cost and 218.6 output tok/s.",
+      "catch": "You will feel malformed tool calls on some aggregator endpoints, with tool error 2.103 and a known routing mitigation path.",
+      "when_to_switch": "Switch to GLM-5.3@high if hallucination control matters more than raw throughput, since Omniscience Non-Hallucination percentile rank is 60.1 inferred for high vs DeepSeek's 24.1 at max."
     },
     "subs-standard:sre": {
       "input_hash": "99088ed764c3c284fd68a189",
@@ -666,12 +666,12 @@
       "when_to_switch": "Switch to claude-opus-5.6@max when wrong details or safety refusals matter more than raw 3D output, or to gpt-6.2-astra@max if you want broader 100.0 coverage."
     },
     "unlimited:advisor": {
-      "input_hash": "a7284894c42bf39f44b5934d",
+      "input_hash": "9d3fc6866b3356ee3ff00da7",
       "author": "llm:gpt-5.4",
-      "summary": "Run claude-opus-5.6@max when you want the strongest advisor and do not care about spend or wall-clock time. It wins on hard reasoning, but you will pay with 23.03-minute turns and occasional false safety refusals.",
-      "why_won": "It earned #1 by leading Claude Fable 5.2 at max on Terminal-Bench 4.1 rank 100.0 vs 95.0, plus FrontierCode 2.0 rank 97.2 vs 95.3.",
-      "catch": "The real production pain is false-positive safety refusals, and the 23.03-minute turn time is slow enough to bottleneck tight debug loops.",
-      "when_to_switch": "Switch to Claude Fable 5.2 at max if refusals are blocking work or you need faster 17.81-minute turns with much lower tool error at 0.116 vs 0.633."
+      "summary": "Run claude-opus-5.6@max when you want the strongest advisor and can tolerate very long turns. It wins on hard reasoning, but you will pay with 23.03-minute turns and occasional false safety refusals.",
+      "why_won": "It leads Claude Fable 5.2 at max by 5.0 on Terminal-Bench 4.1 rank, 1.9 on FrontierCode 2.0 rank, and 2.6 on TB-Science rank.",
+      "catch": "The pain is operational: 23.03 minutes per turn, 0.633 tool-error rate, and false-positive safety refusals that are marked switch_model.",
+      "when_to_switch": "Switch to Claude Fable 5.2 at max if refusals or tool reliability hurt, or if you need broader coverage and much lower tool-error at 0.116."
     },
     "unlimited:daily": {
       "input_hash": "805ee7196560a3516b69289d",
@@ -786,12 +786,12 @@
       "when_to_switch": "Switch to claude-fable-5.2@max when derivations need cleaner long-form coherence or your tool chain punishes retries more than raw physics rank matters."
     },
     "unlimited:review": {
-      "input_hash": "d19e82399a9624004a8d9766",
+      "input_hash": "3ca70048582103a7ec1073e7",
       "author": "llm:gpt-5.4",
-      "summary": "Run claude-fable-5.2@max for review when you care about catching lies, bad assumptions, and security issues more than speed. It has the clearest edge on BSBench v2 and HoneyBench, but turns are slow and expensive.",
-      "why_won": "BSBench v2 rank at max is 80.6 for Claude Fable 5.2 vs an estimated 63.5 for GPT-6.2 Astra at xhigh, which is a real gap for adversarial review.",
-      "catch": "You will feel the 17.81-minute turns and $6.82 effective cost, and coverage is only 60.0 with HoneyBench borrowed from unknown effort.",
-      "when_to_switch": "Switch to GPT-6.2 Astra at xhigh if review throughput matters or you need broader 80.0 coverage, and accept its sycophancy and coherent-English issues."
+      "summary": "Run claude-opus-5.6@low for review. It leads this role without needing max effort, but you will pay with occasional false-positive refusals and some launch-hype uncertainty.",
+      "why_won": "It wins on BSBench v2 at low effort with an 87.7 rank versus Claude Fable 5.2 at max effort with 80.6, and also leads FrontierCode 2.0 100.0 to 95.3.",
+      "catch": "The operational bruise is false-positive safety refusals, and the dossier also carries nerfing and bad-press flags you should watch in real traffic.",
+      "when_to_switch": "Switch to Claude Fable 5.2 at max if refusals block legitimate audits or if you need the stronger HoneyBench estimate, 100.0 inferred for max versus 96.0 inferred for low."
     },
     "unlimited:small": {
       "input_hash": "2a4c52a0a4da70ae68a311a3",
