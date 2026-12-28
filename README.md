@@ -21,7 +21,7 @@
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-> Snapshot `2026-12-27` · Channel `auto-recommended` · 22 roles · 5 lenses · 29 dossiers
+> Snapshot `2026-12-28` · Channel `auto-recommended` · 22 roles · 5 lenses · 29 dossiers
 
 **Core** `@advisor`, `@heavy`, `@orchestrator`, `@daily`, `@small`
 
@@ -97,12 +97,12 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run Claude Opus 5.6 at xhigh for advisor work. It leads this lane hard, costs 2.86c instead of 11.52c for GPT-6.2 Astra, and finishes in about the same 7.86-minute turn.
-- **`@heavy`:** Run Claude Opus 5.6 at high for the hardest coding loops. It wins where heavy engineering work hurts, but you will feel occasional safety refusals and need to watch long-context compaction.
-- **`@orchestrator`:** Run Claude Opus 5.6 high if you want the best orchestrator under a standard sub. It is cheaper at 1.96c and faster at 5.75 min, but you will feel refusal quirks and weaker hallucination control.
-- **`@daily`:** Run Gemini 4 Helium at high for the default daily driver. It is far ahead on reliability-style evals, but you pay with slower 3.23-minute turns and a higher 0.84c effective cost.
-- **`@design`:** Run gpt-6.3-astra at medium if design quality is the job. It is materially ahead on clutter and layout taste, but you pay more and only get 75.0 coverage from inferred ranks.
-- **`@vision`:** Run GPT-6.3 Astra high if visual work is the job. It wins the image-heavy checks by a lot, but you will trade away some coherence and pay more per turn.
+- **`@advisor`:** Run Claude Opus 5.6 at xhigh for top-end advisor work. It leads cleanly on hard reasoning and code while staying much cheaper than GPT-6.2 Astra, but you will feel occasional false safety refusals.
+- **`@heavy`:** Run claude-opus-5.6@high for heavy coding loops. It wins where repo work hurts, but you will pay with 5.68-minute turns and occasional false safety refusals.
+- **`@orchestrator`:** Run Claude Opus 5.6 high for orchestration if you want the best overall control at subscription pricing. It wins on memory and steerability while staying cheaper and faster-turning than the other top options.
+- **`@daily`:** Run gemini-4-helium@high if you want the best daily driver here. It is much stronger on hallucination control and tool-heavy work, but you pay with slower 3.28-minute turns and 0.94c effective cost.
+- **`@design`:** Run gpt-6.3-astra at medium if you care about visual hierarchy and anti-slop output. It is much stronger on design taste, but you pay more and only have 75.0 coverage here.
+- **`@vision`:** Run gpt-6.3-astra@high if visual accuracy is the job. It wins the hard vision checks by a real margin, but you pay more and you will feel weaker coherence on messy verification loops.
 
 </details>
 

@@ -2,7 +2,7 @@
   "schema": "schemas/lineup.schema.json",
   "version": 1,
   "channel": "auto-recommended",
-  "snapshot_date": "2026-12-27",
+  "snapshot_date": "2026-12-28",
   "synthesis_mode": "3A",
   "lens": "free-tier",
   "label": "Free Tier ($0)",
@@ -13,7 +13,7 @@
       "summary": "Frontier reasoning, architecture, hard debugging, and high-stakes decisions.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 66,
+      "rejected_count": 69,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -29,11 +29,11 @@
             "frontierswe-v2": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6366,
-          "minutes_per_turn": 4.18,
-          "output_tok_s": 228.7,
-          "ttft_s": 2.78,
-          "tool_error_pct": 0.781,
+          "api_usd_per_turn": 0.711,
+          "minutes_per_turn": 4.25,
+          "output_tok_s": 218.9,
+          "ttft_s": 2.85,
+          "tool_error_pct": 0.816,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -66,7 +66,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.05,
+          "tool_error_pct": 0.032,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -95,29 +95,40 @@
           ]
         },
         {
-          "model_id": "deepseek-v4.1-flash-1214",
+          "model_id": "deepseek-v4.1-flash-1017",
           "family": "deepseek",
-          "effort": "max",
-          "role_score": 76.68,
+          "effort": "low",
+          "role_score": 58.31,
           "qual_adjustment": 0.0,
-          "coverage_pct": 75.0,
-          "direct_coverage_pct": 75.0,
-          "inferred_coverage_pct": 0.0,
+          "coverage_pct": 85.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 85.0,
           "configuration_coverage_pct": null,
-          "inferred_from": {},
+          "inferred_from": {
+            "aa-frontiercode-2-0": "max",
+            "aa-terminalbench-v4-1": "max",
+            "aa-briefcase": "max",
+            "aa-terminalbench-science": "max",
+            "aa-mlcr-aa": "max",
+            "aa-hle-diamond": "max",
+            "honeybench-v0.2.2": "unknown"
+          },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": null,
-          "minutes_per_turn": null,
-          "output_tok_s": 213.0,
-          "ttft_s": 0.78,
-          "tool_error_pct": 0.28,
+          "api_usd_per_turn": 0.0967,
+          "minutes_per_turn": 6.83,
+          "output_tok_s": 267.4,
+          "ttft_s": 0.85,
+          "tool_error_pct": 0.358,
           "caution_flags": [
-            "hacker-news: tool_call_errors",
-            "hacker-news: english_to_chinese_switch"
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
           ],
           "providers": {
             "deepseek": {
-              "model": "deepseek-v4.1-flash",
+              "model": "deepseek-v4.1-flash-1017",
               "effort_key": "reasoning_effort"
             },
             "opencode": {
@@ -137,7 +148,17 @@
               "verdict": "mitigate_in_harness",
               "worth_mitigating": "yes",
               "matched_by": [
-                "aa-mlcr-aa=32.2 (lt 35)"
+                "aa-mlcr-aa=26.7 (lt 35)"
+              ]
+            },
+            {
+              "id": "long_horizon_coherence_drift",
+              "title": "Long-Horizon Autonomous Coherence Drift",
+              "classification": "harness_mitigable",
+              "verdict": "mitigate_in_harness",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "misalignmentbench=62.6 (lt 65)"
               ]
             }
           ]
@@ -163,11 +184,11 @@
             "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.9832,
-          "minutes_per_turn": 6.25,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 1.0793,
+          "minutes_per_turn": 6.18,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -223,11 +244,11 @@
             "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -283,11 +304,11 @@
             "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 2.0647,
-          "minutes_per_turn": 10.94,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 2.2664,
+          "minutes_per_turn": 10.81,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -324,10 +345,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium at xhigh if you want the strongest free advisor. It opens a real gap on hard reasoning and code, with the trade-off that FrontierSWE v2 is borrowed from max for this effort.",
-        "why_won": "It wins on HLE Diamond at xhigh with a 91.3 rank vs 71.3 for kimi-k3.2-flash@max, and on FrontierCode 2.0 at xhigh with 82.6 vs 68.1.",
-        "catch": "Its FrontierSWE v2 rank is an estimate borrowed from max at 75.0 for xhigh, so the coding-agent edge is less clean than the other benchmark gaps.",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max if you need the lower tool error rate at 0.05 or want to stay inside a 256k native window instead of compacting at 180k.",
+        "summary": "Run gemini-4-helium first. It is the clear free-tier advisor pick, with much stronger frontier reasoning ranks than kimi-k3.2-flash, but you pay with a higher 0.816 tool error rate.",
+        "why_won": "It wins on hard advisor work: FrontierCode 2.0 rank 82.6 at xhigh vs 68.1 at max, and HLE Diamond rank 91.3 at xhigh vs 71.3 at max.",
+        "catch": "You will feel the tool friction: 0.816 tool error rate is far worse than kimi-k3.2-flash at 0.032, even though Gemini is fast at 218.9 tok/s and 4.25 min/turn.",
+        "when_to_switch": "Switch to kimi-k3.2-flash when tool-call reliability matters more than raw reasoning, or if your sessions live deep in context and you can mitigate its long-context coherence rot.",
         "evidence_points": [
           "FrontierSWE v2 percentile rank: gemini-4-helium@max (inferred for xhigh) 75.0",
           "FrontierCode 2.0 percentile rank: gemini-4-helium@xhigh 82.6 vs kimi-k3.2-flash@max 68.1",
@@ -341,7 +362,7 @@
       "summary": "Complex multi-file implementation, refactors, and long-horizon autonomous engineering loops.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 68,
+      "rejected_count": 71,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -355,11 +376,11 @@
           "configuration_coverage_pct": null,
           "inferred_from": {},
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6366,
-          "minutes_per_turn": 4.18,
-          "output_tok_s": 228.7,
-          "ttft_s": 2.78,
-          "tool_error_pct": 0.781,
+          "api_usd_per_turn": 0.711,
+          "minutes_per_turn": 4.25,
+          "output_tok_s": 218.9,
+          "ttft_s": 2.85,
+          "tool_error_pct": 0.816,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -392,7 +413,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.05,
+          "tool_error_pct": 0.032,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -421,54 +442,6 @@
           ]
         },
         {
-          "model_id": "deepseek-v4.1-flash-1214",
-          "family": "deepseek",
-          "effort": "max",
-          "role_score": 70.35,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 75.0,
-          "direct_coverage_pct": 75.0,
-          "inferred_coverage_pct": 0.0,
-          "configuration_coverage_pct": null,
-          "inferred_from": {},
-          "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": null,
-          "minutes_per_turn": null,
-          "output_tok_s": 213.0,
-          "ttft_s": 0.78,
-          "tool_error_pct": 0.28,
-          "caution_flags": [
-            "hacker-news: tool_call_errors",
-            "hacker-news: english_to_chinese_switch"
-          ],
-          "providers": {
-            "deepseek": {
-              "model": "deepseek-v4.1-flash",
-              "effort_key": "reasoning_effort"
-            },
-            "opencode": {
-              "model": "opencode/deepseek-v4.1-flash-free",
-              "effort_key": "variant"
-            },
-            "openrouter": {
-              "model": "deepseek/deepseek-v4.1-flash:free",
-              "effort_key": "reasoning.effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "context_rot_and_price_cliff",
-              "title": "Long-Context Coherence Rot & Billing Cliff",
-              "classification": "harness_mitigable",
-              "verdict": "mitigate_in_harness",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "aa-mlcr-aa=32.2 (lt 35)"
-              ]
-            }
-          ]
-        },
-        {
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "medium",
@@ -487,11 +460,11 @@
             "aa-omniscience-v1-1-non-hallucination": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.9832,
-          "minutes_per_turn": 6.25,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 1.0793,
+          "minutes_per_turn": 6.18,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -545,11 +518,11 @@
             "aa-omniscience-v1-1-non-hallucination": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -586,10 +559,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium@xhigh on free tier for heavy engineering loops. It is far ahead on coding and autonomy, with a real trade-off of higher tool error than the other free options.",
-        "why_won": "gemini-4-helium@xhigh won because its percentile ranks are a blowout: FrontierCode 2.0 82.6, Omniscience Non-Hallucination 91.6, AutomationBench 96.8, plus 4.18 min turns.",
-        "catch": "You will feel the 0.781 tool error rate in agentic runs, and you need to compact around 180k tokens to avoid context drift.",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max if tool-call reliability matters more than raw coding rank, or if you want a 256k native window with harness mitigation for long-context rot.",
+        "summary": "Run gemini-4-helium at xhigh for free heavy-agent work. It is far ahead on coding and autonomous-loop ranks, with much faster turns than glm-5.3, but you need to compact around 180k context.",
+        "why_won": "Gemini won on FrontierCode 2.0 at xhigh with an 82.6 rank vs kimi-k3.2-flash@max at 68.1, plus AutomationBench at xhigh 96.8 vs 80.5.",
+        "catch": "Tooling is the tax: gemini-4-helium@xhigh shows 0.816 tool error_pct, much worse than kimi-k3.2-flash@max at 0.032, so flaky calls will show up in production.",
+        "when_to_switch": "Switch to kimi-k3.2-flash@max if tool reliability matters more than raw coding rank, or to glm-5.3@medium if you need broader estimated benchmark coverage despite slower 6.18-minute turns.",
         "evidence_points": [
           "FrontierCode 2.0 percentile rank: gemini-4-helium@xhigh 82.6 vs kimi-k3.2-flash@max 68.1",
           "Omniscience Non-Hallucination percentile rank: gemini-4-helium@xhigh 91.6 vs kimi-k3.2-flash@max 73.1",
@@ -622,11 +595,11 @@
             "bsbench-v2": "minimal"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6391,
-          "minutes_per_turn": 4.06,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.7015,
+          "minutes_per_turn": 4.02,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -678,11 +651,11 @@
             "bsbench-v2": "minimal"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.9832,
-          "minutes_per_turn": 6.25,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 1.0793,
+          "minutes_per_turn": 6.18,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -733,11 +706,11 @@
             "bsbench-v2": "minimal"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -774,10 +747,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 low if you need a free orchestrator now. You get strong BSBench v2 rank for failure sniffing, but steerability and memory ranks are weak and you will feel that in messy handoffs.",
-        "why_won": "At $0, glm-5.3 low wins on BSBench v2 with an inferred minimal-effort rank of 86.5, which matters more here than its weaker Agent Steerability and FrontierMemory ranks.",
-        "catch": "The free path is inference-heavy: Agent Steerability rank 30.9 at max effort and FrontierMemory rank 25.9 at max effort are borrowed for low, so delegation drift and memory loss are real.",
-        "when_to_switch": "Switch as soon as cross-family worker briefing or long handoff chains matter, or if 4.06-minute turns, 96k auto-compact, or 0.417 tool-error start showing up in production.",
+        "summary": "Run glm-5.3 low if you need a free orchestrator now. You get decent BSBench v2 rank for cheap, but orchestration depth is mostly inferred and the 4.02 minute turn cap is a real leash.",
+        "why_won": "It wins here on free access plus BSBench v2 rank 86.5 at minimal effort, borrowed for low, which matters when the orchestrator must catch bad plans and flaky worker output.",
+        "catch": "You will feel the weak direct evidence fast: Agent Steerability rank 30.9 at max and FrontierMemory rank 25.9 at max are both borrowed for low, so delegation and handoff memory are a bet.",
+        "when_to_switch": "Switch as soon as cross-family delegation gets messy, prompt hoarding shows up, or 128k context and auto-compact at 96000 start degrading long-run coherence.",
         "evidence_points": [
           "BSBench v2 percentile rank: glm-5.3@minimal (inferred for low) 86.5",
           "Agent Steerability percentile rank: glm-5.3@max (inferred for low) 30.9",
@@ -792,7 +765,7 @@
       "summary": "Fast, reliable everyday coding, Q&A, and interactive tool use.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 73,
+      "rejected_count": 75,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -806,11 +779,11 @@
           "configuration_coverage_pct": null,
           "inferred_from": {},
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.4396,
-          "minutes_per_turn": 3.23,
-          "output_tok_s": 228.7,
-          "ttft_s": 2.78,
-          "tool_error_pct": 0.781,
+          "api_usd_per_turn": 0.4909,
+          "minutes_per_turn": 3.28,
+          "output_tok_s": 218.9,
+          "ttft_s": 2.85,
+          "tool_error_pct": 0.816,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -843,7 +816,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.05,
+          "tool_error_pct": 0.032,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -855,42 +828,6 @@
             },
             "openrouter": {
               "model": "moonshotai/kimi-k3.2-flash:free",
-              "effort_key": "reasoning.effort"
-            }
-          }
-        },
-        {
-          "model_id": "deepseek-v4.1-flash-1214",
-          "family": "deepseek",
-          "effort": "max",
-          "role_score": 69.15,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 100.0,
-          "direct_coverage_pct": 100.0,
-          "inferred_coverage_pct": 0.0,
-          "configuration_coverage_pct": null,
-          "inferred_from": {},
-          "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": null,
-          "minutes_per_turn": null,
-          "output_tok_s": 213.0,
-          "ttft_s": 0.78,
-          "tool_error_pct": 0.28,
-          "caution_flags": [
-            "hacker-news: tool_call_errors",
-            "hacker-news: english_to_chinese_switch"
-          ],
-          "providers": {
-            "deepseek": {
-              "model": "deepseek-v4.1-flash",
-              "effort_key": "reasoning_effort"
-            },
-            "opencode": {
-              "model": "opencode/deepseek-v4.1-flash-free",
-              "effort_key": "variant"
-            },
-            "openrouter": {
-              "model": "deepseek/deepseek-v4.1-flash:free",
               "effort_key": "reasoning.effort"
             }
           }
@@ -912,11 +849,11 @@
             "aa-omniscience-v1-1-non-hallucination": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -931,10 +868,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium@high on free tier. It clears kimi-k3.2-flash@max by 7.8 role-score points and gives you much faster turns, but Kimi is cleaner on tool calls.",
-        "why_won": "Gemini earned it on benchmark spread: Omniscience Non-Hallucination@high 94.7 vs Kimi@max 73.1, AutomationBench@high 92.2 vs 80.5, and FrontierCode 2.0@high 78.9 vs 68.1.",
-        "catch": "You will feel the tool reliability gap: Gemini tool error is 0.781 vs Kimi 0.05, so interactive tool runs can need more babysitting despite Gemini's 3.23-minute turns.",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max if tool-call cleanliness matters more than raw breadth, or if Briefcase@max matters since Kimi ranks 98.0 vs Gemini 92.8.",
+        "summary": "Run gemini-4-helium@high on free tier. It is the clear daily default with much stronger ranks than kimi-k3.2-flash@max, and you also get known 3.28-minute turns with 218.9 tok/s.",
+        "why_won": "gemini-4-helium@high wins on the work that bites daily use: Omniscience Non-Hallucination rank 94.7 vs 73.1, AutomationBench 92.2 vs 80.5, FrontierCode 2.0 78.9 vs 68.1.",
+        "catch": "Tooling is the obvious blemish: tool error is 0.816 for gemini-4-helium@high versus 0.032 for kimi-k3.2-flash@max, so bad tool calls will be the thing you notice first.",
+        "when_to_switch": "Switch to kimi-k3.2-flash@max if your loop is tool-heavy or Briefcase-like, where kimi-k3.2-flash@max posts rank 98.0 versus gemini-4-helium@high at 92.8.",
         "evidence_points": [
           "Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs kimi-k3.2-flash@max 73.1",
           "AutomationBench percentile rank: gemini-4-helium@high 92.2 vs kimi-k3.2-flash@max 80.5",
@@ -948,7 +885,7 @@
       "summary": "High-volume mechanical tasks, triage, classification, and fast subagents.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 73,
+      "rejected_count": 72,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -962,11 +899,11 @@
           "configuration_coverage_pct": null,
           "inferred_from": {},
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.4396,
-          "minutes_per_turn": 3.23,
-          "output_tok_s": 228.7,
-          "ttft_s": 2.78,
-          "tool_error_pct": 0.781,
+          "api_usd_per_turn": 0.4909,
+          "minutes_per_turn": 3.28,
+          "output_tok_s": 218.9,
+          "ttft_s": 2.85,
+          "tool_error_pct": 0.816,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -999,7 +936,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.05,
+          "tool_error_pct": 0.032,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -1029,9 +966,9 @@
           "effective_cents_per_turn": 0.0,
           "api_usd_per_turn": null,
           "minutes_per_turn": null,
-          "output_tok_s": 213.0,
-          "ttft_s": 0.78,
-          "tool_error_pct": 0.28,
+          "output_tok_s": 222.3,
+          "ttft_s": 0.82,
+          "tool_error_pct": 2.397,
           "caution_flags": [
             "hacker-news: tool_call_errors",
             "hacker-news: english_to_chinese_switch"
@@ -1049,7 +986,19 @@
               "model": "deepseek/deepseek-v4.1-flash:free",
               "effort_key": "reasoning.effort"
             }
-          }
+          },
+          "failure_triage": [
+            {
+              "id": "tool_call_malformation",
+              "title": "Malformed Tool Calls on Aggregator Endpoints",
+              "classification": "routing_mitigable",
+              "verdict": "mitigate_in_routing",
+              "worth_mitigating": "yes",
+              "matched_by": [
+                "tool_error_pct=2.40% (>0.9%)"
+              ]
+            }
+          ]
         },
         {
           "model_id": "glm-5.3",
@@ -1067,11 +1016,11 @@
             "aa-omniscience-v1-1-non-hallucination": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1086,10 +1035,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium@high for free small-task fleets. It is far ahead on code, automation, and hallucination control, with fast 228.7 tok/s output and a 3.23-minute turn cap.",
-        "why_won": "gemini-4-helium@high leads kimi-k3.2-flash@max by 10.8 on FrontierCode 2.0, 21.6 on Omniscience Non-Hallucination, and 11.7 on AutomationBench.",
-        "catch": "Tool reliability is the tax: gemini-4-helium@high shows 0.781 tool error_pct versus 0.05 for kimi-k3.2-flash@max, so brittle tool chains will feel it.",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max if tool-call correctness matters more than raw rank, or if you need its 256k native window over gemini's 180k compact point.",
+        "summary": "Run gemini-4-helium first. It is far ahead on the measured high-effort ranks that matter for small agents, with fast 218.9 tok/s output and a 3.28-minute turn cap.",
+        "why_won": "Gemini won on AutomationBench at high effort with a 92.2 rank vs kimi-k3.2-flash@max at 80.5, and it also leads FrontierCode 2.0 78.9 to 68.1.",
+        "catch": "Its tool error rate is 0.816, much worse than kimi-k3.2-flash at 0.032, so you will feel more cleanup if your subagents mostly live on tool calls.",
+        "when_to_switch": "Switch to kimi-k3.2-flash when tool-call reliability matters more than raw task rank, or if you need the larger 256k native window over Gemini's 180k compact point.",
         "evidence_points": [
           "FrontierCode 2.0 percentile rank: gemini-4-helium@high 78.9 vs kimi-k3.2-flash@max 68.1",
           "Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.7 vs kimi-k3.2-flash@max 73.1",
@@ -1103,7 +1052,7 @@
       "summary": "Legal research, case law and contract review. Have counsel verify citations and advice.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 69,
+      "rejected_count": 72,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -1117,11 +1066,11 @@
           "configuration_coverage_pct": null,
           "inferred_from": {},
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.4396,
-          "minutes_per_turn": 3.23,
-          "output_tok_s": 228.7,
-          "ttft_s": 2.78,
-          "tool_error_pct": 0.781,
+          "api_usd_per_turn": 0.4909,
+          "minutes_per_turn": 3.28,
+          "output_tok_s": 218.9,
+          "ttft_s": 2.85,
+          "tool_error_pct": 0.816,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1155,11 +1104,11 @@
             "aa-omniscience-v1-1-law": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.9832,
-          "minutes_per_turn": 6.25,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 1.0793,
+          "minutes_per_turn": 6.18,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1189,11 +1138,11 @@
             "aa-omniscience-v1-1-law": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1221,11 +1170,11 @@
             "aa-omniscience-v1-1-law": "none"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.0987,
-          "minutes_per_turn": 6.74,
-          "output_tok_s": 252.3,
-          "ttft_s": 0.84,
-          "tool_error_pct": 0.35,
+          "api_usd_per_turn": 0.0967,
+          "minutes_per_turn": 6.83,
+          "output_tok_s": 267.4,
+          "ttft_s": 0.85,
+          "tool_error_pct": 0.358,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -1250,14 +1199,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium at high if you want the free-tier legal pick that is actually ahead, not just inferred. It is much faster than the other free options and the law gap is not close.",
-        "why_won": "It wins on direct law evals: Omniscience Law rank 91.6 at high vs glm-5.3 estimated 37.0 at medium, and Vals Legal Research rank 92.3 at high vs 75.0.",
-        "catch": "Coverage is only 50.0, so the case is built on fewer direct legal signals even though the measured ones are decisively better.",
-        "when_to_switch": "Switch to glm-5.3 at medium if you want broader legal benchmark coverage at free tier and can live with 6.25-minute turns instead of 3.23.",
+        "summary": "Run gemini-4-helium at high if you want the free-tier legal pick that is actually ahead, not just available. It is much faster than the other free options and the legal rank gap is a blowout, but only half the role coverage is direct.",
+        "why_won": "It wins on legal quality by a mile: Omniscience Law rank 91.6 at high vs glm-5.3 estimated 37.0 at medium, while also finishing turns in 3.28 minutes vs 6.18.",
+        "catch": "Only 50.0 coverage is direct for this role, so part of the lawyer fit is thinner than the score suggests even though the free-tier result is clearly best.",
+        "when_to_switch": "Switch to glm-5.3 at medium if you need full 100.0 role coverage and can tolerate slower 6.18-minute turns plus much weaker estimated legal ranks.",
         "evidence_points": [
           "Omniscience Law percentile rank: gemini-4-helium@high 91.6 vs glm-5.3@max (inferred for medium) 37.0",
           "Vals Legal Research percentile rank: gemini-4-helium@high 92.3 vs glm-5.3@max (inferred for medium) 75.0",
-          "Turn latency: gemini-4-helium@high 3.2m vs glm-5.3@medium 6.2m"
+          "Turn latency: gemini-4-helium@high 3.3m vs glm-5.3@medium 6.2m"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -1267,7 +1216,7 @@
       "summary": "Physics research, derivations and simulations. Check units, assumptions and limiting cases.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 67,
+      "rejected_count": 70,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -1281,11 +1230,11 @@
           "configuration_coverage_pct": null,
           "inferred_from": {},
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6366,
-          "minutes_per_turn": 4.18,
-          "output_tok_s": 228.7,
-          "ttft_s": 2.78,
-          "tool_error_pct": 0.781,
+          "api_usd_per_turn": 0.711,
+          "minutes_per_turn": 4.25,
+          "output_tok_s": 218.9,
+          "ttft_s": 2.85,
+          "tool_error_pct": 0.816,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1318,7 +1267,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.05,
+          "tool_error_pct": 0.032,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -1330,42 +1279,6 @@
             },
             "openrouter": {
               "model": "moonshotai/kimi-k3.2-flash:free",
-              "effort_key": "reasoning.effort"
-            }
-          }
-        },
-        {
-          "model_id": "deepseek-v4.1-flash-1214",
-          "family": "deepseek",
-          "effort": "max",
-          "role_score": 52.68,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 100.0,
-          "direct_coverage_pct": 100.0,
-          "inferred_coverage_pct": 0.0,
-          "configuration_coverage_pct": null,
-          "inferred_from": {},
-          "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": null,
-          "minutes_per_turn": null,
-          "output_tok_s": 213.0,
-          "ttft_s": 0.78,
-          "tool_error_pct": 0.28,
-          "caution_flags": [
-            "hacker-news: tool_call_errors",
-            "hacker-news: english_to_chinese_switch"
-          ],
-          "providers": {
-            "deepseek": {
-              "model": "deepseek-v4.1-flash",
-              "effort_key": "reasoning_effort"
-            },
-            "opencode": {
-              "model": "opencode/deepseek-v4.1-flash-free",
-              "effort_key": "variant"
-            },
-            "openrouter": {
-              "model": "deepseek/deepseek-v4.1-flash:free",
               "effort_key": "reasoning.effort"
             }
           }
@@ -1386,11 +1299,11 @@
             "aa-terminalbench-science": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.9832,
-          "minutes_per_turn": 6.25,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 1.0793,
+          "minutes_per_turn": 6.18,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1419,11 +1332,11 @@
             "aa-terminalbench-science": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1435,13 +1348,56 @@
               "effort_key": "variant"
             }
           }
+        },
+        {
+          "model_id": "deepseek-v4.1-flash-1017",
+          "family": "deepseek",
+          "effort": "low",
+          "role_score": 28.07,
+          "qual_adjustment": 0.0,
+          "coverage_pct": 100.0,
+          "direct_coverage_pct": 0.0,
+          "inferred_coverage_pct": 100.0,
+          "configuration_coverage_pct": null,
+          "inferred_from": {
+            "aa-frontierphysics": "max",
+            "aa-critpt-v2": "high",
+            "aa-terminalbench-science": "max"
+          },
+          "effective_cents_per_turn": 0.0,
+          "api_usd_per_turn": 0.0967,
+          "minutes_per_turn": 6.83,
+          "output_tok_s": 267.4,
+          "ttft_s": 0.85,
+          "tool_error_pct": 0.358,
+          "caution_flags": [
+            "hacker-news: verbose",
+            "hacker-news: expensive",
+            "hacker-news: high_latency",
+            "hacker-news: effort_regression",
+            "hacker-news: task_failure"
+          ],
+          "providers": {
+            "deepseek": {
+              "model": "deepseek-v4.1-flash-1017",
+              "effort_key": "reasoning_effort"
+            },
+            "opencode": {
+              "model": "opencode/deepseek-v4.1-flash-free",
+              "effort_key": "variant"
+            },
+            "openrouter": {
+              "model": "deepseek/deepseek-v4.1-flash:free",
+              "effort_key": "reasoning.effort"
+            }
+          }
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium at xhigh if you want the free physics pick that is not close. It clears the field on research-style reasoning and still returns fast at 4.18 minutes per turn.",
-        "why_won": "It wins on physics-heavy evals by a lot: CritPt v2 rank 83.2 at xhigh vs 46.7 at max, FrontierPhysics 79.2 vs 59.2, and TB-Science 87.6 vs 70.4.",
-        "catch": "Tooling is the tax: tool error rate is 0.781, much worse than kimi-k3.2-flash at 0.05, so agent loops with calculators or simulators will need more babysitting.",
-        "when_to_switch": "Switch to kimi-k3.2-flash at max when tool reliability matters more than raw physics reasoning, or when you want a 256k native window instead of compacting at 180k.",
+        "summary": "Run gemini-4-helium at xhigh on free tier. It is far ahead for physics work, and you also get fast 4.25-minute turns with 218.9 tok/s instead of waiting on a weaker model.",
+        "why_won": "It wins by a lot on the physics-relevant ranks: CritPt v2 at xhigh 83.2 vs kimi max 46.7, FrontierPhysics 79.2 vs 59.2, and TB-Science 87.6 vs 70.4.",
+        "catch": "Tool reliability is the tax: gemini shows 0.816 tool error_pct, far above kimi's 0.032, so tool-heavy simulation loops may need retries or tighter guards.",
+        "when_to_switch": "Switch to kimi-k3.2-flash at max if your workflow leans on tools more than raw reasoning, or if you need the lower tool error_pct and 256k native window over gemini's 180k compact point.",
         "evidence_points": [
           "CritPt v2 percentile rank: gemini-4-helium@xhigh 83.2 vs kimi-k3.2-flash@max 46.7",
           "FrontierPhysics percentile rank: gemini-4-helium@xhigh 79.2 vs kimi-k3.2-flash@max 59.2",
@@ -1469,11 +1425,11 @@
           "configuration_coverage_pct": null,
           "inferred_from": {},
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6366,
-          "minutes_per_turn": 4.18,
-          "output_tok_s": 228.7,
-          "ttft_s": 2.78,
-          "tool_error_pct": 0.781,
+          "api_usd_per_turn": 0.711,
+          "minutes_per_turn": 4.25,
+          "output_tok_s": 218.9,
+          "ttft_s": 2.85,
+          "tool_error_pct": 0.816,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1505,11 +1461,11 @@
             "frontiermath-tier-4-v2": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.0987,
-          "minutes_per_turn": 6.74,
-          "output_tok_s": 252.3,
-          "ttft_s": 0.84,
-          "tool_error_pct": 0.35,
+          "api_usd_per_turn": 0.0967,
+          "minutes_per_turn": 6.83,
+          "output_tok_s": 267.4,
+          "ttft_s": 0.85,
+          "tool_error_pct": 0.358,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -1548,11 +1504,11 @@
             "frontiermath-tier-4-v2": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6391,
-          "minutes_per_turn": 4.06,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.7015,
+          "minutes_per_turn": 4.02,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1581,11 +1537,11 @@
             "frontiermath-tier-4-v2": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.9832,
-          "minutes_per_turn": 6.25,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 1.0793,
+          "minutes_per_turn": 6.18,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1614,11 +1570,11 @@
             "frontiermath-tier-4-v2": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1633,14 +1589,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium at xhigh if you want the free math pick that actually separates on hard problems. It is much stronger than the field here, with a shorter 4.18-minute turn ceiling than DeepSeek.",
-        "why_won": "It wins on FrontierMath tier 4 at xhigh with an 84.4 rank versus DeepSeek's borrowed 52.1 at max, and on FrontierMath tiers 1-3 at xhigh with 90.8 versus 70.2.",
-        "catch": "Coverage is only 65.0, so this pick is backed by fewer math signals than GLM, and it compacts at 180000 tokens if you let long proof threads sprawl.",
-        "when_to_switch": "Switch to glm-5.3 if you want broader benchmark coverage at free tier and can live with a much lower role score of 47.4, or to DeepSeek if lower tool error matters more than math rank.",
+        "summary": "Run gemini-4-helium. It is the only free pick here with a real math gap, but you pay with 4.25-minute turns and a 180k compact point on long proof sessions.",
+        "why_won": "It wins on FrontierMath tier 4 at xhigh with an 84.4 rank versus deepseek-v4.1-flash-1017 at max, estimated for low, at 52.1.",
+        "catch": "You will feel the latency: 4.25 minutes per turn is still long, and context gets compacted at 180k during extended proof work.",
+        "when_to_switch": "Switch to glm-5.3 if you need the fastest free turns at 4.02 minutes, or to deepseek-v4.1-flash-1017 if higher output speed and lower tool error matter more than math rank.",
         "evidence_points": [
           "FrontierMath tier 4 percentile rank: gemini-4-helium@xhigh 84.4 vs deepseek-v4.1-flash-1017@max (inferred for low) 52.1",
           "FrontierMath tiers 1-3 percentile rank: gemini-4-helium@xhigh 90.8 vs deepseek-v4.1-flash-1017@max (inferred for low) 70.2",
-          "Turn latency: gemini-4-helium@xhigh 4.2m vs deepseek-v4.1-flash-1017@low 6.7m"
+          "Turn latency: gemini-4-helium@xhigh 4.2m vs deepseek-v4.1-flash-1017@low 6.8m"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -1670,11 +1626,11 @@
             "frontier-design-slop": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6391,
-          "minutes_per_turn": 4.06,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.7015,
+          "minutes_per_turn": 4.02,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1705,11 +1661,11 @@
             "frontier-design-slop": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.9832,
-          "minutes_per_turn": 6.25,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 1.0793,
+          "minutes_per_turn": 6.18,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1740,11 +1696,11 @@
             "frontier-design-slop": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1759,10 +1715,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 low if you need free design help now. It is fast at 93.5 tok/s with 4.06-minute turns, but this pick leans on borrowed max-effort ranks and weak pure design craft.",
-        "why_won": "It wins the free tier on Design Anti-Slop with a borrowed max-effort rank of 90.5, plus WebDev Arena at a borrowed max-effort rank of 73.6.",
-        "catch": "Frontier Design is only a borrowed max-effort rank of 32.3, so expect cleaner anti-slop judgment than polished layout craft or visual refinement.",
-        "when_to_switch": "Switch as soon as you can pay or need proven low-effort design quality, because this free pick has 0 direct coverage and 90 inferred coverage from max effort.",
+        "summary": "Run glm-5.3 on free tier if you need design help at all. You get broad inferred design coverage and very strong anti-slop taste, but raw frontier UI craft is only mid-pack.",
+        "why_won": "It wins here on free availability plus Design Anti-Slop percentile rank 90.5 at max, borrowed as an estimate for low effort.",
+        "catch": "All role coverage is inferred, not direct, and Frontier Design percentile rank 32.3 at max, borrowed for low, means polished layout craft can feel uneven.",
+        "when_to_switch": "Switch when you need stronger visual hierarchy or image-to-code quality than a Frontier Design rank of 32.3 at max, borrowed for low, is likely to deliver.",
         "evidence_points": [
           "WebDev Arena percentile rank: glm-5.3@max (inferred for low) 73.6",
           "Design Anti-Slop percentile rank: glm-5.3@max (inferred for low) 90.5",
@@ -1793,11 +1749,11 @@
             "frontier-design-slop": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6391,
-          "minutes_per_turn": 4.06,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.7015,
+          "minutes_per_turn": 4.02,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1825,11 +1781,11 @@
             "frontier-design-slop": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.9832,
-          "minutes_per_turn": 6.25,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 1.0793,
+          "minutes_per_turn": 6.18,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1857,11 +1813,11 @@
             "frontier-design-slop": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1876,10 +1832,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 low if you need a free creative model now. It looks good on Design Anti-Slop at max effort, but the borrowed Frontier Design rank is only 32.3 and you will feel that ceiling.",
-        "why_won": "It wins by default on the free tier here, with an inferred Design Anti-Slop rank of 90.5 at max effort and a fast 4.06-minute turn.",
-        "catch": "The creative upside is less convincing than the anti-slop story: Frontier Design is only 32.3 at max effort, and both ranks are borrowed for low effort.",
-        "when_to_switch": "Switch as soon as you can leave free tier or need stronger original concept work than an inferred Frontier Design rank of 32.3 at max effort suggests.",
+        "summary": "Run glm-5.3 if you need a free creative model now. It wins this lane on Design Anti-Slop rank, but the actual concept-generation signal is much weaker and the rank is borrowed from max effort.",
+        "why_won": "It takes the free slot on Design Anti-Slop with an inferred low-effort rank of 90.5, far ahead of its own Frontier Design rank of 32.3.",
+        "catch": "The creative read is shaky: both cited ranks are inferred from max effort, and a 4.02-minute turn is slow enough to drag on iterative art-direction loops.",
+        "when_to_switch": "Switch as soon as you can pay or need cleaner original concepts, because the free winner here only shows a Frontier Design rank of 32.3 at inferred low effort.",
         "evidence_points": [
           "Design Anti-Slop percentile rank: glm-5.3@max (inferred for low) 90.5",
           "Frontier Design percentile rank: glm-5.3@max (inferred for low) 32.3"
@@ -1892,7 +1848,7 @@
       "summary": "Landing pages, responsive HTML and React websites.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 68,
+      "rejected_count": 71,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -1920,11 +1876,11 @@
             "briefs": 1
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6366,
-          "minutes_per_turn": 4.18,
-          "output_tok_s": 228.7,
-          "ttft_s": 2.78,
-          "tool_error_pct": 0.781,
+          "api_usd_per_turn": 0.711,
+          "minutes_per_turn": 4.25,
+          "output_tok_s": 218.9,
+          "ttft_s": 2.85,
+          "tool_error_pct": 0.816,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1957,7 +1913,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.05,
+          "tool_error_pct": 0.032,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -1974,42 +1930,6 @@
           }
         },
         {
-          "model_id": "deepseek-v4.1-flash-1214",
-          "family": "deepseek",
-          "effort": "max",
-          "role_score": 87.69,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 60.0,
-          "direct_coverage_pct": 60.0,
-          "inferred_coverage_pct": 0.0,
-          "configuration_coverage_pct": null,
-          "inferred_from": {},
-          "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": null,
-          "minutes_per_turn": null,
-          "output_tok_s": 213.0,
-          "ttft_s": 0.78,
-          "tool_error_pct": 0.28,
-          "caution_flags": [
-            "hacker-news: tool_call_errors",
-            "hacker-news: english_to_chinese_switch"
-          ],
-          "providers": {
-            "deepseek": {
-              "model": "deepseek-v4.1-flash",
-              "effort_key": "reasoning_effort"
-            },
-            "opencode": {
-              "model": "opencode/deepseek-v4.1-flash-free",
-              "effort_key": "variant"
-            },
-            "openrouter": {
-              "model": "deepseek/deepseek-v4.1-flash:free",
-              "effort_key": "reasoning.effort"
-            }
-          }
-        },
-        {
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "max",
@@ -2021,11 +1941,11 @@
           "configuration_coverage_pct": null,
           "inferred_from": {},
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2983,
-          "minutes_per_turn": 5.59,
-          "output_tok_s": 60.0,
-          "ttft_s": 2.06,
-          "tool_error_pct": 0.572,
+          "api_usd_per_turn": 0.2814,
+          "minutes_per_turn": 5.54,
+          "output_tok_s": 60.6,
+          "ttft_s": 1.98,
+          "tool_error_pct": 0.52,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2040,10 +1960,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium@xhigh if you want the safest free default for web design work. It wins overall by 1.0 role-score points, but Kimi is the better pick when React quality matters more than speed certainty.",
-        "why_won": "Gemini earned #1 on Arena WebDev HTML at xhigh with a 96.9 percentile rank vs kimi-k3.2-flash@max at 90.7, and it is the only top option here with 4.18 min/turn and 228.7 tok/s listed.",
-        "catch": "It loses Arena WebDev React: kimi-k3.2-flash@max posts a 96.6 percentile rank vs gemini-4-helium@xhigh at 92.6, so React-heavy UI work is closer than the overall ranking suggests.",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max when the job is mostly React components or you care more about lower tool error, 0.05 vs gemini-4-helium@xhigh at 0.781.",
+        "summary": "Run gemini-4-helium first on free tier. It wins overall for web design work and feels much faster, but kimi-k3.2-flash is the better pick if your workload is mostly React.",
+        "why_won": "Gemini took the role on a 94.7 role score and a big speed edge at 218.9 tok/s with 4.25-minute turns, while posting 96.9 on Arena WebDev HTML at xhigh.",
+        "catch": "Its weak spot is React: Arena WebDev React rank at xhigh is 92.6 versus kimi-k3.2-flash at max on 96.6, so component-heavy UI work can land cleaner on Kimi.",
+        "when_to_switch": "Switch to kimi-k3.2-flash when React is the main job or tool reliability matters more, since its tool error rate is 0.032 versus gemini-4-helium on 0.816.",
         "evidence_points": [
           "Arena WebDev HTML percentile rank: gemini-4-helium@xhigh 96.9 vs kimi-k3.2-flash@max 90.7",
           "Arena WebDev React percentile rank: gemini-4-helium@xhigh 92.6 vs kimi-k3.2-flash@max 96.6"
@@ -2055,47 +1975,9 @@
       "layer": "B",
       "summary": "Application UI, information hierarchy and visual density.",
       "hysteresis_hold": false,
-      "incumbent_present": true,
-      "rejected_count": 77,
+      "incumbent_present": false,
+      "rejected_count": 80,
       "candidates": [
-        {
-          "model_id": "deepseek-v4.1-flash-1214",
-          "family": "deepseek",
-          "effort": "max",
-          "role_score": 58.93,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 60.0,
-          "direct_coverage_pct": 35.0,
-          "inferred_coverage_pct": 25.0,
-          "configuration_coverage_pct": null,
-          "inferred_from": {
-            "clutterbench-raw": "low"
-          },
-          "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": null,
-          "minutes_per_turn": null,
-          "output_tok_s": 213.0,
-          "ttft_s": 0.78,
-          "tool_error_pct": 0.28,
-          "caution_flags": [
-            "hacker-news: tool_call_errors",
-            "hacker-news: english_to_chinese_switch"
-          ],
-          "providers": {
-            "deepseek": {
-              "model": "deepseek-v4.1-flash",
-              "effort_key": "reasoning_effort"
-            },
-            "opencode": {
-              "model": "opencode/deepseek-v4.1-flash-free",
-              "effort_key": "variant"
-            },
-            "openrouter": {
-              "model": "deepseek/deepseek-v4.1-flash:free",
-              "effort_key": "reasoning.effort"
-            }
-          }
-        },
         {
           "model_id": "glm-5.3",
           "family": "glm",
@@ -2111,11 +1993,11 @@
             "frontier-design-critique": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6391,
-          "minutes_per_turn": 4.06,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.7015,
+          "minutes_per_turn": 4.02,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2143,11 +2025,11 @@
             "frontier-design-critique": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.9832,
-          "minutes_per_turn": 6.25,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 1.0793,
+          "minutes_per_turn": 6.18,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2175,11 +2057,11 @@
             "frontier-design-critique": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2194,13 +2076,13 @@
         }
       ],
       "interpretation": {
-        "summary": "Run DeepSeek V4.1 Flash 1214 first on free tier. It leads this role by 4.3 role-score points and the real feel is faster output plus better UI/build instincts, with some tool-call weirdness.",
-        "why_won": "Arena WebDev React rank at max is 86.5 versus GLM-5.3's estimated 72.3 at low, a meaningful gap for shipping cleaner UI structure and component choices.",
-        "catch": "ClutterBench is only an estimated 20.5 rank borrowed from low for max, and dossier notes mention tool-call errors plus occasional English-to-Chinese switches.",
-        "when_to_switch": "Pick GLM-5.3 if you need a stated 4.06-minute turn budget or want to avoid DeepSeek's language-switch and tool-call quirks despite the lower estimated design rank.",
+        "summary": "Run glm-5.3 low if you need a free UI/product model now. It is fast enough at 66.8 tok/s with 4.02-minute turns, but the design judgment ceiling looks low.",
+        "why_won": "It wins this free-tier slot on borrowed coverage, with Arena WebDev React rank 72.3 at max inferred for low and a usable 4.02-minute turn time.",
+        "catch": "The ugly part is Design Critique rank 19.0 at max inferred for low, so expect weak taste and shaky calls on hierarchy or visual density.",
+        "when_to_switch": "Switch as soon as you can pay or need stronger design judgment than implementation help, because this free pick is carried by inferred web UI rank, not critique depth.",
         "evidence_points": [
-          "ClutterBench percentile rank: deepseek-v4.1-flash-1214@low (inferred for max) 20.5",
-          "Arena WebDev React percentile rank: deepseek-v4.1-flash-1214@max 86.5 vs glm-5.3@max (inferred for low) 72.3"
+          "Arena WebDev React percentile rank: glm-5.3@max (inferred for low) 72.3",
+          "Design Critique percentile rank: glm-5.3@max (inferred for low) 19.0"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -2224,11 +2106,11 @@
           "configuration_coverage_pct": null,
           "inferred_from": {},
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2983,
-          "minutes_per_turn": 5.59,
-          "output_tok_s": 60.0,
-          "ttft_s": 2.06,
-          "tool_error_pct": 0.572,
+          "api_usd_per_turn": 0.2814,
+          "minutes_per_turn": 5.54,
+          "output_tok_s": 60.6,
+          "ttft_s": 1.98,
+          "tool_error_pct": 0.52,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2243,10 +2125,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3-flash at max if you need a free image-to-UI reproducer. The trade-off is middling Arena Image to WebDev rank at max effort, but you get full free-tier coverage and fast enough turns.",
-        "why_won": "It wins here on free-tier availability with 100.0 direct coverage and a 60.0 Arena Image to WebDev rank at max effort.",
-        "catch": "You will feel the ceiling on harder recreations: Arena Image to WebDev rank is only 60.0 at max effort, so expect misses on pixel-fussy layouts.",
-        "when_to_switch": "Switch when you can pay or need stronger design fidelity than a 60.0 Arena Image to WebDev rank at max effort can usually deliver.",
+        "summary": "Run glm-5.3-flash at max if you need a free image-to-UI reproducer. It is the only free candidate here, with full role coverage and a fast enough 5.54-minute turn for iterative fixes.",
+        "why_won": "It wins on Arena Image to WebDev at max with a 60.0 rank, and there is no free runner-up in this packet.",
+        "catch": "You are still dealing with 5.54 minutes per turn, so visual tweak loops can feel slow when you need several passes.",
+        "when_to_switch": "Switch only if you can leave the free tier and need a faster edit loop or a stronger image-to-web rank than glm-5.3-flash@max 60.0.",
         "evidence_points": [
           "Arena Image to WebDev percentile rank: glm-5.3-flash@max 60.0"
         ],
@@ -2274,11 +2156,11 @@
             "aa-code2video-aa": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6391,
-          "minutes_per_turn": 4.06,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.7015,
+          "minutes_per_turn": 4.02,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2305,11 +2187,11 @@
             "aa-code2video-aa": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.9832,
-          "minutes_per_turn": 6.25,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 1.0793,
+          "minutes_per_turn": 6.18,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2336,11 +2218,11 @@
             "aa-code2video-aa": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2355,10 +2237,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 low if you need a free motion-design model now. You get a borrowed Code2Video-AA rank of 58.6 at low effort, with a 4.06-minute turn time and a 128k window.",
-        "why_won": "It wins here on the only measured signal available: Code2Video-AA percentile rank 58.6, borrowed from max effort for low.",
-        "catch": "This pick is all inference, not direct coverage, so expect more uncertainty than the rank suggests when prompts get weird.",
-        "when_to_switch": "Switch as soon as you can use a paid option or need directly measured motion performance instead of a borrowed low-effort estimate.",
+        "summary": "Run glm-5.3 low if you need a free motion-design model at all. It is a pure inference pick from Code2Video-AA max, so expect usable output but more uncertainty than a directly measured winner.",
+        "why_won": "It leads this free-tier slot on an estimated Code2Video-AA percentile rank of 58.6, borrowed from glm-5.3 max for low effort.",
+        "catch": "You are flying on inferred coverage only, with no direct measured result at low effort, so production behavior can drift from the borrowed rank.",
+        "when_to_switch": "Switch as soon as you can pay or need a directly measured motion model, especially if animation correctness matters more than staying at $0.",
         "evidence_points": [
           "Code2Video-AA percentile rank: glm-5.3@max (inferred for low) 58.6"
         ],
@@ -2435,11 +2317,11 @@
             "workability-writing": "high"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6366,
-          "minutes_per_turn": 4.18,
-          "output_tok_s": 228.7,
-          "ttft_s": 2.78,
-          "tool_error_pct": 0.781,
+          "api_usd_per_turn": 0.711,
+          "minutes_per_turn": 4.25,
+          "output_tok_s": 218.9,
+          "ttft_s": 2.85,
+          "tool_error_pct": 0.816,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -2473,11 +2355,11 @@
             "workability-writing": "default"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2492,14 +2374,14 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium if you want the best free writing quality. It is much stronger on writing ranks than glm-5.3, but you pay with slower 4.18-minute turns.",
-        "why_won": "It wins on writing quality by a lot: Workability Writing rank 61.5 at high effort, inferred for xhigh, vs glm-5.3 at 7.7 default, inferred for high.",
-        "catch": "You will feel the latency: 4.18 minutes per turn vs 2.03 for glm-5.3, even though gemini-4-helium streams faster at 228.7 tok/s.",
-        "when_to_switch": "Switch to glm-5.3 when turnaround matters more than polish, or when a 96k auto-compact point is enough and 2.03-minute turns fit the workflow better.",
+        "summary": "Run gemini-4-helium if you want the best free writing quality. It is much stronger for prose and clarity, but you pay with slower 4.25-minute turns and only 50.0 coverage.",
+        "why_won": "It wins on writing quality by a lot: Workability Writing rank 61.5 at high effort, inferred for xhigh, vs glm-5.3 rank 7.7 at default effort, inferred for high.",
+        "catch": "You will feel the slower loop at 4.25 minutes per turn, and its 50.0 coverage means more of this pick rests on borrowed evidence than glm-5.3.",
+        "when_to_switch": "Switch to glm-5.3 when turnaround matters more than top prose quality, or when you want the safer evidence base from 100.0 coverage and 2.16-minute turns.",
         "evidence_points": [
           "Workability Writing percentile rank: gemini-4-helium@high (inferred for xhigh) 61.5 vs glm-5.3@default (inferred for high) 7.7",
           "Creative Writing Arena percentile rank: gemini-4-helium@xhigh 97.5 vs glm-5.3@max (inferred for high) 84.4",
-          "Turn latency: gemini-4-helium@xhigh 4.2m vs glm-5.3@high 2.0m"
+          "Turn latency: gemini-4-helium@xhigh 4.2m vs glm-5.3@high 2.2m"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -2528,11 +2410,11 @@
             "honeybench-v0.2.2": "unknown"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2548,10 +2430,10 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Run glm-5.3 high if you need a free reviewer now. It is fast at 2.03 min/turn with 93.5 tok/s, but this pick leans on inferred review coverage, not direct role data.",
-        "why_won": "It wins the free tier on inferred review signals: BSBench v2 minimal rank 86.5, FrontierCode 2.0 max rank 43.2, and DeepSecBench max rank 40.5.",
-        "catch": "You are flying with 80.0 inferred coverage and 0.0 direct coverage for this role, so expect more uncertainty than the score alone suggests.",
-        "when_to_switch": "Switch as soon as you need directly measured review behavior or stronger security/code-audit confidence than inferred ranks can justify.",
+        "summary": "Run glm-5.3 high if you need a free reviewer now. It is fast at 2.16 minutes per turn and 66.8 tok/s, but this pick leans on inferred review coverage, not direct proof.",
+        "why_won": "It wins the free tier on inferred review signals, led by BSBench v2 rank 86.5 at minimal effort, borrowed for high effort.",
+        "catch": "You are betting on 80.0 inferred coverage with 0.0 direct coverage, so expect more uncertainty than a directly measured review model.",
+        "when_to_switch": "Switch when you need directly measured review behavior or stronger security/code-review proof than FrontierCode 2.0 rank 43.2 at max and DeepSecBench rank 40.5 at max.",
         "evidence_points": [
           "BSBench v2 percentile rank: glm-5.3@minimal (inferred for high) 86.5",
           "FrontierCode 2.0 percentile rank: glm-5.3@max (inferred for high) 43.2",
@@ -2565,7 +2447,7 @@
       "summary": "Financial analysis, spreadsheet/briefcase workflows, and low-hallucination reasoning.",
       "hysteresis_hold": false,
       "incumbent_present": true,
-      "rejected_count": 69,
+      "rejected_count": 72,
       "candidates": [
         {
           "model_id": "gemini-4-helium",
@@ -2581,11 +2463,11 @@
             "vals-finance-index": "high"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6366,
-          "minutes_per_turn": 4.18,
-          "output_tok_s": 228.7,
-          "ttft_s": 2.78,
-          "tool_error_pct": 0.781,
+          "api_usd_per_turn": 0.711,
+          "minutes_per_turn": 4.25,
+          "output_tok_s": 218.9,
+          "ttft_s": 2.85,
+          "tool_error_pct": 0.816,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -2618,7 +2500,7 @@
           "minutes_per_turn": null,
           "output_tok_s": null,
           "ttft_s": null,
-          "tool_error_pct": 0.05,
+          "tool_error_pct": 0.032,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -2663,11 +2545,11 @@
             "aa-omniscience-v1-1-non-hallucination": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.264,
-          "minutes_per_turn": 2.03,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.2895,
+          "minutes_per_turn": 2.16,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2691,61 +2573,13 @@
               ]
             }
           ]
-        },
-        {
-          "model_id": "deepseek-v4.1-flash-1214",
-          "family": "deepseek",
-          "effort": "max",
-          "role_score": 66.57,
-          "qual_adjustment": 0.0,
-          "coverage_pct": 85.0,
-          "direct_coverage_pct": 85.0,
-          "inferred_coverage_pct": 0.0,
-          "configuration_coverage_pct": null,
-          "inferred_from": {},
-          "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": null,
-          "minutes_per_turn": null,
-          "output_tok_s": 213.0,
-          "ttft_s": 0.78,
-          "tool_error_pct": 0.28,
-          "caution_flags": [
-            "hacker-news: tool_call_errors",
-            "hacker-news: english_to_chinese_switch"
-          ],
-          "providers": {
-            "deepseek": {
-              "model": "deepseek-v4.1-flash",
-              "effort_key": "reasoning_effort"
-            },
-            "opencode": {
-              "model": "opencode/deepseek-v4.1-flash-free",
-              "effort_key": "variant"
-            },
-            "openrouter": {
-              "model": "deepseek/deepseek-v4.1-flash:free",
-              "effort_key": "reasoning.effort"
-            }
-          },
-          "failure_triage": [
-            {
-              "id": "context_rot_and_price_cliff",
-              "title": "Long-Context Coherence Rot & Billing Cliff",
-              "classification": "harness_mitigable",
-              "verdict": "mitigate_in_harness",
-              "worth_mitigating": "yes",
-              "matched_by": [
-                "aa-mlcr-aa=32.2 (lt 35)"
-              ]
-            }
-          ]
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium@xhigh if you want the best free finance pick. It clears kimi-k3.2-flash@max by a wide margin on low-hallucination and workflow work, with the trade-off of a 4.18-minute turn.",
-        "why_won": "It wins on Omniscience Non-Hallucination at xhigh with a 91.6 rank vs kimi-k3.2-flash@max at 73.1, and on AutomationBench at xhigh with 96.8 vs 80.5.",
-        "catch": "You will feel the slower 4.18-minute turn, and its Vals Finance rank is borrowed from high at 82.1 rather than measured at xhigh.",
-        "when_to_switch": "Switch to kimi-k3.2-flash@max if you need lower tool error at 0.05 or want direct finance coverage only, without leaning on inferred coverage.",
+        "summary": "Run gemini-4-helium first on free tier. It is the clear finance pick if you want low-hallucination reasoning and spreadsheet-style task coverage, but you trade away the cleaner tool behavior kimi shows.",
+        "why_won": "Gemini won on Omniscience Non-Hallucination at xhigh with a 91.6 rank versus kimi-k3.2-flash@max at 73.1, and it also leads AutomationBench at xhigh with 96.8.",
+        "catch": "Tool errors are the operational tax: gemini-4-helium@xhigh posts 0.816 tool_error_pct versus kimi-k3.2-flash@max at 0.032, so harness retries will matter.",
+        "when_to_switch": "Switch to kimi-k3.2-flash if tool-call reliability is your bottleneck or if Gemini's inferred Vals Finance rank at high for xhigh is too thin for your comfort.",
         "evidence_points": [
           "Vals Finance percentile rank: gemini-4-helium@high (inferred for xhigh) 82.1",
           "Omniscience Non-Hallucination percentile rank: gemini-4-helium@xhigh 91.6 vs kimi-k3.2-flash@max 73.1",
@@ -2777,11 +2611,11 @@
             "aa-cwe-bench": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.6391,
-          "minutes_per_turn": 4.06,
-          "output_tok_s": 93.5,
-          "ttft_s": 1.33,
-          "tool_error_pct": 0.417,
+          "api_usd_per_turn": 0.7015,
+          "minutes_per_turn": 4.02,
+          "output_tok_s": 66.8,
+          "ttft_s": 1.97,
+          "tool_error_pct": 0.453,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2796,10 +2630,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run glm-5.3 low if you need a free SRE agent now. You get fast 4.06-minute turns, 93.5 tok/s output, and decent terminal behavior, but most SRE and security evidence is borrowed from max effort.",
-        "why_won": "It wins the free tier on Terminal-Bench 4.1 at low effort with a 68.5 rank, while still carrying inferred SREBench max-effort 57.9 and DeepSecBench max-effort 40.5 coverage.",
-        "catch": "The real catch is confidence: only 25.0 direct coverage, with 75.0 inferred from max effort, so low-effort incident and security behavior may land softer than the headline ranks.",
-        "when_to_switch": "Switch as soon as you need directly measured low-effort SRE or security proof instead of inferred max-effort ranks, or if a 128k window and 96000 auto-compact point start pinching long investigations.",
+        "summary": "Run glm-5.3 low if you need a free SRE agent now. It is quick enough at 4.02 minutes per turn with strong terminal work, but most SRE and security ranks here are borrowed from max effort.",
+        "why_won": "It wins on free-tier practicality with Terminal-Bench 4.1 rank 68.5 at low effort, plus Vals SREBench rank 57.9 and DeepSecBench rank 40.5 inferred from max.",
+        "catch": "The real catch is confidence: 75.0 of its role coverage is inferred, including Vals SREBench and DeepSecBench ranks borrowed from max effort for this low setting.",
+        "when_to_switch": "Switch as soon as you need directly measured incident or security behavior at your chosen effort, or if a 128k window and 96000 auto-compact point start pinching long investigations.",
         "evidence_points": [
           "Vals SREBench percentile rank: glm-5.3@max (inferred for low) 57.9",
           "Terminal-Bench 4.1 percentile rank: glm-5.3@low 68.5",
@@ -2831,11 +2665,11 @@
             "epoch-furniture-assembly": "xhigh"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.3032,
-          "minutes_per_turn": 2.39,
-          "output_tok_s": 228.7,
-          "ttft_s": 2.78,
-          "tool_error_pct": 0.781,
+          "api_usd_per_turn": 0.3386,
+          "minutes_per_turn": 2.43,
+          "output_tok_s": 218.9,
+          "ttft_s": 2.85,
+          "tool_error_pct": 0.816,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -2868,11 +2702,11 @@
             "epoch-furniture-assembly": "max"
           },
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.0987,
-          "minutes_per_turn": 6.74,
-          "output_tok_s": 252.3,
-          "ttft_s": 0.84,
-          "tool_error_pct": 0.35,
+          "api_usd_per_turn": 0.0967,
+          "minutes_per_turn": 6.83,
+          "output_tok_s": 267.4,
+          "ttft_s": 0.85,
+          "tool_error_pct": 0.358,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -2907,11 +2741,11 @@
           "configuration_coverage_pct": null,
           "inferred_from": {},
           "effective_cents_per_turn": 0.0,
-          "api_usd_per_turn": 0.2983,
-          "minutes_per_turn": 5.59,
-          "output_tok_s": 60.0,
-          "ttft_s": 2.06,
-          "tool_error_pct": 0.572,
+          "api_usd_per_turn": 0.2814,
+          "minutes_per_turn": 5.54,
+          "output_tok_s": 60.6,
+          "ttft_s": 1.98,
+          "tool_error_pct": 0.52,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2926,15 +2760,15 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-helium first. It is the only free vision pick here with a real benchmark lead, and it is also the fastest turn at 2.39 minutes, but much of that lead is inferred from xhigh effort.",
-        "why_won": "It wins on vision-relevant ranks: GDP-PDF at medium is 72.4, Multimodal Knowledge at xhigh inferred for medium is 81.1, and Chartography at xhigh inferred for medium is 83.0.",
-        "catch": "Its best vision ranks are borrowed from xhigh effort, while direct coverage is only 20.0, so expect more uncertainty than the headline role score 76.9 suggests.",
-        "when_to_switch": "Switch to glm-5.3-flash if you want the safer evidence base with 80.0 direct coverage, or to deepseek-v4.1-flash-1017 if lower tool error at 0.35 matters more than vision quality.",
+        "summary": "Run gemini-4-helium. It is the only free option here with real vision headroom, and it is also much faster at 2.43 minutes per turn; the trade-off is that most of its coverage is borrowed, not directly measured.",
+        "why_won": "It wins on vision work by a mile: GDP-PDF rank 72.4 at medium and Multimodal Knowledge rank 81.1 at xhigh, inferred for medium, versus deepseek's borrowed 30.2 and 21.6.",
+        "catch": "Only 20.0 of its 85.0 coverage is direct, so a lot of this pick rests on inferred xhigh vision results rather than measured medium runs.",
+        "when_to_switch": "Switch to glm-5.3-flash if you want the most directly measured free vision profile with 80.0 direct coverage, or to deepseek if lower tool error at 0.358 matters more than speed.",
         "evidence_points": [
           "Chartography percentile rank: gemini-4-helium@xhigh (inferred for medium) 83.0",
           "Multimodal Knowledge percentile rank: gemini-4-helium@xhigh (inferred for medium) 81.1 vs deepseek-v4.1-flash-1017@max (inferred for low) 21.6",
           "GDP-PDF percentile rank: gemini-4-helium@medium 72.4 vs deepseek-v4.1-flash-1017@max (inferred for low) 30.2",
-          "Turn latency: gemini-4-helium@medium 2.4m vs deepseek-v4.1-flash-1017@low 6.7m"
+          "Turn latency: gemini-4-helium@medium 2.4m vs deepseek-v4.1-flash-1017@low 6.8m"
         ],
         "author": "llm:gpt-5.4"
       }
@@ -3556,10 +3390,10 @@
       "open_weights": false,
       "aa_score": 50.51,
       "coverage_pct": 76.2,
-      "tool_error_pct": 3.26,
+      "tool_error_pct": 4.125,
       "status": "quarantined",
       "quarantine_reasons": [
-        "tool_error 3.26% > 1.5%"
+        "tool_error 4.12% > 1.5%"
       ]
     },
     {
@@ -3585,7 +3419,7 @@
       "open_weights": false,
       "aa_score": 43.39,
       "coverage_pct": 40.5,
-      "tool_error_pct": 0.478,
+      "tool_error_pct": 0.418,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.5% < 60%"
@@ -3614,7 +3448,7 @@
       "open_weights": true,
       "aa_score": 37.17,
       "coverage_pct": 52.4,
-      "tool_error_pct": 0.495,
+      "tool_error_pct": 0.509,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 52.4% < 60%"
@@ -3628,7 +3462,7 @@
       "open_weights": true,
       "aa_score": 36.74,
       "coverage_pct": 42.9,
-      "tool_error_pct": 0.435,
+      "tool_error_pct": 0.534,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 42.9% < 60%"
@@ -3657,11 +3491,11 @@
       "open_weights": true,
       "aa_score": 33.52,
       "coverage_pct": 33.3,
-      "tool_error_pct": 4.638,
+      "tool_error_pct": 7.161,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 33.3% < 60%",
-        "tool_error 4.64% > 1.5%"
+        "tool_error 7.16% > 1.5%"
       ]
     },
     {
@@ -3672,7 +3506,7 @@
       "open_weights": true,
       "aa_score": 32.22,
       "coverage_pct": 52.4,
-      "tool_error_pct": 0.873,
+      "tool_error_pct": 0.638,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 52.4% < 60%"
@@ -3686,7 +3520,7 @@
       "open_weights": true,
       "aa_score": 30.96,
       "coverage_pct": 28.6,
-      "tool_error_pct": 0.31,
+      "tool_error_pct": 0.237,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 28.6% < 60%"
@@ -3730,11 +3564,11 @@
       "open_weights": true,
       "aa_score": 29.06,
       "coverage_pct": 47.6,
-      "tool_error_pct": 3.677,
+      "tool_error_pct": 3.703,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 47.6% < 60%",
-        "tool_error 3.68% > 1.5%"
+        "tool_error 3.70% > 1.5%"
       ]
     },
     {
@@ -3760,7 +3594,7 @@
       "open_weights": true,
       "aa_score": 27.88,
       "coverage_pct": 57.1,
-      "tool_error_pct": 0.071,
+      "tool_error_pct": 0.07,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 57.1% < 60%"
@@ -3774,7 +3608,7 @@
       "open_weights": true,
       "aa_score": 24.88,
       "coverage_pct": 40.5,
-      "tool_error_pct": 0.809,
+      "tool_error_pct": 0.282,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.5% < 60%"
