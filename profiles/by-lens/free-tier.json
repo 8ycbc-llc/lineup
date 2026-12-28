@@ -1975,7 +1975,7 @@
       "layer": "B",
       "summary": "Application UI, information hierarchy and visual density.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 80,
       "candidates": [
         {
