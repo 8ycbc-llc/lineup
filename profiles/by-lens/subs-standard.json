@@ -925,10 +925,10 @@
         }
       ],
       "interpretation": {
-        "summary": "Run claude-opus-5.6@xhigh if you need the strongest advisor pass on hard debugging and architecture. It is much cheaper per turn than gpt-6.2-astra@xhigh and gpt-6.3-astra@xhigh, with a real benchmark lead.",
-        "why_won": "claude-opus-5.6@xhigh earned #1 by opening clear xhigh rank gaps on Briefcase 95.7 vs 83.0, FrontierCode 2.0 99.5 vs 96.3, and HLE Diamond 98.8 vs 93.5 over gpt-6.2-astra@xhigh.",
-        "catch": "You will feel false-positive safety refusals, and long-context runs need harness compaction before 160000 tokens to avoid coherence rot and the 200k pricing cliff.",
-        "when_to_switch": "Pick gpt-6.2-astra@xhigh when tool reliability matters more than raw reasoning, with tool error 0.164 vs 0.489; consider gpt-6.3-astra@xhigh only if 7.47c fits better than 13.43c.",
+        "summary": "Run claude-opus-5.6@xhigh if you need the strongest advisor pass on hard reasoning and architecture calls. It beats the nearby Astra options while keeping per-turn cost at 2.79c versus 13.43c for gpt-6.2-astra@xhigh and 7.47c for gpt-6.3-astra@xhigh.",
+        "why_won": "claude-opus-5.6@xhigh earned #1 on clear benchmark gaps: Briefcase 95.7 vs 83.0, FrontierCode 2.0 99.5 vs 96.3, and HLE Diamond 98.8 vs 93.5 against gpt-6.2-astra@xhigh.",
+        "catch": "You will feel false-positive safety refusals, and long-context work needs harness guardrails before the 160000 auto-compact point and the 200k pricing/compaction cliff.",
+        "when_to_switch": "Pick gpt-6.2-astra@xhigh when tool reliability matters more than raw reasoning, with tool error 0.164 versus 0.489; pick gpt-6.3-astra@xhigh only if 7.47c fits better than 13.43c.",
         "evidence_points": [
           "Briefcase percentile rank: claude-opus-5.6@xhigh 95.7 vs gpt-6.2-astra@xhigh 83.0",
           "FrontierCode 2.0 percentile rank: claude-opus-5.6@xhigh 99.5 vs gpt-6.2-astra@xhigh 96.3",
@@ -10251,10 +10251,10 @@
       ],
       "cross_family": true,
       "interpretation": {
-        "summary": "Run claude-opus-5.6@low if you want a reviewer that actually pushes back and catches nonsense. It is cheaper than gpt-6.2-astra@medium at 1.21c vs 4.26c, with similar turn time to gpt-6.2-sol@medium.",
-        "why_won": "claude-opus-5.6@low leads the review signals that matter here: BSBench v2 rank 87.7, FrontierCode 2.0 rank 100.0, and HoneyBench rank 96.0, all at low or estimated for low effort.",
-        "catch": "You will feel false-positive safety refusals, and its 45.0 direct coverage means part of this win leans on inferred data rather than fully measured low-effort coverage.",
-        "when_to_switch": "Pick gpt-6.2-astra@medium when tool reliability matters more than adversarial pushback, or gpt-6.2-sol@medium if you need a similar per-turn bill to 1.21c without Claude's refusal pattern.",
+        "summary": "Run claude-opus-5.6@low if you want a reviewer that actually pushes back and catches nonsense. It is much cheaper than gpt-6.2-astra@medium and beats both OpenAI options where this role hurts.",
+        "why_won": "claude-opus-5.6@low leads this role on BSBench v2 at low effort with 87.7 vs 63.5 inferred for gpt-6.2-astra@medium, and also leads FrontierCode 2.0 and HoneyBench.",
+        "catch": "You will feel false-positive safety refusals, and coverage is only 60.0 with 45.0 direct, so some of this win rests on thinner evidence than you may like.",
+        "when_to_switch": "Pick gpt-6.2-astra@medium when refusals block real review work or you need lower tool error at 0.164; pick gpt-6.2-sol@medium if you need a cheaper cross-family fallback at 1.97c.",
         "evidence_points": [
           "BSBench v2 percentile rank: claude-opus-5.6@low 87.7 vs gpt-6.2-astra@max (inferred for medium) 63.5",
           "FrontierCode 2.0 percentile rank: claude-opus-5.6@low 100.0 vs gpt-6.2-astra@medium 92.2",
