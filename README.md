@@ -97,12 +97,12 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run claude-opus-5.6@xhigh for advisor work. It leads by real margins on hard reasoning and code while costing 2.83c, but you will feel occasional false safety refusals.
-- **`@heavy`:** Run claude-opus-5.6@high for heavy coding loops if you want the strongest implementation push; you pay a bit more latency than helium and must watch refusals and long-context drift.
+- **`@advisor`:** Run claude-opus-5.6@xhigh for advisor work. It leads the hard reasoning set while being far cheaper than gpt-6.2-astra, but you will hit occasional false-positive refusals.
+- **`@heavy`:** Run claude-opus-5.6@high for heavy coding tasks. Allow 5.68 minutes per turn and keep a fallback for long sessions or false refusals.
 - **`@orchestrator`:** Run claude-opus-5.6@high for orchestration. It leads on memory and costs about half as much as Gemini 4 Neon at xhigh, which scores higher on fact checking.
-- **`@daily`:** Run gemini-4-helium@high if you want the strongest daily driver under standard subs. It costs more and runs a bit slower than the others, but the role-score gap is big enough that you will feel it.
-- **`@design`:** Run gpt-6.3-astra@medium if design quality is the job. It is much stronger on visual cleanup and still lands near Opus on turn time, but you pay more and only get 75.0 coverage.
-- **`@vision`:** Run gpt-6.3-astra@high for hard visual QA and dense PDFs. It wins the actual image-heavy work by a lot, but you pay with slower 6.63-minute turns, 4.58c cost, and shakier coherence.
+- **`@daily`:** Run gemini-4-helium@high if you want the strongest daily driver and can tolerate slower 3.28-minute turns. It wins by a wide margin on role score, but claude-sonnet-5.6@low feels snappier and cheaper.
+- **`@design`:** Run gpt-6.3-astra@medium if design quality is the job. It is materially ahead on layout and anti-clutter, but you pay more and wait a bit longer than Claude or Sol.
+- **`@vision`:** Run gpt-6.3-astra@high for vision when screenshot, PDF, and chart reads matter most. It wins by a real margin, but you pay more and will feel weaker coherence on messy verification loops.
 
 </details>
 

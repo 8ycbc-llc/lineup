@@ -648,10 +648,13 @@
           : `<span class="caution-badge clean">clean</span>`;
         const fillW = Math.max(6, Math.min(100, Math.round(((Number(top.role_score || 0) - 35) / 65) * 100)));
         const mcol = modelColor(top.family, top.model_id);
-        const delta = alt ? Math.round((top.role_score - alt.role_score) * 10) / 10 : null;
         let deltaHtml = "";
-        if (delta != null) {
-          const gap = (delta >= 0 ? "+" : "") + delta.toFixed(1);
+        if (alt) {
+          const rawGap = top.role_score - alt.role_score;
+          const delta = Math.round(rawGap * 10) / 10;
+          const gap = rd.hysteresis_hold && Math.abs(rawGap) < 1
+            ? (rawGap >= 0 ? "+" : "") + rawGap.toFixed(2)
+            : (delta >= 0 ? "+" : "") + delta.toFixed(1);
           const label = rd.hysteresis_hold ? `held ${gap}` : Math.abs(delta) < 0.2 ? "tie" : gap;
           deltaHtml = `<span class="score-delta ${delta < 2 ? "tight" : "clear"}">${label}</span>`;
         }

@@ -72,6 +72,8 @@ class SiteAndReadmeTests(unittest.TestCase):
           candidates[0].role_score = 93.7;
           candidates[1] = {...candidates[1], model_id: "challenger", role_score: 95.3};
           assert.ok(renderLineupView().includes(">held -1.6</span>"));
+          candidates[1].role_score = 93.72;
+          assert.ok(renderLineupView().includes(">held -0.02</span>"));
           const payload = () => renderLineupView().split('id="copy-consume-btn" data-copy-raw="')[1]
             .split('"')[0].replaceAll('&quot;', '"');
           state.consumeMode = "json";
@@ -127,6 +129,9 @@ class SiteAndReadmeTests(unittest.TestCase):
             self.assertIn(">0% direct · 65% inferred</text>", row)
             self.assertIn(">held -1.6</text>", row)
             self.assertNotIn(">tie</text>", row)
+        role["candidates"][1]["role_score"] = 93.72
+        svg = render_lens_table_svg(lineup, "subs-standard", "light")
+        self.assertIn(">held -0.02</text>", svg.split(">@mathematician</text>")[1].split(">@design</text>")[0])
 
     def test_rendered_svg_tables_are_valid_xml_with_lab_logos_and_readable_staging_names(self):
         lineup = load_json(REPO_ROOT / "profiles/lineup.json")

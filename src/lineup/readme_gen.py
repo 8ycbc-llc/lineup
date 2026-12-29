@@ -467,10 +467,12 @@ def render_lens_table_svg(
                 f'  <text x="480" y="{y0 + 22}" font-family="{font_mono}" font-size="13" font-weight="700" fill="{ink}">{score_val:.1f}</text>'
             )
             if alt:
-                delta = round(score_val - float(alt["role_score"]), 1)
+                gap = score_val - float(alt["role_score"])
+                delta = round(gap, 1)
                 d_txt = "tie" if abs(delta) < 0.2 else f"{delta:+.1f}"
                 if rdata.get("hysteresis_hold"):
-                    d_txt = f"held {delta:+.1f}"
+                    precision = 2 if abs(gap) < 1 else 1
+                    d_txt = f"held {gap:+.{precision}f}"
                 d_col = lead_tight if delta < 2.0 else lead_good
                 parts.append(
                     f'  <text x="606" y="{y0 + 22}" text-anchor="end" font-family="{font_mono}" font-size="10.5" font-weight="600" fill="{d_col}">{_esc(d_txt)}</text>'
