@@ -10783,7 +10783,7 @@
           "model_id": "gemini-4-hydrogen",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 66.17,
+          "role_score": 65.6,
           "qual_adjustment": 0.0,
           "coverage_pct": 55.0,
           "direct_coverage_pct": 55.0,

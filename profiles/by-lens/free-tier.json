@@ -2746,7 +2746,7 @@
           "model_id": "gemini-4-hydrogen",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 66.17,
+          "role_score": 65.6,
           "qual_adjustment": 0.0,
           "coverage_pct": 55.0,
           "direct_coverage_pct": 55.0,
@@ -2797,13 +2797,13 @@
         }
       ],
       "interpretation": {
-        "summary": "Run gemini-4-hydrogen@xhigh if you need a free 3D workhorse that can push decent scene and spatial tasks without babying it. Expect good throughput, but keep routing guards around tool calls.",
-        "why_won": "It won on the measured 3D ranks at xhigh, with 63.6 on AA 3D and 72.9 on VoxelBench, while staying available at $0.",
-        "catch": "You will feel the 6.88 minute turn budget on longer jobs, and malformed tool calls on aggregator endpoints need routing mitigation.",
-        "when_to_switch": "Stay on gemini-4-hydrogen@xhigh unless your stack cannot tolerate routing fixes for tool calls or needs more than the free-tier shortlist covers.",
+        "summary": "Run gemini-4-hydrogen@xhigh if you need a free 3D workhorse that can push decent spatial and scene tasks without babying it. Expect occasional routing cleanup on tool calls and a 6.88 minute turn ceiling.",
+        "why_won": "It won on the measured 3D ranks at xhigh, posting 63.6 on AA 3D and 70.8 on VoxelBench while staying at $0 per turn.",
+        "catch": "You will feel malformed tool calls on aggregator endpoints unless routing mitigates them, and long turns can run up to 6.88 minutes.",
+        "when_to_switch": "If your stack depends on clean aggregator tool calling or you need a shorter turn budget than 6.88 minutes, pick another free-tier option from your own shortlist.",
         "evidence_points": [
           "AA 3D percentile rank: gemini-4-hydrogen@xhigh 63.6",
-          "VoxelBench percentile rank: gemini-4-hydrogen@xhigh 72.9",
+          "VoxelBench percentile rank: gemini-4-hydrogen@xhigh 70.8",
           "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
         ],
         "author": "llm:gpt-5.4"
