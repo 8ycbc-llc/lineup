@@ -9,7 +9,9 @@ evidence:
   points: 1348
   num_comments: 869
   sentiment: 0.0
-  summary: "GPT\u20116.2 Astra and Sol: HN Points: 1348, Comments: 869 Top developer comments:"
+  summary: "GPT\u20116.2 Astra and Sol: HN Points: 1348, Comments: 869 Top developer comments: I thought OpenAI would drop\
+    \ an awesome model on the day of Anthropic IPO, just to troll them --- Waiting for the pelicans benchmark. --- Another\
+    \ wave of Openai just killed .... Also, is"
   caution_flags: []
   extractor: heuristic
 - source_id: hacker-news

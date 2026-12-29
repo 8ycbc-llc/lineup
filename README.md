@@ -97,12 +97,12 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run claude-opus-5.6@xhigh if you need the strongest advisor pass on hard reasoning and architecture calls. It beats the nearby Astra options while keeping per-turn cost at 2.79c versus 13.43c for gpt-6.2-astra@xhigh and 7.47c for gpt-6.3-astra@xhigh.
-- **`@heavy`:** Run claude-opus-5.6@high if you want the strongest heavy coding loop and can tolerate occasional bad refusals. It costs 1.92c per turn, ahead of gemini-4-neon@high at 2.14c, but slower than gemini-4-helium@xhigh at 4.13 min.
-- **`@orchestrator`:** Run claude-opus-5.6@high if you want the best orchestrator here for memory and steering at 1.92c/turn. You get cleaner delegation than the others, but you will feel the false safety refusals.
-- **`@daily`:** Run gemini-4-helium@high if you want the least drama in daily coding and tool loops. You pay 0.83c per turn versus 0.59c for claude-sonnet-5.6@low and 0.51c for gemini-4-neon@low for much stronger non-hallucination and automation headroom.
-- **`@design`:** Run gpt-6.3-astra@medium if you care about cleaner visual hierarchy and less layout clutter; you pay 2.20c per turn versus 1.37c for claude-opus-5.5@medium and 0.84c for gpt-6.2-sol@low.
-- **`@vision`:** Run gpt-6.3-astra@high if your work is screenshot, PDF, and chart heavy and you want the strongest visual read. You pay 4.70c per turn for that edge, versus 1.92c for claude-opus-5.6@high and 2.14c for gemini-4-neon@high.
+- **`@advisor`:** Run claude-opus-5.6@xhigh if you want the strongest advisor pass for hard reasoning and architecture without paying gpt-6.2-astra@xhigh money. You get better benchmark headroom at 2.79c per turn, but watch refusals and long-context decay.
+- **`@heavy`:** Run claude-opus-5.6@high if you want the strongest heavy coding loop and can tolerate occasional bad refusals. It costs 1.92c per turn, beats gemini-4-neon@high on core coding ranks, and is close enough on speed.
+- **`@orchestrator`:** Run claude-opus-5.6@high if you want the best orchestrator balance for delegation, memory, and steerability at 1.92c/turn. You get faster turns than gemini-4-neon@xhigh and much lower cost than the other named options, but you will feel the refusal quirks.
+- **`@daily`:** Run gemini-4-helium@high if you want the least babysitting in daily coding and tool loops; you pay 0.83c per turn for much stronger hallucination control than claude-sonnet-5.6@low at 0.59c or gemini-4-neon@low at 0.51c.
+- **`@design`:** Run gpt-6.3-astra@medium if design quality is the job, not token thrift. It is meaningfully ahead on clutter cleanup and still fast enough, but you pay 2.20c per turn versus 1.37c for claude-opus-5.5@medium and 0.84c for gpt-6.2-sol@low.
+- **`@vision`:** Run gpt-6.3-astra@high if image-heavy QA, PDFs, and charts are the job; it wins by a real margin there, but you pay 4.70c/turn and live with weaker coherence checks than claude-opus-5.6@high.
 
 </details>
 
