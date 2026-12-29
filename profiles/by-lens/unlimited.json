@@ -9004,7 +9004,7 @@
       "layer": "B",
       "summary": "Recreate an interface from a reference image.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 42,
       "candidates": [
         {
