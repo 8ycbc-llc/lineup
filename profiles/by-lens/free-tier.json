@@ -575,7 +575,7 @@
       "layer": "A",
       "summary": "Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 80,
       "candidates": [
         {
@@ -1605,7 +1605,7 @@
       "layer": "B",
       "summary": "Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 80,
       "candidates": [
         {
@@ -1975,7 +1975,7 @@
       "layer": "B",
       "summary": "Application UI, information hierarchy and visual density.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 80,
       "candidates": [
         {

@@ -3461,7 +3461,7 @@
       "layer": "B",
       "summary": "Physics research, derivations and simulations. Check units, assumptions and limiting cases.",
       "hysteresis_hold": false,
-      "incumbent_present": false,
+      "incumbent_present": true,
       "rejected_count": 62,
       "candidates": [
         {

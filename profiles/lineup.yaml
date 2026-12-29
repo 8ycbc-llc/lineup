@@ -2,7 +2,7 @@
 schema: schemas/lineup.schema.json
 version: 1
 channel: auto-recommended
-generated_at: '2026-12-29T21:19:33Z'
+generated_at: '2026-12-29T21:22:24Z'
 snapshot_date: '2026-12-29'
 snapshot_source: https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz
 synthesis_mode: 3A
@@ -8999,7 +8999,7 @@ lenses:
         layer: A
         summary: Multi-agent delegation, cross-family worker briefing, handoff memory, and BS/failure detection.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 80
         candidates:
         - model_id: glm-5.3
@@ -9686,7 +9686,7 @@ lenses:
         layer: B
         summary: Frontend UI, layout craft, anti-slop visual hierarchy, and image-to-code.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 80
         candidates:
         - model_id: glm-5.3
@@ -9941,7 +9941,7 @@ lenses:
         layer: B
         summary: Application UI, information hierarchy and visual density.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 80
         candidates:
         - model_id: glm-5.3
@@ -21702,7 +21702,7 @@ lenses:
         layer: B
         summary: Physics research, derivations and simulations. Check units, assumptions and limiting cases.
         hysteresis_hold: false
-        incumbent_present: false
+        incumbent_present: true
         rejected_count: 62
         candidates:
         - model_id: claude-opus-5.6
