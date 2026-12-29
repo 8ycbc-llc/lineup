@@ -23,7 +23,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from lineup.compiler import benchmark_percentiles, index_snapshot
 
-PROMPT_VERSION = "v3-effort-percentiles"
+PROMPT_VERSION = "v4-compiled-winner"
 
 BENCH_LABELS: Dict[str, str] = {
     "aa-frontiercode-2-0": "FrontierCode 2.0",
@@ -100,6 +100,11 @@ ANALYST_SYSTEM_PROMPT = """You write short, sharp practitioner notes for Closura
 Write like an experienced staff engineer giving blunt, practical advice on which model to actually run and what you will feel in production.
 
 Hard rules:
+Explain the supplied winner (top_candidates[0]). Never re-rank candidates by price, speed or score.
+The shortlist is incomplete. Compare per-turn costs for named candidates and avoid price superlatives.
+If hysteresis_hold is true, the incumbent stayed first because the challenger did not clear the switch threshold.
+Start summary with "Run " followed by the exact winner tag (model_id@effort), then a space and your advice.
+Never suggest switching to the winner. Use exact model_id@effort tags for alternatives.
 Benchmark values are percentile ranks. Never express them as percentages, accuracy or win rates.
 Always name the measured effort when citing a rank. A borrowed rank is an estimate for the selected effort.
 1. Ground every single number, benchmark name, latency, price, and dossier fact strictly in the supplied JSON packet. Never invent numbers or external facts.
@@ -159,6 +164,14 @@ def _variant_pct(
 def _packet_hash(packet: Dict[str, Any]) -> str:
     raw = json.dumps({"v": PROMPT_VERSION, "packet": packet}, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:24]
+
+
+def _matches_winner(note: Dict[str, Any], winner: str) -> bool:
+    summary = _clean_text(note.get("summary"))
+    switch = _clean_text(note.get("when_to_switch"))
+    return summary.startswith(f"Run {winner} ") and not re.search(
+        rf"\b(?:switch to|swap to|try|use|run) {re.escape(winner)}\b", switch, re.I
+    )
 
 
 def call_analyst_llm(
@@ -244,7 +257,9 @@ def _fallback_insight(packet: Dict[str, Any]) -> Dict[str, Any]:
     top_tag = f"{top['model_id']}@{top['effort']}"
     alt_tag = f"{alt['model_id']}@{alt['effort']}" if alt else None
 
-    if alt and drivers:
+    if packet.get("hysteresis_hold"):
+        why_won = f"{top_tag} stays first because the challenger did not clear the threshold for switching."
+    elif alt and drivers:
         d0 = drivers[0]
         why_won = (f"{top_tag} scores {top['role_score']:.1f} vs {alt_tag} at {alt['role_score']:.1f}. "
                    f"{d0['comparison']}.")
@@ -517,6 +532,8 @@ def attach_interpretations(
                 "role": role_name,
                 "role_summary": (roles_meta.get(role_name) or {}).get("summary", ""),
                 "cross_family_preferred": bool((roles_meta.get(role_name) or {}).get("cross_family")),
+                "winner": f"{top['model_id']}@{top['effort']}",
+                "hysteresis_hold": bool(rdata.get("hysteresis_hold")),
                 "top_candidates": top_cands_summary,
                 "top_benchmark_edges": top_edges,
                 "runner_up_edges": runner_up_edges,
@@ -530,7 +547,7 @@ def attach_interpretations(
                 not force_refresh
                 and isinstance(cached, dict)
                 and cached.get("input_hash") == hval
-                and cached.get("summary")
+                and _matches_winner(cached, packet["winner"])
             ):
                 rdata["interpretation"] = {
                     "summary": _clean_text(cached["summary"]),
@@ -552,6 +569,8 @@ def attach_interpretations(
                 ckey, hval, _, rdata, packet, ev_pts = item
                 try:
                     authored, author_tag = caller(packet)
+                    if not _matches_winner(authored, packet["winner"]):
+                        raise ValueError("Analyst note contradicts the compiled pick")
                     res = {
                         "summary": _clean_text(authored.get("summary")),
                         "why_won": _clean_text(authored.get("why_won")),

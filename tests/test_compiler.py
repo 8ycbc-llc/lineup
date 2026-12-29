@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -374,6 +375,52 @@ class CompilerTests(unittest.TestCase):
                     self.assertTrue(interp.get(key), f"Empty {key} for {lname}/{rname}")
                     self.assertNotIn("—", interp[key])
 
+    def test_published_analyst_notes_name_the_compiled_pick(self):
+        profiles = json.loads((REPO_ROOT / "profiles/lineup.json").read_text())
+        for lens, lens_data in profiles["lenses"].items():
+            for role, data in lens_data["roles"].items():
+                if data["candidates"] and data["interpretation"]["author"] != "fallback":
+                    top = data["candidates"][0]
+                    prefix = f"Run {top['model_id']}@{top['effort']} "
+                    self.assertTrue(data["interpretation"]["summary"].startswith(prefix), (lens, role))
+
+    def test_analyst_cannot_replace_the_compiled_pick(self):
+        from lineup.interpret import attach_interpretations
+
+        for lens, role, held in (("fast", "design", False), ("api-payg", "physicist", True)):
+            with self.subTest(lens=lens, role=role), tempfile.TemporaryDirectory() as td:
+                data = {"hysteresis_hold": held, "candidates": [
+                    {"model_id": "first", "effort": "high", "family": "a",
+                     "role_score": 93.7, "coverage_pct": 100},
+                    {"model_id": "second", "effort": "low", "family": "b",
+                     "role_score": 95.3 if held else 81.1, "coverage_pct": 100},
+                ]}
+                lineup = {"lenses": {lens: {"roles": {role: data}}}}
+                cache = Path(td) / "notes.json"
+
+                def attach(pick, switch="second@low"):
+                    def analyst(packet):
+                        return {"summary": f"Run {pick} for this role.", "why_won": "Role fit.",
+                                "catch": "Latency.", "when_to_switch": f"Try {switch}."}, "llm:test"
+                    attach_interpretations(lineup, _mini_snapshot(), {}, cache_path=cache,
+                                           llm_caller=analyst)
+                    return data["interpretation"]
+
+                for note in (attach("second@low"), attach("first@low"), attach("first@high", "first@high")):
+                    self.assertEqual(note["author"], "fallback")
+                    self.assertIn("first@high", note["why_won"])
+                    if held:
+                        self.assertIn("threshold", note["why_won"])
+                    self.assertFalse(cache.exists())
+
+                self.assertEqual(attach("first@high")["author"], "llm:test")
+                stored = json.loads(cache.read_text())
+                stored["entries"][f"{lens}:{role}"]["summary"] = "Run second@low instead."
+                cache.write_text(json.dumps(stored))
+                attach_interpretations(lineup, _mini_snapshot(), {}, cache_path=cache)
+                self.assertEqual(data["interpretation"]["author"], "fallback")
+                self.assertIn("first@high", data["interpretation"]["why_won"])
+
     def test_llm_interpretations_hash_cache_reuses_without_extra_calls(self):
         from lineup.interpret import attach_interpretations
 
@@ -389,7 +436,7 @@ class CompilerTests(unittest.TestCase):
             calls["n"] += 1
             return (
                 {
-                    "summary": f"Run {packet['top_candidates'][0]['model_id']} for @{packet['role']} — crisp analyst summary.",
+                    "summary": f"Run {packet['winner']} for @{packet['role']} — crisp analyst summary.",
                     "why_won": "Clear lead on core benchmarks.",
                     "catch": "Watch turn latency.",
                     "when_to_switch": "Swap to #2 when speed matters.",

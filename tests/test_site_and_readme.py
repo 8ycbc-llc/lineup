@@ -68,6 +68,12 @@ class SiteAndReadmeTests(unittest.TestCase):
           const candidates = activeLensData().roles.physicist.candidates;
           // Exercise a second rank even when a future snapshot has fewer picks.
           if (candidates.length < 2) candidates.push(...activeLensData().roles.advisor.candidates);
+          activeLensData().roles.physicist.hysteresis_hold = true;
+          candidates[0].role_score = 93.7;
+          candidates[1] = {...candidates[1], model_id: "challenger", role_score: 95.3};
+          assert.ok(renderLineupView().includes(">held -1.6</span>"));
+          candidates[1].role_score = 93.72;
+          assert.ok(renderLineupView().includes(">held -0.02</span>"));
           const payload = () => renderLineupView().split('id="copy-consume-btn" data-copy-raw="')[1]
             .split('"')[0].replaceAll('&quot;', '"');
           state.consumeMode = "json";
@@ -107,6 +113,25 @@ class SiteAndReadmeTests(unittest.TestCase):
         self.assertIn("`@vision`", md)
         self.assertIn("Historical Replay Scorecard", md)
         self.assertNotIn("—", md)
+
+    def test_tables_show_inferred_coverage_and_retained_picks(self):
+        lineup = load_json(REPO_ROOT / "profiles/lineup.json")
+        role = lineup["lenses"]["subs-standard"]["roles"]["mathematician"]
+        role["hysteresis_hold"] = True
+        role["candidates"] = [
+            dict(model_id="first", effort="medium", role_score=93.7,
+                 direct_coverage_pct=0, inferred_coverage_pct=65),
+            dict(model_id="second", effort="high", role_score=95.3),
+        ]
+        for theme in ("light", "dark"):
+            svg = render_lens_table_svg(lineup, "subs-standard", theme)
+            row = svg.split(">@mathematician</text>")[1].split(">@design</text>")[0]
+            self.assertIn(">0% direct · 65% inferred</text>", row)
+            self.assertIn(">held -1.6</text>", row)
+            self.assertNotIn(">tie</text>", row)
+        role["candidates"][1]["role_score"] = 93.72
+        svg = render_lens_table_svg(lineup, "subs-standard", "light")
+        self.assertIn(">held -0.02</text>", svg.split(">@mathematician</text>")[1].split(">@design</text>")[0])
 
     def test_rendered_svg_tables_are_valid_xml_with_lab_logos_and_readable_staging_names(self):
         lineup = load_json(REPO_ROOT / "profiles/lineup.json")
