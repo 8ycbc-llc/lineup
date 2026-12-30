@@ -107,6 +107,72 @@ class SiteAndReadmeTests(unittest.TestCase):
         """
         subprocess.run(["node", "-e", script], cwd=REPO_ROOT, check=True)
 
+    @unittest.skipUnless(shutil.which("node"), "JavaScript runtime required for Frontier")
+    def test_frontier_pin_tracks_the_selected_channel(self):
+        script = """
+        const fs = require("node:fs");
+        const assert = require("node:assert/strict");
+        const [role, control] = process.argv.slice(1);
+        const viaLineup = ["show-master", "jump-first-diff"].includes(control);
+        const root = {};
+        const button = Object.assign(new EventTarget(), {
+          dataset: {channel: "accepted"}, classList: {toggle() {}},
+        });
+        const shortcut = new EventTarget();
+        const document = Object.assign(new EventTarget(), {
+          getElementById: id => id === "app-root" ? root : id === control ? shortcut : null,
+          querySelectorAll: selector => selector === "#channel-control .seg-btn" ? [button] : [],
+        });
+        const keypress = key => document.dispatchEvent(Object.assign(new Event("keydown"), {key}));
+        const app = fs.readFileSync("site/app.js", "utf8");
+        assert.ok(app.includes("  boot();"));
+        eval(app.replace("  boot();", `
+          // Keep the snapshots distinct even immediately after a promotion.
+          const candidate = {model_id: "sample", effort: "high", effective_cents_per_turn: 1};
+          const snapshot = (name, score) => ({
+            lenses: {[state.lens]: {roles: {
+              [name]: {candidates: [{...candidate, role_score: score}]}
+            }}}
+          });
+          state.channel = viaLineup ? "accepted" : "master";
+          const destination = viaLineup ? "master" : "accepted";
+          state.bundle = {
+            channels: {[state.channel]: snapshot(role, 90), [destination]: snapshot("advisor", 80)},
+            channel_diffs: [{lens: state.lens, role: "advisor", master: candidate, accepted: {}}],
+          };
+          state.view = "frontier";
+          state.frontierRole = role;
+          state.frontierPinned = collectFrontierPoints()[0];
+          initGlobalEvents();
+          render();
+          assert.ok(root.innerHTML.includes("Score <strong>90.0</strong>"));
+          if (viaLineup) {
+            if (control === "show-master") state.search = "advisor";
+            keypress("1");
+            assert.ok(root.innerHTML.includes('id="' + control + '"'));
+            shortcut.dispatchEvent(new Event("click"));
+            keypress("2");
+          } else if (control === "button") {
+            button.dispatchEvent(new Event("click"));
+          } else {
+            keypress("m");
+          }
+          assert.equal(state.channel, destination);
+          assert.equal(root.innerHTML.match(/Score <strong>([^<]+)/)?.[1], "80.0");
+          assert.ok(root.innerHTML.includes('id="pin-inspect-role" data-role="advisor"'));
+        `));
+        """
+        for role in ("lawyer", "advisor"):
+            controls = ["button", "keyboard", "jump-first-diff"]
+            if role == "lawyer":
+                controls.append("show-master")  # Only offered when the role is missing.
+            for control in controls:
+                with self.subTest(role=role, control=control):
+                    result = subprocess.run(
+                        ["node", "-e", script, role, control], cwd=REPO_ROOT, capture_output=True, text=True
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_readme_markdown_uses_rendered_svg_tables_disclosures_and_zero_em_dashes(self):
         lineup = load_json(REPO_ROOT / "profiles/lineup.json")
         md = render_tables_markdown(lineup, repo_root=REPO_ROOT)
