@@ -9,7 +9,7 @@ The external watcher runs **active-active** across two independent machines (`no
    - Node A (`node-a`): `LINEUP_JITTER_OFFSET=0`, `poll_interval_seconds=90`
    - Node B (`node-b`): `LINEUP_JITTER_OFFSET=45`, `poll_interval_seconds=90`
 3. **Deterministic cross-node dedup:** Both nodes compute the exact same `change_fingerprint` (SHA-256 of sorted `{source_id: semantic_signature}`) and trigger `update-lineup.yml` via `workflow_dispatch`. GitHub Actions' serialized concurrency group (`lineup-update-master`) plus the workflow's no-op diff check ensures that if both nodes fire on the same launch, the second run becomes an instant zero-diff no-op.
-4. **Fallback safety net:** `.github/workflows/update-lineup.yml` also keeps a 6-hour scheduled cron in case both external nodes are simultaneously offline.
+4. **Fallback:** The scheduled workflow updates `master` every six hours. The watcher opens the `master` to `accepted` PR. If both nodes are offline, the workflow summary links to the branch comparison so a maintainer can open it.
 
 ## Setup on Each Node
 
@@ -19,7 +19,7 @@ cat <<'EOF' > ~/.config/closura-lineup-watcher/env
 LINEUP_REPO=8ycbc-llc/lineup
 LINEUP_BRANCH=master
 LINEUP_JITTER_OFFSET=0   # use 45 on secondary node
-GITHUB_TOKEN=<fine-grained PAT with actions:write (and contents:read for private repos) on 8ycbc-llc/lineup>
+GITHUB_TOKEN=<repository-scoped token with Actions write, Contents read and Pull requests write on 8ycbc-llc/lineup>
 EOF
 chmod 600 ~/.config/closura-lineup-watcher/env
 

@@ -192,7 +192,7 @@ In the profiles, `coverage_pct` combines `direct_coverage_pct` and `inferred_cov
 
 `@lawyer` uses legal research, document tasks, legal reasoning and factual recall. `@physicist` uses FrontierPhysics, CritPt v2 and scientific computing tasks. `@mathematician` uses ProofBench and FrontierMath. These tests affect the role rankings only. They do not change the general coverage threshold for new models.
 
-GitHub Actions updates `master`. Maintainers review a promotion pull request before `accepted` changes. The [failure notes](config/failure-modes.yaml) distinguish model limitations from issues you can address in a prompt or harness.
+GitHub Actions updates `master`. The external watcher opens a promotion pull request. If it is offline, maintainers can [compare the branches and open the PR](https://github.com/8ycbc-llc/lineup/compare/accepted...master?expand=1). Review and merge it with a merge commit to preserve the history of `accepted`. The [failure notes](config/failure-modes.yaml) distinguish model limitations from issues you can address in a prompt or harness.
 
 ### 3-Tier Source Registry ([`config/sources.yaml`](config/sources.yaml))
 

@@ -28,7 +28,11 @@ class SiteAndReadmeTests(unittest.TestCase):
         update = load_yaml(REPO_ROOT / ".github/workflows/update-lineup.yml")
         for workflow, job in ((pages, "deploy"), (update, "update")):
             self.assertIn(f"github.repository == '{repo}'", workflow["jobs"][job]["if"])
-        self.assertIn("accepted", pages["on"]["push"]["branches"])
+        self.assertEqual(pages["on"]["workflow_run"]["branches"], ["accepted"])
+        self.assertEqual(pages["on"]["workflow_run"]["workflows"], ["CI"])
+        self.assertIn("github.event.workflow_run.event == 'push'", pages["jobs"]["deploy"]["if"])
+        self.assertIn("github.ref == 'refs/heads/master'", pages["jobs"]["deploy"]["if"])
+        self.assertEqual(update["jobs"]["publish"]["uses"], "./.github/workflows/pages.yml")
         for file in ("README.md", "site/app.js", "src/lineup/readme_gen.py"):
             self.assertIn(f"raw.githubusercontent.com/{repo}/", (REPO_ROOT / file).read_text())
         self.assertIn(f"github.com/{repo}", (REPO_ROOT / "site/index.html").read_text())
