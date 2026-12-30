@@ -616,7 +616,7 @@ def openai_compat_chat(
             {"role": "user", "content": user_prompt},
         ],
     }
-    headers = {"Content-Type": "application/json", "User-Agent": "closura-lineup-eval/0.1"}
+    headers = {"Content-Type": "application/json", "User-Agent": "lineup-eval/0.1"}
     if key:
         headers["Authorization"] = f"Bearer {key}"
     req = urllib.request.Request(

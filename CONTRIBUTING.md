@@ -1,6 +1,6 @@
-# Contributing to Closura Lineup
+# Contributing to Lineup
 
-Thank you for helping make **Closura Lineup** the cleanest, most empirically grounded intent-to-model profile registry.
+Lineup ranks models by role, budget and speed. Include the evidence behind any proposed ranking change.
 
 ## What Belongs Here (and What Does Not)
 

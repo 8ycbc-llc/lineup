@@ -1,5 +1,5 @@
 [Unit]
-Description=Closura Lineup External Model-Release Watcher (HA node)
+Description=Lineup External Model-Release Watcher (HA node)
 After=network-online.target
 Wants=network-online.target
 

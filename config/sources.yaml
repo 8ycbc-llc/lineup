@@ -97,7 +97,7 @@ tiers:
       - id: lineup-orch-eval
         name: "Lineup Fixed-Worker Orchestration Eval (First-Party Day-1)"
         kind: first_party_eval
-        url: "https://github.com/Closura/lineup"
+        url: "https://github.com/8ycbc-llc/lineup"
         local_path: "data/evals/orch-eval.json"
         weight: 0.6
         triggers_dispatch: false

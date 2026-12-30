@@ -95,7 +95,7 @@ COHERENCE_BENCHES = (
     ("aa-mlcr-aa", "MLCR dense recall"),
 )
 
-ANALYST_SYSTEM_PROMPT = """You write short, sharp practitioner notes for Closura Lineup, an open-source registry mapping AI agent roles to concrete models and effort tiers.
+ANALYST_SYSTEM_PROMPT = """You write short, sharp practitioner notes for Lineup, an open-source registry mapping AI agent roles to concrete models and effort tiers.
 
 Write like an experienced staff engineer giving blunt, practical advice on which model to actually run and what you will feel in production.
 
@@ -198,7 +198,7 @@ def call_analyst_llm(
             {"role": "user", "content": json.dumps(packet, indent=2)},
         ],
     }
-    headers = {"Content-Type": "application/json", "User-Agent": "closura-lineup/0.2"}
+    headers = {"Content-Type": "application/json", "User-Agent": "lineup/0.2"}
     if key:
         headers["Authorization"] = f"Bearer {key}"
 

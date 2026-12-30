@@ -1,4 +1,4 @@
-"""Build the static data bundle consumed by the Closura Lineup web explorer."""
+"""Build the static data bundle consumed by the Lineup web explorer."""
 from __future__ import annotations
 
 import json

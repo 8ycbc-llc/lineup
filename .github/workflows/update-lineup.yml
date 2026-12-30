@@ -37,7 +37,7 @@ concurrency:
 jobs:
   update:
     name: Compile fresh lineup -> master and sync master -> accepted PR
-    if: github.repository == 'Closura/lineup'
+    if: github.repository == '8ycbc-llc/lineup' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -59,7 +59,7 @@ jobs:
           PYTHONPATH=src python -m lineup.cli fetch-qual --curated-only || echo "WARN: qualitative fetch had partial errors; continuing with existing dossiers."
 
       - name: Fetch accepted branch for dual-channel site bundle
-        run: git fetch origin accepted:refs/remotes/origin/accepted || true
+        run: git fetch origin accepted:refs/remotes/origin/accepted
 
       - name: Compile fresh lineup
         env:
@@ -98,8 +98,8 @@ jobs:
             echo "No profile changes detected."
             exit 0
           fi
-          git config user.name "closura-lineup-bot"
-          git config user.email "bot@closura.ai"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add profiles/ dossiers/ site/data/ assets/ README.md
           if [ -f data/interpretations.json ]; then
             git add data/interpretations.json
@@ -116,7 +116,7 @@ jobs:
           GH_TOKEN: ${{ secrets.PROMOTION_PR_TOKEN || github.token }}
           TRIGGER_REASON: ${{ github.event.inputs.trigger_reason || github.event.client_payload.trigger_reason || github.event_name }}
         run: |
-          git fetch origin accepted:refs/remotes/origin/accepted || exit 0
+          git fetch origin accepted:refs/remotes/origin/accepted
           AHEAD=$(git rev-list --count origin/accepted..origin/master)
           if [ "$AHEAD" -eq 0 ]; then
             echo "accepted is already up to date with master."

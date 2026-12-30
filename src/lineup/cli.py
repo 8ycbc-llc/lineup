@@ -1,4 +1,4 @@
-"""CLI entrypoint for Closura Lineup."""
+"""CLI entrypoint for Lineup."""
 from __future__ import annotations
 
 import argparse
@@ -72,7 +72,7 @@ def cmd_check(args: argparse.Namespace) -> int:
         for e in errors:
             print(f"ERROR: {e}", file=sys.stderr)
         return 1
-    print("OK: all Closura Lineup configs and schemas validated cleanly.")
+    print("OK: all Lineup configs and schemas validated cleanly.")
     return 0
 
 
@@ -190,7 +190,7 @@ def cmd_compile(args: argparse.Namespace) -> int:
             write_site_bundle(root, master_lineup=lineup)
 
     print(
-        f"Compiled Closura Lineup ({lineup['snapshot_date']}, mode={lineup['synthesis_mode']}, "
+        f"Compiled Lineup ({lineup['snapshot_date']}, mode={lineup['synthesis_mode']}, "
         f"lenses={len(lineup['lenses'])}, staging={len(lineup['staging_candidates'])})."
     )
     return 0
@@ -367,7 +367,7 @@ def cmd_eval_orch(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="lineup", description="Closura Lineup CLI")
+    p = argparse.ArgumentParser(prog="lineup", description="Lineup CLI")
     p.add_argument("--root", default=None, help="Repository root (defaults to cwd)")
     sub = p.add_subparsers(dest="command", required=True)
     design_eval.add_parser(sub)

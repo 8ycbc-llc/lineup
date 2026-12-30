@@ -4,7 +4,7 @@ The external watcher runs **active-active** across two independent machines (`no
 
 ## How Active-Active Deduplication Works (Zero Single Point of Failure)
 
-1. **Repo-driven configuration:** Both nodes read [`config/sources.yaml`](../../config/sources.yaml) from `Closura/lineup@master` using HTTP `ETag` (`304 Not Modified` when unchanged). Updating watch feeds or poll intervals via PR on `master` propagates automatically to both nodes.
+1. **Repo-driven configuration:** Both nodes read [`config/sources.yaml`](../../config/sources.yaml) from `8ycbc-llc/lineup@master` using HTTP `ETag` (`304 Not Modified` when unchanged). Updating watch feeds or poll intervals via PR on `master` propagates automatically to both nodes.
 2. **Staggered phase (`~45s` effective detection latency):**
    - Node A (`node-a`): `LINEUP_JITTER_OFFSET=0`, `poll_interval_seconds=90`
    - Node B (`node-b`): `LINEUP_JITTER_OFFSET=45`, `poll_interval_seconds=90`
@@ -16,10 +16,10 @@ The external watcher runs **active-active** across two independent machines (`no
 ```bash
 mkdir -p ~/.config/closura-lineup-watcher ~/.config/systemd/user
 cat <<'EOF' > ~/.config/closura-lineup-watcher/env
-LINEUP_REPO=Closura/lineup
+LINEUP_REPO=8ycbc-llc/lineup
 LINEUP_BRANCH=master
 LINEUP_JITTER_OFFSET=0   # use 45 on secondary node
-GITHUB_TOKEN=<fine-grained PAT with actions:write (and contents:read for private repos) on Closura/lineup>
+GITHUB_TOKEN=<fine-grained PAT with actions:write (and contents:read for private repos) on 8ycbc-llc/lineup>
 EOF
 chmod 600 ~/.config/closura-lineup-watcher/env
 

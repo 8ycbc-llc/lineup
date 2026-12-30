@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/wordmark-light.svg" />
-    <img alt="Lineup by Closura" src="assets/wordmark-light.svg" width="230" />
+    <img alt="Lineup" src="assets/wordmark-light.svg" width="230" />
   </picture>
 </p>
 
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://closura.github.io/lineup/">Explore roles</a> &middot;
+  <a href="https://8ycbc-llc.github.io/lineup/">Explore roles</a> &middot;
   <a href="#quick-start">Quick start</a> &middot;
   <a href="profiles/lineup.json">JSON</a> &middot;
   <a href="profiles/lineup.yaml">YAML</a> &middot;
@@ -36,7 +36,7 @@
     <img alt="Standard Developer Subscriptions Lineup Leaderboard" src="assets/table-subs-standard-light.svg" width="100%" />
   </picture>
 </p>
-<p align="right"><sub><a href="profiles/by-lens/subs-standard.json">Raw JSON (master)</a> &middot; <a href="https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/subs-standard.json">Pinned JSON (accepted)</a> &middot; <a href="profiles/lineup.yaml">Full YAML</a></sub></p>
+<p align="right"><sub><a href="profiles/by-lens/subs-standard.json">Raw JSON (master)</a> &middot; <a href="https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/subs-standard.json">Pinned JSON (accepted)</a> &middot; <a href="profiles/lineup.yaml">Full YAML</a></sub></p>
 
 <details>
 <summary><strong>Unlimited (Cost & Time Blind)</strong> (<code>unlimited</code>)</summary>
@@ -48,7 +48,7 @@
     <img alt="Unlimited (Cost &amp; Time Blind) Lineup Leaderboard" src="assets/table-unlimited-light.svg" width="100%" />
   </picture>
 </p>
-<p align="right"><sub><a href="profiles/by-lens/unlimited.json">Raw JSON (master)</a> &middot; <a href="https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/unlimited.json">Pinned JSON (accepted)</a> &middot; <a href="profiles/lineup.yaml">Full YAML</a></sub></p>
+<p align="right"><sub><a href="profiles/by-lens/unlimited.json">Raw JSON (master)</a> &middot; <a href="https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/unlimited.json">Pinned JSON (accepted)</a> &middot; <a href="profiles/lineup.yaml">Full YAML</a></sub></p>
 
 </details>
 
@@ -62,7 +62,7 @@
     <img alt="Fast (Low Latency) Lineup Leaderboard" src="assets/table-fast-light.svg" width="100%" />
   </picture>
 </p>
-<p align="right"><sub><a href="profiles/by-lens/fast.json">Raw JSON (master)</a> &middot; <a href="https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/fast.json">Pinned JSON (accepted)</a> &middot; <a href="profiles/lineup.yaml">Full YAML</a></sub></p>
+<p align="right"><sub><a href="profiles/by-lens/fast.json">Raw JSON (master)</a> &middot; <a href="https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/fast.json">Pinned JSON (accepted)</a> &middot; <a href="profiles/lineup.yaml">Full YAML</a></sub></p>
 
 </details>
 
@@ -76,7 +76,7 @@
     <img alt="API Pay-As-You-Go Lineup Leaderboard" src="assets/table-api-payg-light.svg" width="100%" />
   </picture>
 </p>
-<p align="right"><sub><a href="profiles/by-lens/api-payg.json">Raw JSON (master)</a> &middot; <a href="https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/api-payg.json">Pinned JSON (accepted)</a> &middot; <a href="profiles/lineup.yaml">Full YAML</a></sub></p>
+<p align="right"><sub><a href="profiles/by-lens/api-payg.json">Raw JSON (master)</a> &middot; <a href="https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/api-payg.json">Pinned JSON (accepted)</a> &middot; <a href="profiles/lineup.yaml">Full YAML</a></sub></p>
 
 </details>
 
@@ -90,7 +90,7 @@
     <img alt="Free Tier ($0) Lineup Leaderboard" src="assets/table-free-tier-light.svg" width="100%" />
   </picture>
 </p>
-<p align="right"><sub><a href="profiles/by-lens/free-tier.json">Raw JSON (master)</a> &middot; <a href="https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/free-tier.json">Pinned JSON (accepted)</a> &middot; <a href="profiles/lineup.yaml">Full YAML</a></sub></p>
+<p align="right"><sub><a href="profiles/by-lens/free-tier.json">Raw JSON (master)</a> &middot; <a href="https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/free-tier.json">Pinned JSON (accepted)</a> &middot; <a href="profiles/lineup.yaml">Full YAML</a></sub></p>
 
 </details>
 
@@ -150,7 +150,7 @@ Lineup ranks models for specific tasks. Have a lawyer check legal citations and 
 
 ```ts
 const url =
-  "https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/subs-standard.json";
+  "https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/subs-standard.json";
 
 const { roles, models } = await fetch(url).then((r) => r.json());
 const pick = roles.physicist?.candidates[0];
@@ -164,7 +164,7 @@ if (pick) {
 ```python
 import json, urllib.request
 
-url = "https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/subs-standard.json"
+url = "https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/subs-standard.json"
 data = json.load(urllib.request.urlopen(url))
 
 picks = data["roles"].get("lawyer", {}).get("candidates", [])
@@ -175,7 +175,7 @@ if picks:
 ### Coding Agents (`CLAUDE.md` / `AGENTS.md`)
 
 ```markdown
-Fetch https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/subs-standard.json
+Fetch https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/subs-standard.json
 Look up roles.<name> without the @ prefix. If the role or its first candidate
 is missing, stop. Otherwise use candidates[0].
 Use providers.<provider>.model + effort_key, and compact context
@@ -235,7 +235,7 @@ this checkout.
 
 ## Web Explorer
 
-Open [the explorer](https://closura.github.io/lineup/) or open `site/index.html` directly. Filter by role or model, then select a row to see scores, coverage, provider IDs and code examples. Use Frontier to compare cost and speed. Dossiers link to reviews, Replay shows past release decisions and Staging lists models under evaluation.
+Open [the explorer](https://8ycbc-llc.github.io/lineup/) or open `site/index.html` directly. Filter by role or model, then select a row to see scores, coverage, provider IDs and code examples. Use Frontier to compare cost and speed. Dossiers link to reviews, Replay shows past release decisions and Staging lists models under evaluation.
 
 Rebuild the site data from local profiles with `PYTHONPATH=src python3 -m lineup.cli build-site`.
 
@@ -245,12 +245,12 @@ Rebuild the site data from local profiles with `PYTHONPATH=src python3 -m lineup
 
 | Artifact | Live (`master`) | Verified (`accepted`) |
 | :--- | :--- | :--- |
-| Full multi-lens manifest | [JSON](profiles/lineup.json) · [YAML](profiles/lineup.yaml) | [accepted JSON](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/lineup.json) · [YAML](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/lineup.yaml) |
-| Standard Subscriptions (`subs-standard`) | [subs-standard.json](profiles/by-lens/subs-standard.json) | [accepted subs-standard.json](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/subs-standard.json) |
-| Unlimited Cost & Time Blind (`unlimited`) | [unlimited.json](profiles/by-lens/unlimited.json) | [accepted unlimited.json](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/unlimited.json) |
-| Fast Low-Latency (`fast`) | [fast.json](profiles/by-lens/fast.json) | [accepted fast.json](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/fast.json) |
-| API Pay-As-You-Go (`api-payg`) | [api-payg.json](profiles/by-lens/api-payg.json) | [accepted api-payg.json](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/api-payg.json) |
-| Free Tier (`free-tier`) | [free-tier.json](profiles/by-lens/free-tier.json) | [accepted free-tier.json](https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/free-tier.json) |
+| Full multi-lens manifest | [JSON](profiles/lineup.json) · [YAML](profiles/lineup.yaml) | [accepted JSON](https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/lineup.json) · [YAML](https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/lineup.yaml) |
+| Standard Subscriptions (`subs-standard`) | [subs-standard.json](profiles/by-lens/subs-standard.json) | [accepted subs-standard.json](https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/subs-standard.json) |
+| Unlimited Cost & Time Blind (`unlimited`) | [unlimited.json](profiles/by-lens/unlimited.json) | [accepted unlimited.json](https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/unlimited.json) |
+| Fast Low-Latency (`fast`) | [fast.json](profiles/by-lens/fast.json) | [accepted fast.json](https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/fast.json) |
+| API Pay-As-You-Go (`api-payg`) | [api-payg.json](profiles/by-lens/api-payg.json) | [accepted api-payg.json](https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/api-payg.json) |
+| Free Tier (`free-tier`) | [free-tier.json](profiles/by-lens/free-tier.json) | [accepted free-tier.json](https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/free-tier.json) |
 
 ### Local CLI
 

@@ -1,4 +1,4 @@
-"""Unit and negative regression tests for Closura Lineup compiler and schemas."""
+"""Unit and negative regression tests for Lineup compiler and schemas."""
 from __future__ import annotations
 
 import copy

@@ -1,8 +1,8 @@
-# AGENTS.md: Closura/lineup
+# AGENTS.md: 8ycbc-llc/lineup
 
 ## Repository Purpose
 
-`Closura/lineup` ranks models and effort settings by role and budget. Define roles and their display order in `config/roles.yaml` and short labels in `src/lineup/readme_gen.py`. Run `lineup compile` to regenerate profiles, README tables and site data together.
+`8ycbc-llc/lineup` ranks models and effort settings by role and budget. Define roles and their display order in `config/roles.yaml` and short labels in `src/lineup/readme_gen.py`. Run `lineup compile` to regenerate profiles, README tables and site data together.
 
 It is **not** a proxy router or gateway. Downstream harnesses, editors, and private overlays consume compiled YAML/JSON manifests from this repository.
 

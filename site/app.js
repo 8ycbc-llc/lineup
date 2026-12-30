@@ -346,7 +346,7 @@
     const lu = activeLineup();
     const leftMeta = document.getElementById("footer-meta-left");
     if (leftMeta) {
-      leftMeta.textContent = `Closura Lineup · ${lu.snapshot_date} · ${state.channel} · ${lu.synthesis_mode}`;
+      leftMeta.textContent = `Lineup · ${lu.snapshot_date} · ${state.channel} · ${lu.synthesis_mode}`;
     }
   }
 
@@ -355,7 +355,7 @@
   function buildConsumePayload(roleName, cand, modelMeta, shadowOnly) {
     const index = state.selectedCandidateIdx;
     const empty = shadowOnly ? "awaiting_validation" : "none_eligible";
-    const rawUrl = `https://raw.githubusercontent.com/Closura/lineup/${state.channel}/profiles/by-lens/${state.lens}.json`;
+    const rawUrl = `https://raw.githubusercontent.com/8ycbc-llc/lineup/${state.channel}/profiles/by-lens/${state.lens}.json`;
     if (state.consumeMode === "json") {
       const obj = cand
         ? {
@@ -403,7 +403,7 @@
 
     if (state.consumeLang === "ts") {
       const raw = [
-        `const BASE = "https://raw.githubusercontent.com/Closura/lineup";`,
+        `const BASE = "https://raw.githubusercontent.com/8ycbc-llc/lineup";`,
         `const url = \`\${BASE}/${state.channel}/profiles/by-lens/${state.lens}.json\`;`,
         `const { roles } = await fetch(url).then(r => r.json());`,
         `const pick = roles["${roleName}"]?.candidates?.[${index}] ?? null;`,
@@ -413,7 +413,7 @@
         `// ${provSample} · compact_at=${compactAt}`,
       ].join("\n");
       const html = [
-        `<span class="tok-k">const</span> BASE = <span class="tok-s">"https://raw.githubusercontent.com/Closura/lineup"</span>;`,
+        `<span class="tok-k">const</span> BASE = <span class="tok-s">"https://raw.githubusercontent.com/8ycbc-llc/lineup"</span>;`,
         `<span class="tok-k">const</span> url = <span class="tok-s">\`\${BASE}/${esc(state.channel)}/profiles/by-lens/${esc(state.lens)}.json\`</span>;`,
         `<span class="tok-k">const</span> { roles } = <span class="tok-k">await</span> fetch(url).then(r =&gt; r.json());`,
         `<span class="tok-k">const</span> pick = roles[<span class="tok-s">"${esc(roleName)}"</span>]?.candidates?.[<span class="tok-n">${index}</span>] ?? null;`,
@@ -429,7 +429,7 @@
       const raw = [
         `import json, urllib.request`,
         `url = (`,
-        `  "https://raw.githubusercontent.com/Closura/lineup/"`,
+        `  "https://raw.githubusercontent.com/8ycbc-llc/lineup/"`,
         `  "${state.channel}/profiles/by-lens/${state.lens}.json"`,
         `)`,
         `role = json.load(urllib.request.urlopen(url))["roles"].get("${roleName}", {})`,
@@ -440,7 +440,7 @@
       const html = [
         `<span class="tok-k">import</span> json, urllib.request`,
         `url = (`,
-        `  <span class="tok-s">"https://raw.githubusercontent.com/Closura/lineup/"</span>`,
+        `  <span class="tok-s">"https://raw.githubusercontent.com/8ycbc-llc/lineup/"</span>`,
         `  <span class="tok-s">"${esc(state.channel)}/profiles/by-lens/${esc(state.lens)}.json"</span>`,
         `)`,
         `role = json.load(urllib.request.urlopen(url))[<span class="tok-s">"roles"</span>].get(<span class="tok-s">"${esc(roleName)}"</span>, {})`,
@@ -453,7 +453,7 @@
 
     // Default curl (cleanly broken across short lines + live output preview)
     const raw = [
-      `BASE=https://raw.githubusercontent.com/Closura/lineup/${state.channel}`,
+      `BASE=https://raw.githubusercontent.com/8ycbc-llc/lineup/${state.channel}`,
       `curl -s "$BASE/profiles/by-lens/${state.lens}.json" \\`,
       `  | jq '.roles["${roleName}"].candidates[${index}] | if . then {model_id, effort, providers} else null end'`,
       ``,
@@ -463,7 +463,7 @@
       `# provider:   ${provSample} · compact_at ${compactAt}`,
     ].join("\n");
     const html = [
-      `BASE=<span class="tok-s">https://raw.githubusercontent.com/Closura/lineup/${esc(state.channel)}</span>`,
+      `BASE=<span class="tok-s">https://raw.githubusercontent.com/8ycbc-llc/lineup/${esc(state.channel)}</span>`,
       `<span class="tok-k">curl</span> -s <span class="tok-s">"$BASE/profiles/by-lens/${esc(state.lens)}.json"</span> \\`,
       `  | <span class="tok-k">jq</span> <span class="tok-s">'.roles["${esc(roleName)}"].candidates[${index}] | if . then {model_id, effort, providers} else null end'</span>`,
       ``,

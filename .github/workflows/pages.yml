@@ -1,14 +1,14 @@
 name: Deploy Static Web Explorer (GitHub Pages)
 
-on:
+"on":
   workflow_dispatch:
-  push:
+  # GitHub's workflow token does not trigger a second push workflow.
+  workflow_run:
+    workflows: ["Auto-Update Lineup (master) & Promotion PR (accepted)"]
     branches: [master]
-    paths:
-      - "site/**"
-      - "profiles/**"
-      - "dossiers/**"
-      - "config/**"
+    types: [completed]
+  push:
+    branches: [master, accepted]
 
 permissions:
   contents: read
@@ -21,7 +21,9 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.repository == 'Closura/lineup'
+    if: >-
+      github.repository == '8ycbc-llc/lineup' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -45,8 +47,20 @@ jobs:
 
       - name: Rebuild static site bundle with both channels
         run: |
-          git fetch origin accepted:refs/remotes/origin/accepted || true
+          git rev-parse --verify origin/accepted
           PYTHONPATH=src python -m lineup.cli build-site
+          python - <<'PY'
+          import json, subprocess
+          with open("site/data/lineup-bundle.json") as f:
+              channels = json.load(f)["channels"]
+          for channel in ("master", "accepted"):
+              ref = "HEAD" if channel == "master" else "origin/accepted"
+              expected = json.loads(subprocess.check_output(["git", "show", f"{ref}:profiles/lineup.json"]))
+              if channel == "accepted":
+                  expected["channel"] = channel
+              if channels[channel] != expected:
+                  raise SystemExit(f"Invalid {channel} data, refusing to deploy")
+          PY
 
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
