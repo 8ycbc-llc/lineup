@@ -21,7 +21,7 @@
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-> Snapshot `2026-12-29` · Channel `auto-recommended` · 22 roles · 5 lenses · 29 dossiers
+> Snapshot `2026-12-30` · Channel `auto-recommended` · 22 roles · 5 lenses · 29 dossiers
 
 **Core** `@advisor`, `@heavy`, `@orchestrator`, `@daily`, `@small`
 
@@ -97,17 +97,17 @@
 <details>
 <summary><strong>Analyst Notes</strong> (why #1 won, practical catches, and when to switch)</summary>
 
-- **`@advisor`:** Run claude-opus-5.6@xhigh if you want the strongest advisor pass for hard reasoning and architecture without paying gpt-6.2-astra@xhigh money. You get better benchmark headroom at 2.79c per turn, but watch refusals and long-context decay.
-- **`@heavy`:** Run claude-opus-5.6@high if you want the strongest heavy coding loop and can tolerate occasional bad refusals. It costs 1.92c per turn, beats gemini-4-neon@high on core coding ranks, and is close enough on speed.
-- **`@orchestrator`:** Run claude-opus-5.6@high if you want the best orchestrator balance for delegation, memory, and steerability at 1.92c/turn. You get faster turns than gemini-4-neon@xhigh and much lower cost than the other named options, but you will feel the refusal quirks.
-- **`@daily`:** Run gemini-4-helium@high if you want the least babysitting in daily coding and tool loops; you pay 0.83c per turn for much stronger hallucination control than claude-sonnet-5.6@low at 0.59c or gemini-4-neon@low at 0.51c.
-- **`@design`:** Run gpt-6.3-astra@medium if design quality is the job, not token thrift. It is meaningfully ahead on clutter cleanup and still fast enough, but you pay 2.20c per turn versus 1.37c for claude-opus-5.5@medium and 0.84c for gpt-6.2-sol@low.
-- **`@vision`:** Run gpt-6.3-astra@high if image-heavy QA, PDFs, and charts are the job; it wins by a real margin there, but you pay 4.70c/turn and live with weaker coherence checks than claude-opus-5.6@high.
+- **`@advisor`:** claude-opus-5.6@xhigh scores 97.5 vs gpt-6.2-astra@xhigh at 93.9. Briefcase percentile rank: claude-opus-5.6@xhigh 95.7 vs gpt-6.2-astra@xhigh 82.7. Carries an active triage flag: False-Positive Safety Refusals (switch model).
+- **`@heavy`:** claude-opus-5.6@high scores 93.8 vs gemini-4-neon@high at 92.3. FrontierCode 2.0 percentile rank: claude-opus-5.6@high 99.1 vs gemini-4-neon@high 88.1. Omniscience non-hallucination percentile rank: claude-opus-5.6@high 67.0 vs gemini-4-neon@high 96.1.
+- **`@orchestrator`:** claude-opus-5.6@high scores 88.1 vs gemini-4-neon@xhigh at 85.3. FrontierMemory percentile rank: claude-opus-5.6@max (inferred for high) 100.0 vs gemini-4-neon@xhigh 92.6. Omniscience non-hallucination percentile rank: claude-opus-5.6@high 67.0 vs gemini-4-neon@xhigh 95.7.
+- **`@daily`:** gemini-4-helium@high scores 89.8 vs claude-sonnet-5.6@low at 71.5. Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.8 vs claude-sonnet-5.6@low 54.5. Carries an active triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).
+- **`@design`:** gpt-6.3-astra@medium scores 96.3 vs claude-opus-5.6@medium at 93.7. Frontier Design percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0. BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for medium) 58.3 vs claude-opus-5.6@low (inferred for medium) 87.7.
+- **`@vision`:** gpt-6.3-astra@high scores 91.8 vs claude-opus-5.6@high at 86.2. GDP-PDF percentile rank: gpt-6.3-astra@high 91.8 vs claude-opus-5.6@high 72.1. BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for high) 58.3 vs claude-opus-5.6@low (inferred for high) 87.7.
 
 </details>
 
 <details>
-<summary><strong>Staging Queue</strong> (16 recent releases held below 60% coverage or tool-error gate)</summary>
+<summary><strong>Staging Queue</strong> (15 recent releases held below 60% coverage or tool-error gate)</summary>
 
 <p>
   <picture>
