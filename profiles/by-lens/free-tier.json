@@ -33,7 +33,7 @@
           "minutes_per_turn": 4.06,
           "output_tok_s": 209.9,
           "ttft_s": 3.12,
-          "tool_error_pct": 0.952,
+          "tool_error_pct": 0.99,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -57,7 +57,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=0.95% (>0.9%)"
+                "tool_error_pct=0.99% (>0.9%)"
               ]
             }
           ]
@@ -78,7 +78,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 152.4,
           "ttft_s": 1.77,
-          "tool_error_pct": 0.056,
+          "tool_error_pct": 0.093,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -130,7 +130,7 @@
           "minutes_per_turn": 6.86,
           "output_tok_s": 276.3,
           "ttft_s": 0.93,
-          "tool_error_pct": 0.383,
+          "tool_error_pct": 0.378,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -200,7 +200,7 @@
           "minutes_per_turn": 6.11,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -260,7 +260,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -320,7 +320,7 @@
           "minutes_per_turn": 10.69,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -393,7 +393,7 @@
           "minutes_per_turn": 4.06,
           "output_tok_s": 209.9,
           "ttft_s": 3.12,
-          "tool_error_pct": 0.952,
+          "tool_error_pct": 0.99,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -417,7 +417,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=0.95% (>0.9%)"
+                "tool_error_pct=0.99% (>0.9%)"
               ]
             }
           ]
@@ -438,7 +438,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 152.4,
           "ttft_s": 1.77,
-          "tool_error_pct": 0.056,
+          "tool_error_pct": 0.093,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -489,7 +489,7 @@
           "minutes_per_turn": 6.11,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -547,7 +547,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -625,7 +625,7 @@
           "minutes_per_turn": 3.97,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -681,7 +681,7 @@
           "minutes_per_turn": 6.11,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -736,7 +736,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -809,7 +809,7 @@
           "minutes_per_turn": 3.13,
           "output_tok_s": 209.9,
           "ttft_s": 3.12,
-          "tool_error_pct": 0.952,
+          "tool_error_pct": 0.99,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -833,7 +833,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=0.95% (>0.9%)"
+                "tool_error_pct=0.99% (>0.9%)"
               ]
             }
           ]
@@ -854,7 +854,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 152.4,
           "ttft_s": 1.77,
-          "tool_error_pct": 0.056,
+          "tool_error_pct": 0.093,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -891,7 +891,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -942,7 +942,7 @@
           "minutes_per_turn": 3.13,
           "output_tok_s": 209.9,
           "ttft_s": 3.12,
-          "tool_error_pct": 0.952,
+          "tool_error_pct": 0.99,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -966,7 +966,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=0.95% (>0.9%)"
+                "tool_error_pct=0.99% (>0.9%)"
               ]
             }
           ]
@@ -987,7 +987,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 152.4,
           "ttft_s": 1.77,
-          "tool_error_pct": 0.056,
+          "tool_error_pct": 0.093,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -1019,7 +1019,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 259.9,
           "ttft_s": 0.7,
-          "tool_error_pct": 2.419,
+          "tool_error_pct": 2.324,
           "caution_flags": [
             "hacker-news: tool_call_errors",
             "hacker-news: english_to_chinese_switch"
@@ -1046,7 +1046,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=2.42% (>0.9%)"
+                "tool_error_pct=2.32% (>0.9%)"
               ]
             }
           ]
@@ -1071,7 +1071,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1122,7 +1122,7 @@
           "minutes_per_turn": 3.13,
           "output_tok_s": 209.9,
           "ttft_s": 3.12,
-          "tool_error_pct": 0.952,
+          "tool_error_pct": 0.99,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1146,7 +1146,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=0.95% (>0.9%)"
+                "tool_error_pct=0.99% (>0.9%)"
               ]
             }
           ]
@@ -1172,7 +1172,7 @@
           "minutes_per_turn": 6.11,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1206,7 +1206,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1238,7 +1238,7 @@
           "minutes_per_turn": 6.86,
           "output_tok_s": 276.3,
           "ttft_s": 0.93,
-          "tool_error_pct": 0.383,
+          "tool_error_pct": 0.378,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -1299,7 +1299,7 @@
           "minutes_per_turn": 4.06,
           "output_tok_s": 209.9,
           "ttft_s": 3.12,
-          "tool_error_pct": 0.952,
+          "tool_error_pct": 0.99,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1323,7 +1323,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=0.95% (>0.9%)"
+                "tool_error_pct=0.99% (>0.9%)"
               ]
             }
           ]
@@ -1344,7 +1344,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 152.4,
           "ttft_s": 1.77,
-          "tool_error_pct": 0.056,
+          "tool_error_pct": 0.093,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -1380,7 +1380,7 @@
           "minutes_per_turn": 6.11,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1413,7 +1413,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1446,7 +1446,7 @@
           "minutes_per_turn": 6.86,
           "output_tok_s": 276.3,
           "ttft_s": 0.93,
-          "tool_error_pct": 0.383,
+          "tool_error_pct": 0.378,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -1507,7 +1507,7 @@
           "minutes_per_turn": 4.06,
           "output_tok_s": 209.9,
           "ttft_s": 3.12,
-          "tool_error_pct": 0.952,
+          "tool_error_pct": 0.99,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1531,7 +1531,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=0.95% (>0.9%)"
+                "tool_error_pct=0.99% (>0.9%)"
               ]
             }
           ]
@@ -1555,7 +1555,7 @@
           "minutes_per_turn": 6.86,
           "output_tok_s": 276.3,
           "ttft_s": 0.93,
-          "tool_error_pct": 0.383,
+          "tool_error_pct": 0.378,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -1598,7 +1598,7 @@
           "minutes_per_turn": 3.97,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1631,7 +1631,7 @@
           "minutes_per_turn": 6.11,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1664,7 +1664,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1703,7 +1703,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "low",
-          "role_score": 52.72,
+          "role_score": 52.61,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "direct_coverage_pct": 0.0,
@@ -1721,7 +1721,7 @@
           "minutes_per_turn": 3.97,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1738,7 +1738,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "medium",
-          "role_score": 52.72,
+          "role_score": 52.61,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "direct_coverage_pct": 0.0,
@@ -1756,7 +1756,7 @@
           "minutes_per_turn": 6.11,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1773,7 +1773,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 52.72,
+          "role_score": 52.61,
           "qual_adjustment": 0.0,
           "coverage_pct": 90.0,
           "direct_coverage_pct": 0.0,
@@ -1791,7 +1791,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1806,12 +1806,12 @@
         }
       ],
       "interpretation": {
-        "summary": "glm-5.3@low is the only qualifying pick here (52.7, 90% coverage). Available results cover 90% of the role's benchmark weight.",
-        "why_won": "glm-5.3@low is the only qualifying pick here (52.7, 90% coverage).",
+        "summary": "glm-5.3@low is the only qualifying pick here (52.6, 90% coverage). Available results cover 90% of the role's benchmark weight.",
+        "why_won": "glm-5.3@low is the only qualifying pick here (52.6, 90% coverage).",
         "catch": "Available results cover 90% of the role's benchmark weight.",
         "when_to_switch": "Compare subs-standard or unlimited if you need a backup model.",
         "evidence_points": [
-          "WebDev Arena percentile rank: glm-5.3@max (inferred for low) 73.3",
+          "WebDev Arena percentile rank: glm-5.3@max (inferred for low) 72.9",
           "Design Anti-Slop percentile rank: glm-5.3@max (inferred for low) 90.5",
           "Frontier Design percentile rank: glm-5.3@max (inferred for low) 32.3"
         ],
@@ -1844,7 +1844,7 @@
           "minutes_per_turn": 3.97,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1876,7 +1876,7 @@
           "minutes_per_turn": 6.11,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1908,7 +1908,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -1945,7 +1945,7 @@
           "model_id": "gemini-4-helium",
           "family": "gemini",
           "effort": "xhigh",
-          "role_score": 94.5,
+          "role_score": 93.91,
           "qual_adjustment": 0.0,
           "coverage_pct": 60.0,
           "direct_coverage_pct": 60.0,
@@ -1971,7 +1971,7 @@
           "minutes_per_turn": 4.06,
           "output_tok_s": 209.9,
           "ttft_s": 3.12,
-          "tool_error_pct": 0.952,
+          "tool_error_pct": 0.99,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -1995,7 +1995,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=0.95% (>0.9%)"
+                "tool_error_pct=0.99% (>0.9%)"
               ]
             }
           ]
@@ -2004,7 +2004,7 @@
           "model_id": "kimi-k3.2-flash",
           "family": "kimi",
           "effort": "max",
-          "role_score": 92.85,
+          "role_score": 92.26,
           "qual_adjustment": 0.0,
           "coverage_pct": 60.0,
           "direct_coverage_pct": 60.0,
@@ -2016,7 +2016,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 152.4,
           "ttft_s": 1.77,
-          "tool_error_pct": 0.056,
+          "tool_error_pct": 0.093,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -2036,7 +2036,7 @@
           "model_id": "glm-5.3-flash",
           "family": "glm",
           "effort": "max",
-          "role_score": 67.9,
+          "role_score": 67.14,
           "qual_adjustment": 0.0,
           "coverage_pct": 60.0,
           "direct_coverage_pct": 60.0,
@@ -2048,7 +2048,7 @@
           "minutes_per_turn": 5.5,
           "output_tok_s": 61.1,
           "ttft_s": 2.0,
-          "tool_error_pct": 0.541,
+          "tool_error_pct": 0.528,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2063,13 +2063,13 @@
         }
       ],
       "interpretation": {
-        "summary": "gemini-4-helium@xhigh scores 94.5 vs kimi-k3.2-flash@max at 92.8. Arena WebDev HTML percentile rank: gemini-4-helium@xhigh 96.3 vs kimi-k3.2-flash@max 89.0. Carries an active triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).",
-        "why_won": "gemini-4-helium@xhigh scores 94.5 vs kimi-k3.2-flash@max at 92.8. Arena WebDev HTML percentile rank: gemini-4-helium@xhigh 96.3 vs kimi-k3.2-flash@max 89.0.",
+        "summary": "gemini-4-helium@xhigh scores 93.9 vs kimi-k3.2-flash@max at 92.3. Arena WebDev HTML percentile rank: gemini-4-helium@xhigh 95.8 vs kimi-k3.2-flash@max 88.5. Carries an active triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).",
+        "why_won": "gemini-4-helium@xhigh scores 93.9 vs kimi-k3.2-flash@max at 92.3. Arena WebDev HTML percentile rank: gemini-4-helium@xhigh 95.8 vs kimi-k3.2-flash@max 88.5.",
         "catch": "Carries an active triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).",
-        "when_to_switch": "For a second opinion, try kimi-k3.2-flash@max (92.8, n/a).",
+        "when_to_switch": "For a second opinion, try kimi-k3.2-flash@max (92.3, n/a).",
         "evidence_points": [
-          "Arena WebDev HTML percentile rank: gemini-4-helium@xhigh 96.3 vs kimi-k3.2-flash@max 89.0",
-          "Arena WebDev React percentile rank: gemini-4-helium@xhigh 92.7 vs kimi-k3.2-flash@max 96.7",
+          "Arena WebDev HTML percentile rank: gemini-4-helium@xhigh 95.8 vs kimi-k3.2-flash@max 88.5",
+          "Arena WebDev React percentile rank: gemini-4-helium@xhigh 92.1 vs kimi-k3.2-flash@max 96.0",
           "Failure triage: Malformed Tool Calls on Aggregator Endpoints [routing_mitigable -> mitigate in routing]"
         ],
         "author": "fallback"
@@ -2086,7 +2086,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "low",
-          "role_score": 53.98,
+          "role_score": 53.66,
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
           "direct_coverage_pct": 0.0,
@@ -2101,7 +2101,7 @@
           "minutes_per_turn": 3.97,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2118,7 +2118,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "medium",
-          "role_score": 53.98,
+          "role_score": 53.66,
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
           "direct_coverage_pct": 0.0,
@@ -2133,7 +2133,7 @@
           "minutes_per_turn": 6.11,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2150,7 +2150,7 @@
           "model_id": "glm-5.3",
           "family": "glm",
           "effort": "high",
-          "role_score": 53.98,
+          "role_score": 53.66,
           "qual_adjustment": 0.0,
           "coverage_pct": 50.0,
           "direct_coverage_pct": 0.0,
@@ -2165,7 +2165,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2180,12 +2180,12 @@
         }
       ],
       "interpretation": {
-        "summary": "glm-5.3@low is the only qualifying pick here (54.0, 50% coverage). Available results cover 50% of the role's benchmark weight.",
-        "why_won": "glm-5.3@low is the only qualifying pick here (54.0, 50% coverage).",
+        "summary": "glm-5.3@low is the only qualifying pick here (53.7, 50% coverage). Available results cover 50% of the role's benchmark weight.",
+        "why_won": "glm-5.3@low is the only qualifying pick here (53.7, 50% coverage).",
         "catch": "Available results cover 50% of the role's benchmark weight.",
         "when_to_switch": "Compare subs-standard or unlimited if you need a backup model.",
         "evidence_points": [
-          "Arena WebDev React percentile rank: glm-5.3@max (inferred for low) 71.3",
+          "Arena WebDev React percentile rank: glm-5.3@max (inferred for low) 70.9",
           "Design Critique percentile rank: glm-5.3@max (inferred for low) 19.0"
         ],
         "author": "fallback"
@@ -2214,7 +2214,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 152.4,
           "ttft_s": 1.77,
-          "tool_error_pct": 0.056,
+          "tool_error_pct": 0.093,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -2246,7 +2246,7 @@
           "minutes_per_turn": 5.5,
           "output_tok_s": 61.1,
           "ttft_s": 2.0,
-          "tool_error_pct": 0.541,
+          "tool_error_pct": 0.528,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2296,7 +2296,7 @@
           "minutes_per_turn": 3.97,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2327,7 +2327,7 @@
           "minutes_per_turn": 6.11,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2358,7 +2358,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2457,7 +2457,7 @@
           "minutes_per_turn": 4.06,
           "output_tok_s": 209.9,
           "ttft_s": 3.12,
-          "tool_error_pct": 0.952,
+          "tool_error_pct": 0.99,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -2481,7 +2481,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=0.95% (>0.9%)"
+                "tool_error_pct=0.99% (>0.9%)"
               ]
             }
           ]
@@ -2507,7 +2507,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2563,7 +2563,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2616,7 +2616,7 @@
           "minutes_per_turn": 4.06,
           "output_tok_s": 209.9,
           "ttft_s": 3.12,
-          "tool_error_pct": 0.952,
+          "tool_error_pct": 0.99,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -2640,7 +2640,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=0.95% (>0.9%)"
+                "tool_error_pct=0.99% (>0.9%)"
               ]
             }
           ]
@@ -2661,7 +2661,7 @@
           "minutes_per_turn": null,
           "output_tok_s": 152.4,
           "ttft_s": 1.77,
-          "tool_error_pct": 0.056,
+          "tool_error_pct": 0.093,
           "caution_flags": [
             "hacker-news: delayed_open_release",
             "hacker-news: openness_will_evaporate"
@@ -2710,7 +2710,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2777,7 +2777,7 @@
           "minutes_per_turn": 3.97,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2811,7 +2811,7 @@
           "minutes_per_turn": 2.7,
           "output_tok_s": 72.2,
           "ttft_s": 1.82,
-          "tool_error_pct": 0.516,
+          "tool_error_pct": 0.523,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -2865,7 +2865,7 @@
           "minutes_per_turn": 2.32,
           "output_tok_s": 209.9,
           "ttft_s": 3.12,
-          "tool_error_pct": 0.952,
+          "tool_error_pct": 0.99,
           "caution_flags": [],
           "providers": {
             "google": {
@@ -2889,7 +2889,7 @@
               "verdict": "mitigate_in_routing",
               "worth_mitigating": "yes",
               "matched_by": [
-                "tool_error_pct=0.95% (>0.9%)"
+                "tool_error_pct=0.99% (>0.9%)"
               ]
             }
           ]
@@ -2914,7 +2914,7 @@
           "minutes_per_turn": 6.86,
           "output_tok_s": 276.3,
           "ttft_s": 0.93,
-          "tool_error_pct": 0.383,
+          "tool_error_pct": 0.378,
           "caution_flags": [
             "hacker-news: verbose",
             "hacker-news: expensive",
@@ -2953,7 +2953,7 @@
           "minutes_per_turn": 5.5,
           "output_tok_s": 61.1,
           "ttft_s": 2.0,
-          "tool_error_pct": 0.541,
+          "tool_error_pct": 0.528,
           "caution_flags": [],
           "providers": {
             "openrouter": {
@@ -3614,7 +3614,7 @@
       "open_weights": false,
       "aa_score": 43.39,
       "coverage_pct": 40.5,
-      "tool_error_pct": 0.452,
+      "tool_error_pct": 0.46,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.5% < 60%"
@@ -3657,7 +3657,7 @@
       "open_weights": true,
       "aa_score": 36.74,
       "coverage_pct": 42.9,
-      "tool_error_pct": 0.59,
+      "tool_error_pct": 0.562,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 42.9% < 60%"
@@ -3686,11 +3686,11 @@
       "open_weights": true,
       "aa_score": 33.52,
       "coverage_pct": 33.3,
-      "tool_error_pct": 6.837,
+      "tool_error_pct": 6.635,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 33.3% < 60%",
-        "tool_error 6.84% > 1.5%"
+        "tool_error 6.63% > 1.5%"
       ]
     },
     {
@@ -3701,7 +3701,7 @@
       "open_weights": true,
       "aa_score": 32.22,
       "coverage_pct": 52.4,
-      "tool_error_pct": 0.693,
+      "tool_error_pct": 0.621,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 52.4% < 60%"
@@ -3715,7 +3715,7 @@
       "open_weights": true,
       "aa_score": 30.96,
       "coverage_pct": 35.7,
-      "tool_error_pct": 0.258,
+      "tool_error_pct": 0.254,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 35.7% < 60%"
@@ -3759,11 +3759,11 @@
       "open_weights": true,
       "aa_score": 29.06,
       "coverage_pct": 47.6,
-      "tool_error_pct": 3.31,
+      "tool_error_pct": 3.303,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 47.6% < 60%",
-        "tool_error 3.31% > 1.5%"
+        "tool_error 3.30% > 1.5%"
       ]
     },
     {
@@ -3789,7 +3789,7 @@
       "open_weights": true,
       "aa_score": 27.88,
       "coverage_pct": 57.1,
-      "tool_error_pct": 0.175,
+      "tool_error_pct": 0.176,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 57.1% < 60%"
@@ -3803,7 +3803,7 @@
       "open_weights": true,
       "aa_score": 24.88,
       "coverage_pct": 40.5,
-      "tool_error_pct": 0.295,
+      "tool_error_pct": 0.357,
       "status": "quarantined",
       "quarantine_reasons": [
         "coverage 40.5% < 60%"

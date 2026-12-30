@@ -101,7 +101,7 @@
 - **`@heavy`:** claude-opus-5.6@high scores 93.8 vs gemini-4-neon@high at 92.3. FrontierCode 2.0 percentile rank: claude-opus-5.6@high 99.1 vs gemini-4-neon@high 88.1. Omniscience non-hallucination percentile rank: claude-opus-5.6@high 67.0 vs gemini-4-neon@high 96.1.
 - **`@orchestrator`:** claude-opus-5.6@high scores 88.1 vs gemini-4-neon@xhigh at 85.3. FrontierMemory percentile rank: claude-opus-5.6@max (inferred for high) 100.0 vs gemini-4-neon@xhigh 92.6. Omniscience non-hallucination percentile rank: claude-opus-5.6@high 67.0 vs gemini-4-neon@xhigh 95.7.
 - **`@daily`:** gemini-4-helium@high scores 89.8 vs claude-sonnet-5.6@low at 71.5. Omniscience Non-Hallucination percentile rank: gemini-4-helium@high 94.8 vs claude-sonnet-5.6@low 54.5. Carries an active triage flag: Malformed Tool Calls on Aggregator Endpoints (mitigate in routing).
-- **`@design`:** gpt-6.3-astra@medium scores 96.3 vs claude-opus-5.6@medium at 93.7. Frontier Design percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0. BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for medium) 58.3 vs claude-opus-5.6@low (inferred for medium) 87.7.
+- **`@design`:** gpt-6.3-astra@medium scores 96.3 vs claude-opus-5.6@medium at 92.2. Frontier Design percentile rank: gpt-6.3-astra@max (inferred for medium) 100.0. BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for medium) 58.3 vs claude-opus-5.6@low (inferred for medium) 87.7.
 - **`@vision`:** gpt-6.3-astra@high scores 91.8 vs claude-opus-5.6@high at 86.2. GDP-PDF percentile rank: gpt-6.3-astra@high 91.8 vs claude-opus-5.6@high 72.1. BSBench v2 percentile rank: gpt-6.3-astra@max (inferred for high) 58.3 vs claude-opus-5.6@low (inferred for high) 87.7.
 
 </details>
