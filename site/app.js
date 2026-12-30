@@ -232,6 +232,13 @@
     return channels.master;
   }
 
+  function setChannel(channel) {
+    // A pin is a snapshot of one channel's data, so it cannot outlive a switch.
+    if (channel !== state.channel) state.frontierPinned = null;
+    state.channel = channel;
+    state.selectedCandidateIdx = 0;
+  }
+
   function activeLensData() {
     const lu = activeLineup();
     return (lu.lenses && lu.lenses[state.lens]) || Object.values(lu.lenses || {})[0];
@@ -1102,11 +1109,10 @@
       jumpDiff.addEventListener("click", () => {
         const first = (state.bundle.channel_diffs || []).find((d) => d.lens === state.lens);
         if (!first) return;
-        state.channel = "master";
+        setChannel("master");
         state.layer = "";
         state.search = "";
         state.selectedRole = first.role;
-        state.selectedCandidateIdx = 0;
         render();
         const studio = document.getElementById("role-studio");
         if (studio) studio.scrollIntoView({ behavior: "smooth" });
@@ -1126,8 +1132,7 @@
       document.getElementById("lineup-search").focus();
     });
     document.getElementById("show-master")?.addEventListener("click", () => {
-      state.channel = "master";
-      state.selectedCandidateIdx = 0;
+      setChannel("master");
       render();
     });
     document.getElementById("role-chart")?.addEventListener("toggle", (e) => {
@@ -2124,8 +2129,7 @@
     document.querySelectorAll("#channel-control .seg-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.disabled) return;
-        state.channel = btn.dataset.channel;
-        state.selectedCandidateIdx = 0;
+        setChannel(btn.dataset.channel);
         render();
       });
     });
@@ -2163,8 +2167,7 @@
       } else if (e.key === "m") {
         const hasAcc = Boolean(state.bundle && state.bundle.channels && state.bundle.channels.accepted);
         if (hasAcc) {
-          state.channel = state.channel === "master" ? "accepted" : "master";
-          state.selectedCandidateIdx = 0;
+          setChannel(state.channel === "master" ? "accepted" : "master");
           render();
         }
       } else if ((e.key === "j" || e.key === "k") && state.view === "lineup") {
