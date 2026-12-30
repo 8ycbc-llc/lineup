@@ -1,14 +1,15 @@
 name: Deploy Static Web Explorer (GitHub Pages)
 
-on:
+"on":
   workflow_dispatch:
+  workflow_call:
+  # Run on master after the promoted branch passes CI. Only master can deploy.
+  workflow_run:
+    workflows: [CI]
+    branches: [accepted]
+    types: [completed]
   push:
     branches: [master]
-    paths:
-      - "site/**"
-      - "profiles/**"
-      - "dossiers/**"
-      - "config/**"
 
 permissions:
   contents: read
@@ -21,7 +22,11 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.repository == 'Closura/lineup'
+    if: >-
+      github.repository == '8ycbc-llc/lineup' &&
+      github.ref == 'refs/heads/master' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -45,8 +50,26 @@ jobs:
 
       - name: Rebuild static site bundle with both channels
         run: |
-          git fetch origin accepted:refs/remotes/origin/accepted || true
+          git rev-parse --verify origin/accepted
+          # A deployment needs the exact profile timestamps, independent of the checked-in cache.
+          rm -f site/data/lineup-bundle.json
           PYTHONPATH=src python -m lineup.cli build-site
+          python - <<'PY'
+          import json, subprocess
+          with open("site/data/lineup-bundle.json") as f:
+              bundle = json.load(f)
+          with open("site/data/bundle.js") as f:
+              _, marker, payload = f.read().partition("window.__LINEUP_BUNDLE__ = ")
+          if not marker or json.loads(payload.strip().removesuffix(";")) != bundle:
+              raise SystemExit("Browser bundle differs from the JSON export")
+          for channel in ("master", "accepted"):
+              ref = "HEAD" if channel == "master" else "origin/accepted"
+              expected = json.loads(subprocess.check_output(["git", "show", f"{ref}:profiles/lineup.json"]))
+              if channel == "accepted":
+                  expected["channel"] = channel
+              if bundle["channels"][channel] != expected:
+                  raise SystemExit(f"Invalid {channel} data, refusing to deploy")
+          PY
 
       - name: Configure Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b

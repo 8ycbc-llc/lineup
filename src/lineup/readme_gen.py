@@ -627,7 +627,7 @@ def _picture_block(light_path: str, dark_path: str, alt: str, lens_name: Optiona
         out.append(
             f'<p align="right"><sub>'
             f'<a href="profiles/by-lens/{lens_name}.json">Raw JSON (master)</a> &middot; '
-            f'<a href="https://raw.githubusercontent.com/Closura/lineup/accepted/profiles/by-lens/{lens_name}.json">Pinned JSON (accepted)</a> &middot; '
+            f'<a href="https://raw.githubusercontent.com/8ycbc-llc/lineup/accepted/profiles/by-lens/{lens_name}.json">Pinned JSON (accepted)</a> &middot; '
             f'<a href="profiles/lineup.yaml">Full YAML</a>'
             f"</sub></p>"
         )
@@ -780,7 +780,7 @@ def render_wordmark_svg(theme: str) -> str:
     dark = theme == "dark"
     ink = "#f0f6fc" if dark else "#171716"
     accent = "#95a8f7" if dark else "#2546a8"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 92" width="360" height="92" role="img" aria-label="Closura Lineup">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 92" width="360" height="92" role="img" aria-label="Lineup">
   <text x="180" y="68" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="74" font-weight="400" letter-spacing="-2.2" fill="{ink}">l<tspan font-style="italic" fill="{accent}" dx="1">i</tspan><tspan dx="1.5">neup</tspan><tspan fill="{accent}">.</tspan></text>
 </svg>
 '''

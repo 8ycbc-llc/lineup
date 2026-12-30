@@ -22,6 +22,21 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 class SiteAndReadmeTests(unittest.TestCase):
+    def test_public_repo_and_production_channel(self):
+        repo = "8ycbc-llc/lineup"
+        pages = load_yaml(REPO_ROOT / ".github/workflows/pages.yml")
+        update = load_yaml(REPO_ROOT / ".github/workflows/update-lineup.yml")
+        for workflow, job in ((pages, "deploy"), (update, "update")):
+            self.assertIn(f"github.repository == '{repo}'", workflow["jobs"][job]["if"])
+        self.assertEqual(pages["on"]["workflow_run"]["branches"], ["accepted"])
+        self.assertEqual(pages["on"]["workflow_run"]["workflows"], ["CI"])
+        self.assertIn("github.event.workflow_run.event == 'push'", pages["jobs"]["deploy"]["if"])
+        self.assertIn("github.ref == 'refs/heads/master'", pages["jobs"]["deploy"]["if"])
+        self.assertEqual(update["jobs"]["publish"]["uses"], "./.github/workflows/pages.yml")
+        for file in ("README.md", "site/app.js", "src/lineup/readme_gen.py"):
+            self.assertIn(f"raw.githubusercontent.com/{repo}/", (REPO_ROOT / file).read_text())
+        self.assertIn(f"github.com/{repo}", (REPO_ROOT / "site/index.html").read_text())
+
     def test_role_directory_matches_config_and_exports_in_every_lens(self):
         roles = load_yaml(REPO_ROOT / "config/roles.yaml")["roles"]
         bundle = load_json(REPO_ROOT / "site/data/lineup-bundle.json")

@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-USER_AGENT = "closura-lineup/0.1 (+https://github.com/Closura/lineup)"
+USER_AGENT = "lineup/0.1 (+https://github.com/8ycbc-llc/lineup)"
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 
 

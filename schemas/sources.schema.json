@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Closura/lineup/schemas/sources.schema.json",
-  "title": "Closura Lineup 3-tier quantitative and qualitative source registry",
+  "$id": "https://github.com/8ycbc-llc/lineup/schemas/sources.schema.json",
+  "title": "Lineup 3-tier quantitative and qualitative source registry",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "watcher", "tiers"],
