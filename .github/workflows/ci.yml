@@ -1,7 +1,8 @@
 name: CI
 
-on:
+"on":
   pull_request:
+    branches: [master, accepted]
   push:
     branches: [master, accepted]
   workflow_dispatch:
@@ -16,8 +17,17 @@ concurrency:
 jobs:
   validate-and-test:
     name: Validate schemas, configs, and test suite
-    # Always GitHub-hosted ubuntu-latest (free on public repos, zero fork-PR exposure to self-hosted infra).
-    runs-on: ubuntu-latest
+    # GitHub must also require approval for every external contributor.
+    # Maintainers bring reviewed changes onto a branch in this repository.
+    if: >-
+      github.repository == '8ycbc-llc/lineup' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        (github.base_ref == 'master' ||
+         (github.base_ref == 'accepted' && github.head_ref == 'master'))) ||
+       ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+        (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/accepted')))
+    runs-on: lineup-ci-arc
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

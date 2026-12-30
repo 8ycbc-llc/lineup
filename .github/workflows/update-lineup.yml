@@ -1,6 +1,6 @@
 name: Auto-Update Lineup (master) & Promotion PR (accepted)
 
-on:
+"on":
   repository_dispatch:
     types: [lineup_source_changed]
   workflow_dispatch:
@@ -41,7 +41,7 @@ jobs:
       pull-requests: read
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
-    runs-on: ubuntu-latest
+    runs-on: lineup-ci-arc
     timeout-minutes: 15
     steps:
       - name: Checkout master

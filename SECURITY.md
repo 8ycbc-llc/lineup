@@ -6,7 +6,10 @@
 
 ### CI & Workflow Isolation
 
-- Pull request validation ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs exclusively on GitHub-hosted `ubuntu-latest` runners with read-only `contents: read` permissions. Self-hosted runners are never used for untrusted PRs.
+- Use only disposable, repository-specific `lineup-ci-arc` runners isolated from private networks, shared workspaces and host credentials. Queue jobs when capacity is unavailable.
+- Keep GitHub's fork workflow approval setting at **Require approval for all external contributors**. A fork can change the workflow itself. Never approve a workflow run from a fork.
+- Review the exact external commit, including workflow files, dependencies and scripts. Bring the reviewed changes onto a maintainer-controlled branch in this repository and open a PR against `master`. Repeat review for each revision. A skipped check on the original PR does not count as validation.
+- [CI](.github/workflows/ci.yml) uses `contents: read` and discards checkout credentials. It checks same-repository PRs to `master`, promotions from `master` to `accepted`, and pushes or manual runs on those two branches.
 - Automated updates ([`.github/workflows/update-lineup.yml`](.github/workflows/update-lineup.yml)) run only on trusted events (`workflow_dispatch`, `repository_dispatch`, `schedule`), enforce an explicit allowlist of generated paths before committing to `master`, and never auto-merge into `accepted`.
 - Static site deployment ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) deploys only static HTML/CSS/JS/JSON assets built from `master`.
 
