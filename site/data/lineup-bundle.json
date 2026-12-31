@@ -1,6 +1,6 @@
 {
   "schema": "closura.lineup.site-bundle.v1",
-  "generated_at": "2026-12-31T05:04:57Z",
+  "generated_at": "2026-12-31T08:34:16Z",
   "snapshot_date": "2026-12-31",
   "synthesis_mode": "3A",
   "channels": {
@@ -8,7 +8,7 @@
       "schema": "schemas/lineup.schema.json",
       "version": 1,
       "channel": "auto-recommended",
-      "generated_at": "2026-12-31T05:04:57Z",
+      "generated_at": "2026-12-31T08:34:16Z",
       "snapshot_date": "2026-12-31",
       "snapshot_source": "https://raw.githubusercontent.com/adamholter/priors/data-live/data/snapshots/latest.json.gz",
       "synthesis_mode": "3A",
@@ -15875,7 +15875,7 @@
               "layer": "B",
               "summary": "Application UI, information hierarchy and visual density.",
               "hysteresis_hold": false,
-              "incumbent_present": false,
+              "incumbent_present": true,
               "rejected_count": 77,
               "candidates": [
                 {
@@ -44402,7 +44402,7 @@
               "layer": "A",
               "summary": "High-volume mechanical tasks, triage, classification, and fast subagents.",
               "hysteresis_hold": false,
-              "incumbent_present": false,
+              "incumbent_present": true,
               "rejected_count": 74,
               "candidates": [
                 {
@@ -108727,10 +108727,10 @@
           "published_at": "2026-12-30",
           "url": "https://news.ycombinator.com/item?id=51114459",
           "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
-          "points": 1385,
-          "num_comments": 588,
+          "points": 1399,
+          "num_comments": 597,
           "sentiment": -0.33,
-          "summary": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments: HN Points: 1385, Comments: 588 Top developer comments: \u201cDay and night we are watching over your welfare. It is for YOUR sake that we drink that milk and eat those apples. Do you know what would happen if we pigs failed in our duty?\u201c --- My ",
+          "summary": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments: HN Points: 1399, Comments: 597 Top developer comments: \u201cDay and night we are watching over your welfare. It is for YOUR sake that we drink that milk and eat those apples. Do you know what would happen if we pigs failed in our duty?\u201c --- My ",
           "caution_flags": [],
           "extractor": "heuristic"
         },
