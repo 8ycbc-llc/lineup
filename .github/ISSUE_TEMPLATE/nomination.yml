@@ -1,5 +1,5 @@
 name: Nominate Model or Benchmark Source
-description: Suggest a new model mapping, benchmark, or qualitative feed for Closura Lineup.
+description: Suggest a new model mapping, benchmark, or qualitative feed for Lineup.
 title: "[Source/Model]: "
 labels: ["nomination"]
 body:

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import copy
+import shutil
+import subprocess
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -13,13 +15,164 @@ from lineup.readme_gen import (
     render_tables_markdown,
     render_wordmark_svg,
 )
-from lineup.schema import load_json
+from lineup.schema import load_json, load_yaml
 from lineup.site_gen import compute_channel_diffs, write_site_bundle
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
 class SiteAndReadmeTests(unittest.TestCase):
+    def test_public_repo_and_production_channel(self):
+        repo = "8ycbc-llc/lineup"
+        pages = load_yaml(REPO_ROOT / ".github/workflows/pages.yml")
+        update = load_yaml(REPO_ROOT / ".github/workflows/update-lineup.yml")
+        for workflow, job in ((pages, "deploy"), (update, "update")):
+            self.assertIn(f"github.repository == '{repo}'", workflow["jobs"][job]["if"])
+        self.assertEqual(pages["on"]["workflow_run"]["branches"], ["accepted"])
+        self.assertEqual(pages["on"]["workflow_run"]["workflows"], ["CI"])
+        self.assertIn("github.event.workflow_run.event == 'push'", pages["jobs"]["deploy"]["if"])
+        self.assertIn("github.ref == 'refs/heads/master'", pages["jobs"]["deploy"]["if"])
+        self.assertEqual(update["jobs"]["publish"]["uses"], "./.github/workflows/pages.yml")
+        for file in ("README.md", "site/app.js", "src/lineup/readme_gen.py"):
+            self.assertIn(f"raw.githubusercontent.com/{repo}/", (REPO_ROOT / file).read_text())
+        self.assertIn(f"github.com/{repo}", (REPO_ROOT / "site/index.html").read_text())
+
+    def test_role_directory_matches_config_and_exports_in_every_lens(self):
+        roles = load_yaml(REPO_ROOT / "config/roles.yaml")["roles"]
+        bundle = load_json(REPO_ROOT / "site/data/lineup-bundle.json")
+        lineup = load_json(REPO_ROOT / "profiles/lineup.json")
+        readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(bundle["roles_meta"]["roles"], roles)
+        for name in ("lawyer", "physicist", "mathematician"):
+            self.assertEqual(roles[name]["layer"], "B")
+            self.assertEqual(sum(roles[name]["weights"].values()), 100)
+        for name in roles:
+            self.assertIn(f"`@{name}`", readme)
+            self.assertTrue(bundle["roles_meta"]["subtitles"][name])
+        for lens, data in lineup["lenses"].items():
+            with self.subTest(lens=lens):
+                exported = load_json(REPO_ROOT / f"profiles/by-lens/{lens}.json")
+                self.assertEqual(list(data["roles"]), list(roles))
+                self.assertEqual(data["roles"], exported["roles"])
+                self.assertEqual(data["roles"], bundle["channels"]["master"]["lenses"][lens]["roles"])
+
+    @unittest.skipUnless(shutil.which("node"), "JavaScript runtime required for explorer search")
+    def test_explorer_filters_and_inspects_specialists(self):
+        script = """
+        const fs = require("fs");
+        const assert = require("node:assert/strict");
+        const window = {};
+        eval(fs.readFileSync("site/data/bundle.js", "utf8"));
+        eval(fs.readFileSync("site/app.js", "utf8").replace("  boot();", `
+          state.bundle = window.__LINEUP_BUNDLE__;
+          state.layer = "B";
+          for (const [query, role] of [["@Lawyer", "lawyer"], ["legal", "lawyer"],
+              ["Physics", "physicist"], ["proofs", "mathematician"]]) {
+            state.search = query;
+            const html = renderLineupView();
+            assert.equal(state.selectedRole, role);
+            assert.ok(html.includes('class="inspector-role">@' + role + '</h3>'));
+            assert.ok(!html.includes('data-role="advisor"'));
+          }
+          state.search = "unmatched query";
+          assert.ok(!renderLineupView().includes('id="role-inspector"'));
+          state.search = "physicist";
+          state.selectedRole = "physicist";
+          state.lens = "unlimited";
+          state.selectedCandidateIdx = 1;
+          const candidates = activeLensData().roles.physicist.candidates;
+          // Exercise a second rank even when a future snapshot has fewer picks.
+          if (candidates.length < 2) candidates.push(...activeLensData().roles.advisor.candidates);
+          activeLensData().roles.physicist.hysteresis_hold = true;
+          candidates[0].role_score = 93.7;
+          candidates[1] = {...candidates[1], model_id: "challenger", role_score: 95.3};
+          assert.ok(renderLineupView().includes(">held -1.6</span>"));
+          candidates[1].role_score = 93.72;
+          assert.ok(renderLineupView().includes(">held -0.02</span>"));
+          const payload = () => renderLineupView().split('id="copy-consume-btn" data-copy-raw="')[1]
+            .split('"')[0].replaceAll('&quot;', '"');
+          state.consumeMode = "json";
+          const pick = JSON.parse(payload());
+          assert.equal(pick.model_id, candidates[1].model_id);
+          assert.equal(pick.effort, candidates[1].effort);
+          state.consumeMode = "humans";
+          for (const [lang, fragment] of [["curl", "candidates[1]"], ["ts", "candidates?.[1]"],
+                                         ["py", "candidates[1]"]]) {
+            state.consumeLang = lang;
+            assert.ok(payload().includes(fragment));
+          }
+          state.consumeMode = "agents";
+          assert.ok(payload().includes("candidates[1]"));
+        `));
+        """
+        subprocess.run(["node", "-e", script], cwd=REPO_ROOT, check=True)
+
+    @unittest.skipUnless(shutil.which("node"), "JavaScript runtime required for Frontier")
+    def test_frontier_pin_tracks_the_selected_channel(self):
+        script = """
+        const fs = require("node:fs");
+        const assert = require("node:assert/strict");
+        const [role, control] = process.argv.slice(1);
+        const viaLineup = ["show-master", "jump-first-diff"].includes(control);
+        const root = {};
+        const button = Object.assign(new EventTarget(), {
+          dataset: {channel: "accepted"}, classList: {toggle() {}},
+        });
+        const shortcut = new EventTarget();
+        const document = Object.assign(new EventTarget(), {
+          getElementById: id => id === "app-root" ? root : id === control ? shortcut : null,
+          querySelectorAll: selector => selector === "#channel-control .seg-btn" ? [button] : [],
+        });
+        const keypress = key => document.dispatchEvent(Object.assign(new Event("keydown"), {key}));
+        const app = fs.readFileSync("site/app.js", "utf8");
+        assert.ok(app.includes("  boot();"));
+        eval(app.replace("  boot();", `
+          // Keep the snapshots distinct even immediately after a promotion.
+          const candidate = {model_id: "sample", effort: "high", effective_cents_per_turn: 1};
+          const snapshot = (name, score) => ({
+            lenses: {[state.lens]: {roles: {
+              [name]: {candidates: [{...candidate, role_score: score}]}
+            }}}
+          });
+          state.channel = viaLineup ? "accepted" : "master";
+          const destination = viaLineup ? "master" : "accepted";
+          state.bundle = {
+            channels: {[state.channel]: snapshot(role, 90), [destination]: snapshot("advisor", 80)},
+            channel_diffs: [{lens: state.lens, role: "advisor", master: candidate, accepted: {}}],
+          };
+          state.view = "frontier";
+          state.frontierRole = role;
+          state.frontierPinned = collectFrontierPoints()[0];
+          initGlobalEvents();
+          render();
+          assert.ok(root.innerHTML.includes("Score <strong>90.0</strong>"));
+          if (viaLineup) {
+            if (control === "show-master") state.search = "advisor";
+            keypress("1");
+            assert.ok(root.innerHTML.includes('id="' + control + '"'));
+            shortcut.dispatchEvent(new Event("click"));
+            keypress("2");
+          } else if (control === "button") {
+            button.dispatchEvent(new Event("click"));
+          } else {
+            keypress("m");
+          }
+          assert.equal(state.channel, destination);
+          assert.equal(root.innerHTML.match(/Score <strong>([^<]+)/)?.[1], "80.0");
+          assert.ok(root.innerHTML.includes('id="pin-inspect-role" data-role="advisor"'));
+        `));
+        """
+        for role in ("lawyer", "advisor"):
+            controls = ["button", "keyboard", "jump-first-diff"]
+            if role == "lawyer":
+                controls.append("show-master")  # Only offered when the role is missing.
+            for control in controls:
+                with self.subTest(role=role, control=control):
+                    result = subprocess.run(
+                        ["node", "-e", script, role, control], cwd=REPO_ROOT, capture_output=True, text=True
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_readme_markdown_uses_rendered_svg_tables_disclosures_and_zero_em_dashes(self):
         lineup = load_json(REPO_ROOT / "profiles/lineup.json")
         md = render_tables_markdown(lineup, repo_root=REPO_ROOT)
@@ -42,6 +195,25 @@ class SiteAndReadmeTests(unittest.TestCase):
         self.assertIn("Historical Replay Scorecard", md)
         self.assertNotIn("—", md)
 
+    def test_tables_show_inferred_coverage_and_retained_picks(self):
+        lineup = load_json(REPO_ROOT / "profiles/lineup.json")
+        role = lineup["lenses"]["subs-standard"]["roles"]["mathematician"]
+        role["hysteresis_hold"] = True
+        role["candidates"] = [
+            dict(model_id="first", effort="medium", role_score=93.7,
+                 direct_coverage_pct=0, inferred_coverage_pct=65),
+            dict(model_id="second", effort="high", role_score=95.3),
+        ]
+        for theme in ("light", "dark"):
+            svg = render_lens_table_svg(lineup, "subs-standard", theme)
+            row = svg.split(">@mathematician</text>")[1].split(">@design</text>")[0]
+            self.assertIn(">0% direct · 65% inferred</text>", row)
+            self.assertIn(">held -1.6</text>", row)
+            self.assertNotIn(">tie</text>", row)
+        role["candidates"][1]["role_score"] = 93.72
+        svg = render_lens_table_svg(lineup, "subs-standard", "light")
+        self.assertIn(">held -0.02</text>", svg.split(">@mathematician</text>")[1].split(">@design</text>")[0])
+
     def test_rendered_svg_tables_are_valid_xml_with_lab_logos_and_readable_staging_names(self):
         lineup = load_json(REPO_ROOT / "profiles/lineup.json")
         for lname in ("subs-standard", "unlimited", "fast", "api-payg", "free-tier"):
@@ -51,6 +223,9 @@ class SiteAndReadmeTests(unittest.TestCase):
                 self.assertTrue(root.tag.endswith("svg"))
                 self.assertIn("@advisor", svg)
                 self.assertIn("@vision", svg)
+                self.assertIn("@lawyer", svg)
+                self.assertIn("@physicist", svg)
+                self.assertIn("@mathematician", svg)
                 self.assertNotIn("—", svg)
         for theme in ("light", "dark"):
             stg_svg = render_staging_table_svg(lineup, theme)

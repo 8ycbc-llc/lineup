@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Closura/lineup/schemas/failure-modes.schema.json",
-  "title": "Closura Lineup failure-mode triage and mitigability registry",
+  "$id": "https://github.com/8ycbc-llc/lineup/schemas/failure-modes.schema.json",
+  "title": "Lineup failure-mode triage and mitigability registry",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "failure_modes"],

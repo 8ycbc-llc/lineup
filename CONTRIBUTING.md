@@ -1,6 +1,6 @@
-# Contributing to Closura Lineup
+# Contributing to Lineup
 
-Thank you for helping make **Closura Lineup** the cleanest, most empirically grounded intent-to-model profile registry.
+Lineup ranks models by role, budget and speed. Include the evidence behind any proposed ranking change.
 
 ## What Belongs Here (and What Does Not)
 
@@ -10,7 +10,8 @@ Thank you for helping make **Closura Lineup** the cleanest, most empirically gro
 ## Branch Contract
 
 - Target all PRs against **`master`** (the auto-recommended default branch).
-- Never target **`accepted`** directly with manual feature PRs. `accepted` is a fast-forward production channel updated exclusively via reviewed `master -> accepted` promotion PRs.
+- For fork PRs, run the checks below locally. A maintainer reviews the change before bringing it onto a repository branch for CI.
+- Only maintainers promote `master` to **`accepted`** through a reviewed PR. Use a merge commit to preserve both histories.
 
 ## Local Setup & Verification
 

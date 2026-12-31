@@ -1,4 +1,4 @@
-"""Schema and cross-reference validation for Closura Lineup configs and compiled artifacts."""
+"""Schema and cross-reference validation for Lineup configs and compiled artifacts."""
 from __future__ import annotations
 
 import json

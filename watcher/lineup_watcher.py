@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""External 2-node HA watcher for Closura/lineup.
+"""External 2-node HA watcher for 8ycbc-llc/lineup.
 
 Runs outside GitHub Actions (active-active across two independent HA nodes with
 staggered poll offsets). Reads its watch configuration directly from `config/sources.yaml`
-on `Closura/lineup@master` using HTTP ETag caching, polls model/benchmark/YouTube feeds
+on `8ycbc-llc/lineup@master` using HTTP ETag caching, polls model/benchmark/YouTube feeds
 every ~90 seconds, and fires a deduplicated `workflow_dispatch` event on any real change.
 """
 from __future__ import annotations
@@ -27,7 +27,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import yaml
 
-USER_AGENT = "closura-lineup-watcher/0.1 (+https://github.com/Closura/lineup)"
+USER_AGENT = "lineup-watcher/0.1 (+https://github.com/8ycbc-llc/lineup)"
 BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
 
 
@@ -474,8 +474,8 @@ class LineupWatcher:
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    p = argparse.ArgumentParser(description="Closura Lineup 2-node HA watcher")
-    p.add_argument("--repo", default=os.environ.get("LINEUP_REPO", "Closura/lineup"))
+    p = argparse.ArgumentParser(description="Lineup 2-node HA watcher")
+    p.add_argument("--repo", default=os.environ.get("LINEUP_REPO", "8ycbc-llc/lineup"))
     p.add_argument("--branch", default=os.environ.get("LINEUP_BRANCH", "master"))
     p.add_argument("--state", default=os.environ.get("LINEUP_WATCHER_STATE", str(Path.home() / ".local/state/closura-lineup-watcher/state.json")))
     p.add_argument("--local-sources", default=None, help="Optional local config/sources.yaml path (for testing)")

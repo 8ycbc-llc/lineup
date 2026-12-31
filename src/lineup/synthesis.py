@@ -218,7 +218,7 @@ def default_openai_compat_llm(prompt: str, *, model: Optional[str] = None, timeo
             {"role": "user", "content": prompt},
         ],
     }
-    headers = {"Content-Type": "application/json", "User-Agent": "closura-lineup/0.1"}
+    headers = {"Content-Type": "application/json", "User-Agent": "lineup/0.1"}
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
     req = urllib.request.Request(
