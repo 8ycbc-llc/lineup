@@ -21,7 +21,7 @@
 ## Current Lineup
 
 <!-- LINEUP:AUTOGEN:START -->
-> Snapshot `2026-12-30` · Channel `auto-recommended` · 22 roles · 5 lenses · 29 dossiers
+> Snapshot `2026-12-31` · Channel `auto-recommended` · 22 roles · 5 lenses · 29 dossiers
 
 **Core** `@advisor`, `@heavy`, `@orchestrator`, `@daily`, `@small`
 
