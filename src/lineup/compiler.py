@@ -126,6 +126,10 @@ def index_snapshot(snapshot: Dict[str, Any], as_of_date: Optional[str] = None) -
         mid = var_model.get(vid, vid.split("@")[0])
         if mid not in models:
             continue
+        if as_of_date:
+            obs_date = str(o.get("observedAt") or o.get("date") or "")[:10]
+            if obs_date and obs_date > as_of_date:
+                continue
         obs_by_b[o["benchmarkId"]].append(o)
 
     return {
@@ -756,6 +760,32 @@ def compile_lineup(
                             for x in frontier
                             if not (x["model_id"] == inc_match["model_id"] and x["effort"] == inc_match["effort"])
                         ]
+
+            # Apply explicit editorial role pin from config/overrides.yaml if configured and eligible.
+            pin_spec = (overrides_cfg.get("role_pins") or {}).get(role_name)
+            if pin_spec and scored:
+                if isinstance(pin_spec, str) and "@" in pin_spec:
+                    pin_mid, pin_eff = pin_spec.split("@", 1)
+                elif isinstance(pin_spec, dict):
+                    pin_mid, pin_eff = pin_spec.get("model_id"), pin_spec.get("effort")
+                else:
+                    pin_mid, pin_eff = None, None
+                pin_match = next(
+                    (
+                        x
+                        for x in scored
+                        if x["model_id"] == pin_mid and (not pin_eff or x["effort"] == pin_eff)
+                    ),
+                    None,
+                )
+                if pin_match is not None:
+                    pinned_entry = {**pin_match, "pinned": True}
+                    frontier = [pinned_entry] + [
+                        x
+                        for x in frontier
+                        if not (x["model_id"] == pin_match["model_id"] and x["effort"] == pin_match["effort"])
+                    ]
+                    hysteresis_hold = False
 
             role_entry: Dict[str, Any] = {
                 "layer": rspec["layer"],

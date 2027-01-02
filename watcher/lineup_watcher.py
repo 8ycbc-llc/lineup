@@ -93,13 +93,21 @@ def extract_source_signature(kind: str, body: bytes) -> str:
     if kind == "json_model_ids":
         data = json.loads(body.decode("utf-8"))
         ids = sorted({m["id"] for m in (data.get("data") or []) if isinstance(m, dict) and m.get("id")})
+        if not ids:
+            raise ValueError("Empty OpenRouter model catalog payload")
         return hashlib.sha256("\n".join(ids).encode("utf-8")).hexdigest()[:16] + f":n={len(ids)}"
     if kind == "youtube_rss":
         trimmed = body.lstrip()
         if trimmed.startswith(b"<?xml") or b"<feed" in trimmed[:400]:
             root = ET.fromstring(body)
             ns = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
-            vids = [e.findtext("yt:videoId", default="", namespaces=ns) for e in root.findall("atom:entry", ns)[:10]]
+            vids = [
+                vid
+                for e in root.findall("atom:entry", ns)[:10]
+                if (vid := e.findtext("yt:videoId", default="", namespaces=ns).strip())
+            ]
+            if not vids:
+                raise ValueError("Empty YouTube Atom feed payload")
             return hashlib.sha256(",".join(vids).encode("utf-8")).hexdigest()[:16]
         html_text = body.decode("utf-8", errors="ignore")
         vids = []
@@ -108,8 +116,9 @@ def extract_source_signature(kind: str, body: bytes) -> str:
                 vids.append(vid)
             if len(vids) >= 10:
                 break
-        if vids:
-            return hashlib.sha256(",".join(vids).encode("utf-8")).hexdigest()[:16]
+        if not vids:
+            raise ValueError("No video IDs extracted from YouTube channel HTML")
+        return hashlib.sha256(",".join(vids).encode("utf-8")).hexdigest()[:16]
     return hashlib.sha256(body).hexdigest()[:16]
 
 
@@ -200,7 +209,7 @@ def _github_api_json(
     method: str = "GET",
     payload: Optional[Dict[str, Any]] = None,
     timeout: float = 20.0,
-) -> Dict[str, Any]:
+) -> Any:
     if not _is_github_https_url(url):
         raise ValueError(f"Refusing to send GitHub token to non-GitHub URL: {url}")
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
@@ -240,7 +249,11 @@ def ensure_promotion_pr(
         return None, None, "in_sync"
 
     commits = cmp_data.get("commits") or []
-    head_sha = str((commits[-1].get("sha") if commits else "") or cmp_data.get("base_commit", {}).get("sha") or "")
+    head_sha = str(
+        (commits[-1].get("sha") if commits else "")
+        or (cmp_data.get("head_commit") or {}).get("sha")
+        or ""
+    )
     if head_sha and head_sha == last_pr_head_sha:
         return head_sha, None, "unchanged"
 
@@ -292,6 +305,7 @@ def ensure_promotion_pr(
         return head_sha, int(created["number"]), "created"
     except urllib.error.HTTPError as exc:
         if exc.code == 422:
+            exc.close()
             # Sibling HA node opened the PR concurrently; treat as idempotent.
             return head_sha, None, "already_exists"
         raise
@@ -331,7 +345,9 @@ class LineupWatcher:
 
     def _save_state(self) -> None:
         self.state_path.parent.mkdir(parents=True, exist_ok=True)
-        self.state_path.write_text(json.dumps(self.state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        tmp_path = self.state_path.with_name(f".{self.state_path.name}.{os.getpid()}.tmp")
+        tmp_path.write_text(json.dumps(self.state, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        os.replace(tmp_path, self.state_path)
 
     def refresh_config(self) -> Dict[str, Any]:
         if self.local_sources_path:

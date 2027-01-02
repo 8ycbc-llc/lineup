@@ -30,7 +30,7 @@ evidence:
     need to switch between models. Some comments are curious or skeptical about delegation and the naming scheme, but the
     excerpt does not show major technical complaints about the model itself.
   caution_flags:
-  - optimistic_about_capabilities
   - delegation_authority_concerns
-  - name_scheme_confusion
-  extractor: llm
+  - naming_scheme_confusion
+  extractor: manual
+  manual: true

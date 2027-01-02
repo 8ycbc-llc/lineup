@@ -298,6 +298,7 @@ models:
 
   glm-5.3:
     family: glm
+    free_tier_available: true
     context:
       max_context: 128000
       cliff_tokens: null

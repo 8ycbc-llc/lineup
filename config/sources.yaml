@@ -173,6 +173,13 @@ tiers:
         url: "https://intelligence.ai/leaderboard/code/image-to-webapp"
         weight: 0.0
         triggers_dispatch: false
+      - id: lineup-coherence-eval
+        name: "Lineup Coherence Benchmark Harness (First-Party Offline/Live)"
+        kind: first_party_eval
+        url: "https://github.com/8ycbc-llc/lineup"
+        local_path: "data/evals/coherence-eval.json"
+        weight: 0.0
+        triggers_dispatch: false
     qualitative:
       - id: whichai
         name: "WhichAI design gallery"

@@ -23,9 +23,10 @@ evidence:
   title: 'Show HN: "Full Weights" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel'
   points: 45
   num_comments: 8
-  sentiment: 0.0
-  summary: 'Show HN: "Full Weights" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel: HN Points: 45, Comments: 8 Top
-    developer comments: Hi HN, I''ve been always dreaming "owning" frontier-scale intelligence in my room, so did a broad
-    research and concluded that M5 Ultra is a sweet-spot platform for single user deployment, g'
-  caution_flags: []
-  extractor: heuristic
+  sentiment: 0.35
+  summary: Show HN demonstrating local full-weights tensor-parallel deployment of DeepSeek V4.1 Flash across 2x M5 Ultra 256GB
+    workstations, highlighting open-weights self-hosting viability on high-memory Apple Silicon.
+  caution_flags:
+  - local_hardware_heavy
+  extractor: manual
+  manual: true

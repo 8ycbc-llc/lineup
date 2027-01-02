@@ -152,6 +152,7 @@
                       "ttft_s": { "type": ["number", "null"] },
                       "tool_error_pct": { "type": ["number", "null"] },
                       "caution_flags": { "type": "array", "items": { "type": "string" } },
+                      "pinned": { "type": "boolean" },
                       "failure_triage": {
                         "type": "array",
                         "items": {

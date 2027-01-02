@@ -4,19 +4,6 @@ evidence:
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-12-17'
-  url: https://news.ycombinator.com/item?id=50937919
-  title: Mistral 5 Flash and Nano
-  points: 309
-  num_comments: 9
-  sentiment: 0.0
-  summary: The excerpt does not provide developer reception of Mistral 5 Flash itself; the visible comment is about clarifying
-    that huggingnews.com is a separate business entity from Hugging Face. The thread comments were moved to another HN item,
-    so no model-specific sentiment is shown here.
-  caution_flags: []
-  extractor: llm
-- source_id: hacker-news
-  tier: provisional
-  published_at: '2026-12-17'
   url: https://news.ycombinator.com/item?id=50939643
   title: Mistral 5 Flash
   points: 84

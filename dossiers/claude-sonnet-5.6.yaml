@@ -18,18 +18,6 @@ evidence:
   - bad_press
   - detached_from_reality
   extractor: llm
-- source_id: hacker-news
-  tier: provisional
-  published_at: '2026-12-21'
-  url: https://news.ycombinator.com/item?id=50995436
-  title: Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]
-  points: 177
-  num_comments: 1
-  sentiment: 0.0
-  summary: The provided Hacker News excerpt only shows 177 points and no substantive developer comments in the text. It does
-    not contain factual sentiment about Sonnet 5.6 beyond the post metadata.
-  caution_flags: []
-  extractor: llm
 - source_id: simon-willison
   tier: provisional
   published_at: '2026-12-21'
@@ -52,6 +40,6 @@ evidence:
     \ by Anthropic\u2019s new usage restrictions, which the author says have gone down like a lead balloon."
   caution_flags:
   - usage_restrictions
-  - lead_balloon
-  - mitnc_1_0
-  extractor: llm
+  - mitigation_policy
+  extractor: manual
+  manual: true
