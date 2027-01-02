@@ -16,15 +16,3 @@ evidence:
   - benchmark_hype_gap
   - model_size_limit
   extractor: llm
-- source_id: hacker-news
-  tier: provisional
-  published_at: '2026-12-01'
-  url: https://news.ycombinator.com/item?id=50718454
-  title: Amazon Ergo
-  points: 80
-  num_comments: 2
-  sentiment: 0.0
-  summary: The source text only reports Hacker News points and notes that comments were moved to another thread. It contains
-    no substantive developer feedback about Amazon Ergo itself.
-  caution_flags: []
-  extractor: llm

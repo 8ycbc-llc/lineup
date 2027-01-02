@@ -13,9 +13,11 @@ from __future__ import annotations
 import copy
 import datetime as dt
 import json
+from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from lineup.compiler import compile_lineup
+from lineup.sources import load_priors_snapshot
 from lineup.synthesis import apply_synthesis_mode
 
 
@@ -92,7 +94,7 @@ def _select_historical_releases(
             continue
         eligible.append(m)
 
-    eligible.sort(key=lambda m: (m["releaseDate"], obs_counts[m["id"]]), reverse=True)
+    eligible.sort(key=lambda m: (str(m["releaseDate"]), obs_counts[m["id"]], m["id"]), reverse=True)
     return eligible[:limit]
 
 
@@ -109,8 +111,26 @@ def _filter_dossiers_as_of(
             if ev.get("published_at") and str(ev["published_at"])[:10] <= cutoff_iso
         ]
         if evs:
-            out[mid] = {"evidence": evs}
+            out[mid] = {"model_id": mid, "evidence": evs}
     return out
+
+
+def _classification_summary(tp: int, fp: int, tn: int, fn: int, mode: str, total: int) -> Dict[str, Any]:
+    precision = round(tp / (tp + fp), 3) if (tp + fp) > 0 else 1.0
+    recall = round(tp / (tp + fn), 3) if (tp + fn) > 0 else 1.0
+    f1 = round(2 * precision * recall / (precision + recall), 3) if (precision + recall) > 0 else 0.0
+    return {
+        "mode": mode,
+        "tp": tp,
+        "fp": fp,
+        "tn": tn,
+        "fn": fn,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "false_swap_rate": round(fp / (fp + tn), 3) if (fp + tn) > 0 else 0.0,
+        "acceptance_rate": round((tp + fp) / max(total, 1), 3),
+    }
 
 
 def _score_metrics(records: List[Dict[str, Any]], mode: str) -> Dict[str, Any]:
@@ -126,20 +146,21 @@ def _score_metrics(records: List[Dict[str, Any]], mode: str) -> Dict[str, Any]:
             tn += 1
         else:
             fn += 1
-    precision = round(tp / (tp + fp), 3) if (tp + fp) > 0 else 1.0
-    recall = round(tp / (tp + fn), 3) if (tp + fn) > 0 else 1.0
-    f1 = round(2 * precision * recall / (precision + recall), 3) if (precision + recall) > 0 else 0.0
-    return {
-        "mode": mode,
-        "tp": tp,
-        "fp": fp,
-        "tn": tn,
-        "fn": fn,
-        "precision": precision,
-        "recall": recall,
-        "f1": f1,
-        "acceptance_rate": round((tp + fp) / max(len(records), 1), 3),
-    }
+    return _classification_summary(tp, fp, tn, fn, mode, len(records))
+
+
+def load_archived_snapshots(snapshots_dir: Path) -> List[Dict[str, Any]]:
+    """Load dated Priors snapshots (`*.json`, `*.json.gz`) sorted ascending by date."""
+    if not snapshots_dir.exists():
+        return []
+    loaded: List[Dict[str, Any]] = []
+    for p in sorted(snapshots_dir.iterdir()):
+        if p.is_file() and (p.name.endswith(".json") or p.name.endswith(".json.gz")):
+            snap = load_priors_snapshot(str(p))
+            if isinstance(snap, dict) and snap.get("date"):
+                loaded.append(snap)
+    loaded.sort(key=lambda s: str(s.get("date") or ""))
+    return loaded
 
 
 def run_historical_replay(
@@ -157,6 +178,7 @@ def run_historical_replay(
     curated_only: bool = False,
     llm_caller: Optional[Callable[[str], str]] = None,
     qual_window_days: int = 7,
+    use_hysteresis: bool = True,
 ) -> Dict[str, Any]:
     """Replay historical model releases point-in-time and benchmark synthesis modes against T_now."""
     dossiers = dossiers or {}
@@ -185,14 +207,18 @@ def run_historical_replay(
         pit_dossiers = _filter_dossiers_as_of(dossiers, qual_cutoff)
 
         # Baseline world right before M launched.
-        baseline = compile_lineup(
-            snapshot,
-            roles_cfg,
-            expanded_models,
-            lenses_cfg,
-            overrides_cfg,
-            as_of_date=pre_date,
-            top_k=5,
+        baseline = (
+            compile_lineup(
+                snapshot,
+                roles_cfg,
+                expanded_models,
+                lenses_cfg,
+                overrides_cfg,
+                as_of_date=pre_date,
+                top_k=5,
+            )
+            if use_hysteresis
+            else None
         )
 
         # World on M's release date (with hysteresis anchored to baseline incumbents).
@@ -272,9 +298,149 @@ def run_historical_replay(
             "archived daily snapshots in data/snapshots/ enable exact day-by-day score drift going forward."
         ),
         "lens": lens,
+        "use_hysteresis": use_hysteresis,
+        "qual_window_days": qual_window_days,
         "releases_tested": len(records),
         "releases_with_pit_dossiers": sum(1 for r in records if r["has_pit_dossier"]),
         "modes_tested": list(modes),
         "summary": summary,
         "records": records,
+    }
+
+
+def run_walk_forward_backtest(
+    snapshots: Sequence[Dict[str, Any]],
+    roles_cfg: Dict[str, Any],
+    models_cfg: Dict[str, Any],
+    lenses_cfg: Dict[str, Any],
+    overrides_cfg: Dict[str, Any],
+    *,
+    dossiers: Optional[Dict[str, Dict[str, Any]]] = None,
+    source_weights: Optional[Dict[str, float]] = None,
+    modes: Sequence[str] = ("3A", "3B"),
+    lens: str = "subs-standard",
+    limit: int = 20,
+    curated_only: bool = False,
+    llm_caller: Optional[Callable[[str], str]] = None,
+    qual_window_days: int = 0,
+    use_hysteresis: bool = True,
+    start_date: Optional[str] = None,
+    end_date: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Run a strict chronological stateful walk-forward backtest across snapshots or release dates."""
+    if not snapshots:
+        raise ValueError("Walk-forward backtest requires at least one snapshot")
+    dossiers, source_weights = dossiers or {}, source_weights or {}
+    hyst = ((roles_cfg.get("global_gates") or {}).get("hysteresis") or {})
+    min_gain, min_cut = float(hyst.get("min_score_gain_to_swap", 2.0)), float(hyst.get("min_cost_reduction_pct_to_swap", 20.0))
+    max_nudge = float((overrides_cfg.get("synthesis_mode") or {}).get("bounded_nudge_max_pts", 3.0))
+
+    ordered_snaps = sorted(snapshots, key=lambda s: str(s.get("date") or ""))
+    final_snap = ordered_snaps[-1]
+    expanded_models = copy.deepcopy(models_cfg)
+    if not curated_only:
+        final_variants = final_snap.get("variants") or []
+        for m in _select_historical_releases(final_snap, models_cfg, limit=limit, curated_only=False):
+            if m["id"] not in expanded_models["models"]:
+                expanded_models["models"][m["id"]] = _synthesize_auto_model_entry(m, final_variants)
+
+    if len(ordered_snaps) >= 2:
+        data_mode = "multi_snapshot_archived"
+        timeline = [(str(s["date"])[:10], s) for s in ordered_snaps if s.get("date")]
+    else:
+        data_mode = "single_snapshot_walk_forward"
+        rels = _select_historical_releases(final_snap, models_cfg, limit=limit, curated_only=curated_only)
+        timeline = [(d, final_snap) for d in sorted({str(m["releaseDate"])[:10] for m in rels if m.get("releaseDate")})]
+    if start_date:
+        timeline = [(d, s) for d, s in timeline if d >= start_date]
+    if end_date:
+        timeline = [(d, s) for d, s in timeline if d <= end_date]
+    if not timeline:
+        raise ValueError("No walk-forward steps remain after date filtering")
+
+    first_date, last_date = timeline[0][0], timeline[-1][0]
+    hindsight_lineup = compile_lineup(final_snap, roles_cfg, expanded_models, lenses_cfg, overrides_cfg, top_k=5)
+    window_models = [
+        m["id"] for m in (final_snap.get("models") or [])
+        if m["id"] in expanded_models["models"] and m.get("releaseDate") and first_date <= str(m["releaseDate"])[:10] <= last_date
+    ]
+    hindsight_keepers = {mid for mid in window_models if _model_won_any_role(hindsight_lineup, mid, lens=lens, top_n=2)}
+
+    prev_lu: Dict[str, Optional[Dict[str, Any]]] = {m: None for m in modes}
+    last_win: Dict[str, Dict[str, Tuple[str, str]]] = {m: {} for m in modes}
+    hist_win: Dict[str, Dict[str, List[Tuple[str, str]]]] = {m: {} for m in modes}
+    streaks: Dict[str, Dict[str, int]] = {m: {} for m in modes}
+    tenures: Dict[str, List[int]] = {m: [] for m in modes}
+    ever_top1: Dict[str, set[str]] = {m: set() for m in modes}
+    counts: Dict[str, Dict[str, int]] = {
+        m: {"total_role_swaps": 0, "whipsaw_count": 0, "hysteresis_holds": 0, "day0_quarantined_events": 0, "ready_for_sort_events": 0}
+        for m in modes
+    }
+
+    steps_log: List[Dict[str, Any]] = []
+    for step_date, snap in timeline:
+        q_cut = (dt.date.fromisoformat(step_date) + dt.timedelta(days=qual_window_days)).isoformat() if qual_window_days else step_date
+        pit_dossiers = _filter_dossiers_as_of(dossiers, q_cut)
+        step_modes: Dict[str, Any] = {}
+        for mode in modes:
+            compiled = compile_lineup(
+                snap, roles_cfg, expanded_models, lenses_cfg, overrides_cfg,
+                previous_lineup=prev_lu[mode] if use_hysteresis else None, as_of_date=step_date, top_k=5,
+            )
+            synth = apply_synthesis_mode(
+                compiled, pit_dossiers, source_weights, mode=mode, max_nudge_pts=max_nudge,
+                min_score_gain=min_gain, min_cost_reduction_pct=min_cut,
+                llm_caller=llm_caller if mode == "3C" else None, anonymize_for_llm=True, only_lens=lens,
+            )
+            prev_lu[mode] = synth
+            roles_data = ((synth.get("lenses") or {}).get(lens) or {}).get("roles") or {}
+            step_swaps, step_whipsaws, step_holds = [], [], 0
+            for rname, rdata in roles_data.items():
+                step_holds += int(bool(rdata.get("hysteresis_hold")))
+                cands = rdata.get("candidates") or []
+                if not cands:
+                    continue
+                cur = (cands[0]["model_id"], cands[0]["effort"])
+                ever_top1[mode].add(cur[0])
+                prev_pair = last_win[mode].get(rname)
+                if prev_pair is None:
+                    last_win[mode][rname], hist_win[mode][rname], streaks[mode][rname] = cur, [cur], 1
+                elif cur == prev_pair:
+                    streaks[mode][rname] += 1
+                else:
+                    tenures[mode].append(streaks[mode][rname])
+                    streaks[mode][rname] = 1
+                    hist = hist_win[mode].setdefault(rname, [])
+                    if cur in hist[-3:]:
+                        step_whipsaws.append(rname)
+                    hist.append(cur)
+                    last_win[mode][rname] = cur
+                    step_swaps.append({"role": rname, "from": f"{prev_pair[0]}@{prev_pair[1]}", "to": f"{cur[0]}@{cur[1]}"})
+            staging = synth.get("staging_candidates") or []
+            q_n = sum(1 for s in staging if s.get("status") == "quarantined")
+            r_n = sum(1 for s in staging if s.get("status") == "ready_for_sort")
+            c = counts[mode]
+            c["total_role_swaps"] += len(step_swaps)
+            c["whipsaw_count"] += len(step_whipsaws)
+            c["hysteresis_holds"] += step_holds
+            c["day0_quarantined_events"] += q_n
+            c["ready_for_sort_events"] += r_n
+            step_modes[mode] = {"swaps": step_swaps, "whipsaws": step_whipsaws, "hysteresis_holds": step_holds, "staging_quarantined": q_n, "staging_ready": r_n}
+        steps_log.append({"date": step_date, "modes": step_modes})
+
+    summary: Dict[str, Any] = {}
+    for mode in modes:
+        tp = sum(1 for mid in window_models if mid in ever_top1[mode] and mid in hindsight_keepers)
+        fp = sum(1 for mid in window_models if mid in ever_top1[mode] and mid not in hindsight_keepers)
+        tn = sum(1 for mid in window_models if mid not in ever_top1[mode] and mid not in hindsight_keepers)
+        fn = sum(1 for mid in window_models if mid not in ever_top1[mode] and mid in hindsight_keepers)
+        all_t = tenures[mode] + list(streaks[mode].values())
+        avg_hold = round(sum(all_t) / max(len(all_t), 1), 2) if all_t else 0.0
+        summary[mode] = {**_classification_summary(tp, fp, tn, fn, mode, len(window_models)), **counts[mode], "avg_hold_steps": avg_hold}
+
+    return {
+        "data_mode": data_mode, "lens": lens, "use_hysteresis": use_hysteresis, "qual_window_days": qual_window_days,
+        "steps_evaluated": len(steps_log), "window_models_scored": len(window_models),
+        "date_range": {"start": first_date, "end": last_date}, "modes_tested": list(modes),
+        "summary": summary, "steps": steps_log,
     }

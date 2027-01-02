@@ -18,15 +18,3 @@ evidence:
   - later_availability
   - pricing_concern
   extractor: llm
-- source_id: hacker-news
-  tier: provisional
-  published_at: '2026-09-09'
-  url: https://news.ycombinator.com/item?id=49627370
-  title: GPT-6 Astra, looped transformers, and hidden reasoning
-  points: 521
-  num_comments: 162
-  sentiment: 0.0
-  summary: The provided source text only includes Hacker News points and comment count, but no actual developer comments or
-    model feedback. There is not enough evidence in the excerpt to assess reception or identify caution flags.
-  caution_flags: []
-  extractor: llm

@@ -24,10 +24,11 @@ evidence:
   title: 'Gemini 4 Carbon is the new #1 on the Artificial Analysis Intelligence Index v5'
   points: 339
   num_comments: 248
-  sentiment: 0.0
-  summary: 'Gemini 4 Carbon is the new #1 on the Artificial Analysis Intelligence Index v5: HN Points: 339, Comments: 248
-    Top developer comments: Spare me the celebration. Artificial Analysis should not be granting any company the favor of
-    a #1 ranking for a model that isn''t released to the public. Google''s model release is pure P'
+  sentiment: -0.4
+  summary: 'Hacker News commenters criticized awarding a #1 Artificial Analysis ranking to Gemini 4 Carbon before public availability,
+    calling the premature benchmark announcement PR hype.'
   caution_flags:
-  - expensive
-  extractor: llm
+  - benchmark_hype_gap
+  - release_delay
+  extractor: manual
+  manual: true

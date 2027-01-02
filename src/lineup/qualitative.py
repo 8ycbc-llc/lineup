@@ -36,7 +36,7 @@ POSITIVE_HINTS = (
     "strong",
     "fast",
     "cheap",
-    "love",
+    "praise",
     "solid",
     "great",
     "upgrade",
@@ -65,6 +65,14 @@ NEGATIVE_HINTS = (
     "context cliff",
     "degrades",
     "stuck",
+    "unusable",
+    "underwhelming",
+    "hate",
+    "destroying",
+    "crash out",
+    "sabotaged",
+    "over-engineering",
+    "over engineering",
 )
 CAUTION_PATTERNS: List[Tuple[str, str]] = [
     ("high_latency", r"\b(very slow|too slow|latency|takes forever|sluggish)\b"),
@@ -134,8 +142,43 @@ def _matches_model_text(text: str, model_id: str, display_name: str) -> bool:
     return False
 
 
+def _strip_sponsor_and_promo(text: str) -> str:
+    """Remove sponsor plugs, social promos, and trailing hashtag blocks from video descriptions."""
+    cleaned = re.split(
+        r"(?:thank you .{0,40}sponsor|thanks to .{0,60}for sponsoring|want to sponsor a video|check out my twitch|https?://soydev\.link)",
+        text or "",
+        maxsplit=1,
+        flags=re.I,
+    )[0]
+    cleaned = re.sub(r"(?:\s+#[a-z0-9_]+)+\s*$", "", cleaned, flags=re.I)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _truncate_word_boundary(text: str, max_len: int) -> str:
+    s = re.sub(r"\s+", " ", text or "").strip()
+    if len(s) <= max_len:
+        return s
+    cut = s[: max_len - 3].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return (cut or s[: max_len - 3]) + "..."
+
+
+def _is_substantive_hn_story(title: str, comments: Sequence[str], num_comments: int) -> bool:
+    """Skip empty HN redirect/duplicate stubs that dilute dossier sentiment with 0.0 noise."""
+    joined = " ".join(comments).lower()
+    if num_comments < 15 and (
+        not comments
+        or "comments were moved" in joined
+        or "moved to" in joined
+        or re.search(r"\bdupe\b|\bduplicate\b", joined)
+    ):
+        return False
+    return bool(comments) or num_comments >= 25
+
+
 def _heuristic_extract(title: str, text: str) -> Dict[str, Any]:
-    blob = f"{title}\n{text}".lower()
+    clean_body = _strip_sponsor_and_promo(text)
+    clean_body = re.sub(r"^HN Points:\s*\d+,\s*Comments:\s*\d+\s*Top developer comments:\s*", "", clean_body, flags=re.I)
+    blob = f"{title}\n{clean_body}".lower()
     pos = sum(1 for w in POSITIVE_HINTS if w in blob)
     neg = sum(1 for w in NEGATIVE_HINTS if w in blob)
     if pos == 0 and neg == 0:
@@ -143,11 +186,11 @@ def _heuristic_extract(title: str, text: str) -> Dict[str, Any]:
     else:
         sentiment = round(max(-1.0, min(1.0, (pos - neg) / max(pos + neg, 3))), 2)
     flags = [flag for flag, pat in CAUTION_PATTERNS if re.search(pat, blob)]
-    snippet = text.strip().replace("\n", " ")[:240]
+    snippet = _truncate_word_boundary(clean_body, 220)
     summary = f"{title}: {snippet}" if snippet else title
     return {
         "sentiment": sentiment,
-        "summary": summary[:320],
+        "summary": _truncate_word_boundary(summary, 320),
         "caution_flags": flags[:4],
         "extractor": "heuristic",
     }
@@ -344,7 +387,7 @@ def ingest_qualitative_dossiers(
             vid = v["id"]
             det = theo_detail_cache.get(vid) or {}
             desc_raw = det.get("description") or ""
-            desc_clean = re.split(r"thank you .{0,40}sponsor", desc_raw, flags=re.I)[0].strip()
+            desc_clean = _strip_sponsor_and_promo(desc_raw)
             match_blob = f"{v.get('title', '')} {desc_clean[:500]}"
             if _matches_model_text(match_blob, mid, mname):
                 if not det:
@@ -353,7 +396,7 @@ def ingest_qualitative_dossiers(
                         theo_detail_cache[vid] = det
                     except Exception:  # noqa: BLE001
                         det = {"published_at": v.get("published_at", ""), "description": "", "title": v.get("title", ""), "url": v.get("url", "")}
-                    desc_clean = re.split(r"thank you .{0,40}sponsor", det.get("description") or "", flags=re.I)[0].strip()
+                    desc_clean = _strip_sponsor_and_promo(det.get("description") or "")
                 pub = (det.get("published_at") or v.get("published_at") or "")[:10]
                 if not _published_on_or_after_release(pub, rdate):
                     continue
@@ -431,6 +474,8 @@ def ingest_qualitative_dossiers(
                     comments = fetch_hn_story_comments(h["id"], max_comments=8)
                 except Exception:  # noqa: BLE001
                     comments = []
+                if not _is_substantive_hn_story(h["title"], comments, int(h.get("num_comments") or 0)):
+                    continue
                 pub = str(h.get("created_at") or "")[:10]
                 body = f"HN Points: {h['points']}, Comments: {h['num_comments']}\nTop developer comments:\n" + "\n---\n".join(comments)
                 ext = extract(mname, "Hacker News", pub, h["title"], body)

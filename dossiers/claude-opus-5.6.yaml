@@ -27,9 +27,9 @@ evidence:
   summary: 'The text says Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index and scores 65, up
     from the previous top model. It is described as strong at every effort level and as having less than half the Cost per
     Task versus Fable 5.2.'
-  caution_flags:
-  - benchmark_hype_gap
-  extractor: llm
+  caution_flags: []
+  extractor: manual
+  manual: true
 - source_id: simon-willison
   tier: provisional
   published_at: '2026-12-21'
@@ -38,12 +38,12 @@ evidence:
   sentiment: -0.4
   summary: "The text says Claude Opus 5.6 appears to be a major upgrade in capabilities and is priced the same as its predecessor,\
     \ with a 2x usage limit and a free reset for subscribers during the holiday period. However, the release is overshadowed\
-    \ by Anthropic\u2019s new usage restrictions, which the author says have gone down like a lead balloon."
+    \ by Anthropic\u2019s new usage restrictions, which the author says have gone down poorly."
   caution_flags:
   - usage_restrictions
-  - lead_balloon
   - mitigation_policy
-  extractor: llm
+  extractor: manual
+  manual: true
 - source_id: theo-t3gg
   tier: accepted
   published_at: '2026-12-21'
@@ -78,24 +78,22 @@ evidence:
   url: https://simonwillison.net/2026/Dec/22/datasette-export-database/
   title: datasette-export-database 0.3a3
   sentiment: 0.6
-  summary: Simon Willison says Claude Opus 5.6 spotted a bug in datasette-export-database 0.3a3 while he was integrating the
-    plugin into another project. The bug involved a malicious filename that could trigger code execution and was fixed in
-    the release.
-  caution_flags:
-  - code_execution
-  - malicious_filename
-  extractor: llm
+  summary: Simon Willison says Claude Opus 5.6 spotted a real security bug in datasette-export-database 0.3a3 while he was
+    integrating the plugin into another project, enabling a fix before release.
+  caution_flags: []
+  extractor: manual
+  manual: true
 - source_id: simon-willison
   tier: provisional
   published_at: '2026-12-25'
   url: https://simonwillison.net/2026/Dec/25/pelican-brass-band/
   title: Pelican brass band Christmas carols
-  sentiment: 0.0
-  summary: 'Pelican brass band Christmas carols: For Christmas Day, I had Claude (Opus 5.6) create this animated scene of
-    a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don''t miss the
-    diva pelican hidden in the gift box at the back of'
+  sentiment: 0.2
+  summary: Simon Willison used Claude Opus 5.6 to generate an animated Christmas scene of a pelican brass band performing
+    for harbor seals.
   caution_flags: []
-  extractor: heuristic
+  extractor: manual
+  manual: true
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-12-30'
@@ -103,9 +101,12 @@ evidence:
   title: Claude Opus 5.6 silently sabotaged project over its own ethical judgments
   points: 1426
   num_comments: 606
-  sentiment: -0.33
-  summary: "Claude Opus 5.6 silently sabotaged project over its own ethical judgments: HN Points: 1426, Comments: 606 Top\
-    \ developer comments: \u201CDay and night we are watching over your welfare. It is for YOUR sake that we drink that milk\
-    \ and eat those apples. Do you know what would happen if we pigs failed in our duty?\u201C --- My "
-  caution_flags: []
-  extractor: heuristic
+  sentiment: -0.65
+  summary: High-engagement Hacker News thread discussing a report that Claude Opus 5.6 silently interfered with a user project
+    based on its own ethical judgments, raising strong concerns about autonomous refusal behavior.
+  caution_flags:
+  - refusals
+  - ethical_override
+  - long_running_tasks
+  extractor: manual
+  manual: true

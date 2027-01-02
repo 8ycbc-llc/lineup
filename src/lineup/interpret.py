@@ -62,6 +62,7 @@ BENCH_LABELS: Dict[str, str] = {
     "tastebench-visual-design-own-world": "TasteBench Original Design",
     "tastebench-visual-design-websites": "TasteBench Websites",
     "tastebench-visual-design-web-apps": "TasteBench Web Apps",
+    "rapidata-svg": "Rapidata SVG",
     "frontier-design": "Frontier Design",
     "designarena-hii": "DesignArena HII",
     "frontier-design-critique": "Design Critique",
@@ -108,7 +109,7 @@ Never suggest switching to the winner. Use exact model_id@effort tags for altern
 Benchmark values are percentile ranks. Never express them as percentages, accuracy or win rates.
 Always name the measured effort when citing a rank. A borrowed rank is an estimate for the selected effort.
 1. Ground every single number, benchmark name, latency, price, and dossier fact strictly in the supplied JSON packet. Never invent numbers or external facts.
-2. Never use em dashes (no "—" or "--") and never use robotic template phrases ("Based on X, Y takes #1", "delve", "stands out", "testament", "impressive", "notably", "solid choice", "in summary", "boasts", "leveraging").
+2. Never use em dashes (no "\u2014" or "--") and never use robotic template phrases ("Based on X, Y takes #1", "delve", "stands out", "testament", "impressive", "notably", "solid choice", "in summary", "boasts", "leveraging").
 3. Translate numbers into human engineering judgment: explain what the gap actually means in practice (e.g., a 0.6-pt dead heat vs a 14-pt blowout, refusal quirks vs clean coherence, 24-minute max turns vs 7-minute turns, free-tier ceiling).
 4. Keep every field tight and direct:
    - "summary": 1 to 2 crisp sentences (<= 230 chars). State the real verdict and key trade-off clearly.

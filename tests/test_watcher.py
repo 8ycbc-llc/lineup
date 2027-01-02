@@ -207,6 +207,66 @@ class WatcherTests(unittest.TestCase):
             sha, pr, act = lw.ensure_promotion_pr("8ycbc-llc/lineup", "master", "accepted", "tok", last_pr_head_sha="aaaa1111bbbb2222")
         self.assertEqual((sha, pr, act), ("cccc3333dddd4444", 7, "updated"))
 
+        # 5. Concurrent HA 422 race -> idempotent already_exists
+        import urllib.error
+
+        def fake_api_race(url, token, *, method="GET", payload=None, timeout=20.0):
+            if "/compare/" in url:
+                return {"ahead_by": 1, "commits": [{"sha": "eeee5555ffff6666"}]}
+            if method == "GET" and "/pulls?" in url:
+                return []
+            if method == "POST" and url.endswith("/pulls"):
+                raise urllib.error.HTTPError(url, 422, "Unprocessable Entity", {}, None)
+            raise AssertionError((method, url))
+
+        with mock.patch.object(lw, "_github_api_json", side_effect=fake_api_race), mock.patch.object(
+            lw, "http_get_conditional", return_value=(200, b'{"snapshot_date":"2026-12-26"}', None, None)
+        ):
+            sha, pr, act = lw.ensure_promotion_pr("8ycbc-llc/lineup", "master", "accepted", "tok")
+        self.assertEqual((sha, pr, act), ("eeee5555ffff6666", None, "already_exists"))
+
+    def test_empty_feeds_do_not_dispatch_and_cooldown_defers_cleanly(self):
+        with self.assertRaises(ValueError):
+            lw.extract_source_signature("json_model_ids", b'{"data":[]}')
+        with self.assertRaises(ValueError):
+            lw.extract_source_signature("youtube_rss", b'<feed xmlns="http://www.w3.org/2005/Atom"></feed>')
+
+        with tempfile.TemporaryDirectory() as td:
+            state_path = Path(td) / "state.json"
+            w = lw.LineupWatcher(
+                repo="8ycbc-llc/lineup", branch="master", state_path=state_path, token="ghp_test",
+                local_sources_path=REPO_ROOT / "config/sources.yaml", dry_run=True, node_id="node-a",
+            )
+            seen_tokens = {}
+
+            def mk_get(m):
+                def _get(url, *, token=None, **kw):
+                    seen_tokens[url] = token
+                    return next(v for k, v in m.items() if k in url)
+                return _get
+
+            r1 = {
+                "commits/data-live": (200, b'{"sha":"111"}', "e1", None),
+                "openrouter.ai": (200, b'{"data":[{"id":"m1"}]}', "e2", None),
+                "youtube.com": (200, b'<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015"><entry><yt:videoId>v1</yt:videoId></entry></feed>', "e3", None),
+            }
+            with mock.patch.object(lw, "http_get_conditional", side_effect=mk_get(r1)):
+                w.poll_once()
+            for url, tok in seen_tokens.items():
+                if "github.com" not in url:
+                    self.assertIsNone(tok)
+
+            # Change within cooldown defers dispatch without losing pending state.
+            w.state["last_dispatch_ts"] = 1_000_000.0
+            r2 = dict(r1, **{"commits/data-live": (200, b'{"sha":"222"}', "e1b", None)})
+            with mock.patch.object(lw, "http_get_conditional", side_effect=mk_get(r2)), mock.patch("time.time", return_value=1_000_050.0):
+                res_def = w.poll_once()
+            self.assertTrue(res_def.get("deferred_by_cooldown"))
+            self.assertFalse(res_def["dispatched"])
+            with mock.patch.object(lw, "http_get_conditional", side_effect=mk_get(r2)), mock.patch("time.time", return_value=1_000_300.0):
+                res_go = w.poll_once()
+            self.assertTrue(res_go["dispatched"])
+
 
 if __name__ == "__main__":
     unittest.main()

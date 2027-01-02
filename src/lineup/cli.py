@@ -11,6 +11,13 @@ from typing import Any, Dict, List
 import yaml
 
 from lineup import design_eval
+from lineup.coherence_eval import (
+    estimate_coherence_budget,
+    make_coherence_mock_caller,
+    run_coherence_eval,
+    score_snapshot_coherence,
+    write_coherence_overlay,
+)
 from lineup.design_replay import compare_design, validate_experiment
 from lineup.compiler import compile_lineup, merge_local_eval_overlays
 from lineup.interpret import attach_interpretations
@@ -23,7 +30,11 @@ from lineup.orch_eval import (
 )
 from lineup.qualitative import ingest_qualitative_dossiers
 from lineup.readme_gen import update_readme
-from lineup.replay import run_historical_replay
+from lineup.replay import (
+    load_archived_snapshots,
+    run_historical_replay,
+    run_walk_forward_backtest,
+)
 from lineup.schema import load_json, load_yaml, validate_json_schema, validate_repo_configs
 from lineup.site_gen import write_site_bundle
 from lineup.sources import load_priors_snapshot
@@ -216,13 +227,31 @@ def cmd_replay(args: argparse.Namespace) -> int:
     lenses_cfg = load_yaml(root / "config/lenses.yaml")
     sources_cfg = load_yaml(root / "config/sources.yaml")
     overrides_cfg = load_yaml(root / "config/overrides.yaml")
+    modes = [m.strip() for m in args.modes.split(",") if m.strip()]
+    use_hysteresis = not bool(getattr(args, "no_hysteresis", False))
+
+    if getattr(args, "walk_forward", False):
+        snaps = [merge_local_eval_overlays(s, root / "data/evals") for s in load_archived_snapshots(Path(args.snapshots_dir))] if getattr(args, "snapshots_dir", None) else []
+        if not snaps:
+            snaps = [merge_local_eval_overlays(load_priors_snapshot(args.snapshot or _priors_url(sources_cfg)), root / "data/evals")]
+        report = run_walk_forward_backtest(
+            snaps, roles_cfg, models_cfg, lenses_cfg, overrides_cfg,
+            dossiers=_load_dossiers(root), source_weights=_source_weights(sources_cfg),
+            modes=modes, lens=args.lens, limit=args.limit, curated_only=args.curated_only,
+            qual_window_days=args.qual_window_days if args.qual_window_days is not None else 0,
+            use_hysteresis=use_hysteresis,
+        )
+        if args.json_out:
+            Path(args.json_out).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(f"# Walk-Forward Backtest ({report['steps_evaluated']} steps, {report['date_range']['start']}..{report['date_range']['end']}, lens={report['lens']}, hysteresis={'on' if use_hysteresis else 'off'}, data={report['data_mode']})")
+        for mode, st in report["summary"].items():
+            print(f"  Mode {mode}: F1={st['f1']:.3f}  P={st['precision']:.3f}  R={st['recall']:.3f}  swaps={st['total_role_swaps']}  whipsaws={st['whipsaw_count']}  holds={st['hysteresis_holds']}  avg_hold={st['avg_hold_steps']:.1f}")
+        return 0
 
     snap_src = args.snapshot or _priors_url(sources_cfg)
     snapshot = load_priors_snapshot(snap_src)
     snapshot = merge_local_eval_overlays(snapshot, root / "data/evals")
-    fm_path = root / "config/failure-modes.yaml"
-    failure_modes_cfg = load_yaml(fm_path) if fm_path.exists() else None
-    modes = [m.strip() for m in args.modes.split(",") if m.strip()]
+    q_win = args.qual_window_days if args.qual_window_days is not None else 7
 
     report = run_historical_replay(
         snapshot,
@@ -236,6 +265,8 @@ def cmd_replay(args: argparse.Namespace) -> int:
         lens=args.lens,
         limit=args.limit,
         curated_only=args.curated_only,
+        qual_window_days=q_win,
+        use_hysteresis=use_hysteresis,
     )
 
     if args.json_out:
@@ -273,8 +304,6 @@ def cmd_fetch_qual(args: argparse.Namespace) -> int:
     snap_src = args.snapshot or _priors_url(sources_cfg)
     snapshot = load_priors_snapshot(snap_src)
     snapshot = merge_local_eval_overlays(snapshot, root / "data/evals")
-    fm_path = root / "config/failure-modes.yaml"
-    failure_modes_cfg = load_yaml(fm_path) if fm_path.exists() else None
 
     stats = ingest_qualitative_dossiers(
         root,
@@ -366,6 +395,44 @@ def cmd_eval_orch(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_eval_coherence(args: argparse.Namespace) -> int:
+    root = _repo_root(args.root)
+    if args.estimate:
+        est = estimate_coherence_budget(in_per_m=args.in_price, out_per_m=args.out_price)
+        print(json.dumps(est, indent=2))
+        return 0
+
+    if args.from_snapshot:
+        models_cfg = load_yaml(root / "config/models.yaml")
+        snap = merge_local_eval_overlays(load_priors_snapshot(args.from_snapshot), root / "data/evals")
+        report = score_snapshot_coherence(snap, models_cfg=models_cfg, as_of_date=args.as_of)
+        if args.json_out:
+            Path(args.json_out).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(report, indent=2))
+        return 0
+
+    if args.dry_run:
+        caller = make_coherence_mock_caller(args.mock_profile)
+    else:
+        caller = lambda sp, up: openai_compat_chat(
+            model=args.model,
+            system_prompt=sp,
+            user_prompt=up,
+            base_url=args.base_url,
+            api_key=args.api_key,
+        )
+
+    res = run_coherence_eval(candidate_model=args.model, effort=args.effort, caller=caller)
+    if args.write_overlay:
+        out_path = Path(args.out) if args.out else (root / "data/evals/coherence-eval.json")
+        write_coherence_overlay(out_path, res)
+    payload = {k: v for k, v in res.items() if k != "details"}
+    if args.json_out:
+        Path(args.json_out).write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="lineup", description="Lineup CLI")
     p.add_argument("--root", default=None, help="Repository root (defaults to cwd)")
@@ -395,12 +462,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_site.add_argument("--no-git-accepted", action="store_true", help="Skip reading accepted branch from git")
     p_site.set_defaults(func=cmd_build_site)
 
-    p_rep = sub.add_parser("replay", help="Run point-in-time historical replay backtest across 3A/3B/3C")
+    p_rep = sub.add_parser("replay", help="Run point-in-time historical replay or walk-forward backtest across 3A/3B/3C")
     p_rep.add_argument("--snapshot", default=None, help="Path or URL to Priors snapshot")
+    p_rep.add_argument("--snapshots-dir", default=None, help="Directory of archived YYYY-MM-DD.json[.gz] snapshots for walk-forward mode")
+    p_rep.add_argument("--walk-forward", action="store_true", help="Run chronological stateful walk-forward backtest")
     p_rep.add_argument("--modes", default="3A,3B", help="Comma-separated modes to benchmark (e.g. 3A,3B,3C)")
     p_rep.add_argument("--lens", default="subs-standard")
     p_rep.add_argument("--limit", type=int, default=20)
     p_rep.add_argument("--curated-only", action="store_true")
+    p_rep.add_argument("--qual-window-days", type=int, default=None, help="Qualitative dossier window days (default 7 replay, 0 walk-forward)")
+    p_rep.add_argument("--no-hysteresis", action="store_true", help="Disable incumbent hysteresis for ablation testing")
     p_rep.add_argument("--json-out", default=None)
     p_rep.add_argument("--verbose", action="store_true")
     p_rep.set_defaults(func=cmd_replay)
@@ -439,6 +510,27 @@ def build_parser() -> argparse.ArgumentParser:
     p_orch.add_argument("--worker-in-price", type=float, default=0.25)
     p_orch.add_argument("--worker-out-price", type=float, default=1.0)
     p_orch.set_defaults(func=cmd_eval_orch)
+
+    p_coh = sub.add_parser("eval-coherence", help="Run, estimate, or score the Coherence Benchmark harness")
+    p_coh.add_argument("--model", default="mock-coherent", help="Candidate model ID")
+    p_coh.add_argument("--effort", default="high", help="Effort tag recorded in variantId")
+    p_coh.add_argument("--estimate", action="store_true", help="Print token and USD cost estimate without calling APIs")
+    p_coh.add_argument("--dry-run", action="store_true", help="Run full 16-task coherence suite offline with mock caller")
+    p_coh.add_argument(
+        "--mock-profile",
+        default="coherent",
+        choices=["coherent", "drifter", "sycophant", "hallucinator", "over_refuser"],
+    )
+    p_coh.add_argument("--from-snapshot", default=None, help="Compute offline coherence profile from a local Priors snapshot")
+    p_coh.add_argument("--as-of", default=None, help="Optional YYYY-MM-DD slice for --from-snapshot")
+    p_coh.add_argument("--base-url", default=None, help="OpenAI-compatible base URL for live eval")
+    p_coh.add_argument("--api-key", default=None)
+    p_coh.add_argument("--write-overlay", action="store_true", help="Write Priors-compatible overlay to data/evals/coherence-eval.json")
+    p_coh.add_argument("--out", default=None, help="Custom overlay output path")
+    p_coh.add_argument("--json-out", default=None, help="Optional path to write full JSON output")
+    p_coh.add_argument("--in-price", type=float, default=5.0)
+    p_coh.add_argument("--out-price", type=float, default=25.0)
+    p_coh.set_defaults(func=cmd_eval_coherence)
 
     return p
 

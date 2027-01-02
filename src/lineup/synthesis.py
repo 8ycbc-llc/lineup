@@ -248,6 +248,7 @@ def default_openai_compat_llm(prompt: str, *, model: Optional[str] = None, timeo
                     if (retry_after and retry_after.isdigit())
                     else min(20.0, 2.0 * (attempt + 1))
                 )
+                exc.close()
                 time.sleep(wait)
                 continue
             raise

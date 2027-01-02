@@ -5,25 +5,28 @@ evidence:
   tier: provisional
   published_at: '2026-11-17'
   url: https://news.ycombinator.com/item?id=50535230
-  title: "GPT\u20116.2 Astra and Sol"
+  title: GPT-6.2 Astra and Sol
   points: 1348
   num_comments: 869
   sentiment: 0.0
-  summary: "GPT\u20116.2 Astra and Sol: HN Points: 1348, Comments: 869 Top developer comments: I thought OpenAI would drop\
-    \ an awesome model on the day of Anthropic IPO, just to troll them --- Waiting for the pelicans benchmark. --- Another\
-    \ wave of Openai just killed .... Also, is"
+  summary: Launch-day Hacker News discussion for GPT-6.2 Astra and Sol; early reactions were mixed and largely focused on
+    launch timing and waiting for independent benchmark tests.
   caution_flags: []
-  extractor: heuristic
+  extractor: manual
+  manual: true
 - source_id: theo-t3gg
   tier: accepted
   published_at: '2026-11-18'
   url: https://www.youtube.com/watch?v=9KvI-zg4mfo
   title: Astra 6.2 Is Unusable
-  sentiment: 0.0
-  summary: 'Astra 6.2 Is Unusable: Astra 6.2 is simply underwhelming and I honestly hate using it. But lets break down why
-    (spoiler: it''s not because it''s not capable).'
-  caution_flags: []
-  extractor: heuristic
+  sentiment: -0.8
+  summary: Theo calls GPT-6.2 Astra underwhelming and frustrating to use in practice despite raw capability, citing poor real-world
+    coherence and developer ergonomics.
+  caution_flags:
+  - unusable
+  - coherence_issues
+  extractor: manual
+  manual: true
 - source_id: hacker-news
   tier: provisional
   published_at: '2026-11-22'
@@ -53,18 +56,20 @@ evidence:
     using publicly available sources and even found a little-known archival source. Some commenters also describe it as very
     good at research tasks and useful for discovery work.
   caution_flags:
-  - top_ai_image_is_cursed
   - inferior_to_anthropic
   - diminishing_returns
-  extractor: llm
+  extractor: manual
+  manual: true
 - source_id: theo-t3gg
   tier: accepted
   published_at: '2026-12-08'
   url: https://www.youtube.com/watch?v=z2m8RI1upl4
   title: GPT-6.2 Is Destroying Your Codebase
-  sentiment: 0.0
-  summary: 'GPT-6.2 Is Destroying Your Codebase: Gpt 6.2 Sol and Astra are over engineering tasks so severely, I need to crash
-    out about it  Thanks to WorkOS for sponsoring! Check them out here: https://soydev.link/workos  Want to sponsor a video?
-    Learn more here: https://soydev.link/spon'
-  caution_flags: []
-  extractor: heuristic
+  sentiment: -0.8
+  summary: Theo strongly criticizes GPT-6.2 Sol and Astra for severely over-engineering coding tasks and introducing unnecessary
+    complexity bloat.
+  caution_flags:
+  - over_engineering
+  - complexity_bloat
+  extractor: manual
+  manual: true
